@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>貓咪狼 · 歷屆風險管理題庫</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Playfair+Display:wght@700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#0a0a0f;
+  --surface:#12121a;
+  --surface2:#1a1a28;
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.14);
+  --gold:#c9a84c;
+  --gold-light:#f0d080;
+  --gold-dim:rgba(201,168,76,0.15);
+  --gold-glow:rgba(201,168,76,0.08);
+  --text:#e8e0d0;
+  --text-muted:rgba(232,224,208,0.45);
+  --text-dim:rgba(232,224,208,0.25);
+  --green:#4caf7d;
+  --green-dim:rgba(76,175,125,0.13);
+  --green-border:rgba(76,175,125,0.4);
+  --red:#e05c5c;
+  --red-dim:rgba(224,92,92,0.13);
+  --red-border:rgba(224,92,92,0.4);
+  --blue:#5b8af0;
+  --blue-dim:rgba(91,138,240,0.13);
+}
+
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Noto Serif TC',serif;overflow-x:hidden}
+
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:linear-gradient(rgba(201,168,76,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.03) 1px,transparent 1px);
+  background-size:60px 60px;pointer-events:none;z-index:0
+}
+
+/* ══ SCREENS ══ */
+.screen{position:relative;z-index:1;min-height:100vh;display:none}
+.screen.active{display:block}
+
+/* ══ HOME SCREEN ══ */
+#home{display:flex;flex-direction:column;align-items:center;padding:60px 20px 80px}
+.home-header{text-align:center;margin-bottom:56px;animation:fadeDown .8s ease both}
+.home-label{font-size:11px;letter-spacing:6px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;opacity:.8;font-family:'JetBrains Mono',monospace}
+.home-title{font-family:'Playfair Display','Noto Serif TC',serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:900;background:linear-gradient(135deg,var(--gold-light) 0%,var(--gold) 50%,#a07830 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px;line-height:1.1}
+.home-sub{font-size:13px;color:var(--text-muted);letter-spacing:2px}
+.home-divider{width:80px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:20px auto 0}
+
+/* Special action cards row */
+.action-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;width:100%;max-width:960px;margin-bottom:40px;animation:fadeUp .6s .1s ease both}
+.action-card{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:22px 24px;cursor:pointer;transition:all .3s cubic-bezier(.22,1,.36,1);display:flex;align-items:center;gap:16px;position:relative;overflow:hidden}
+.action-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity .3s}
+.action-card:hover{transform:translateY(-4px);border-color:rgba(201,168,76,.4);box-shadow:0 20px 50px rgba(0,0,0,.4),0 0 30px var(--gold-glow)}
+.action-card:hover::before{opacity:1}
+.action-icon{font-size:2rem;flex-shrink:0;width:44px;text-align:center}
+.action-info{flex:1;min-width:0}
+.action-title{font-size:15px;font-weight:700;color:var(--gold);margin-bottom:4px}
+.action-desc{font-size:12px;color:var(--text-muted);line-height:1.5}
+.action-count{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);margin-top:6px;opacity:.7}
+
+/* Section label */
+.section-label{font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:20px;width:100%;max-width:960px;animation:fadeUp .6s .2s ease both}
+
+/* Term grid */
+.term-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;width:100%;max-width:960px;animation:fadeUp .6s .3s ease both}
+.term-card{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:28px 18px;cursor:pointer;text-align:center;transition:all .3s cubic-bezier(.22,1,.36,1);position:relative;overflow:hidden}
+.term-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity .3s}
+.term-card::after{content:'';position:absolute;inset:0;background:var(--gold-dim);opacity:0;transition:opacity .3s}
+.term-card:hover{transform:translateY(-5px);border-color:rgba(201,168,76,.4);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.term-card:hover::before,.term-card:hover::after{opacity:1}
+.term-num{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;color:var(--gold);position:relative;z-index:1;transition:color .3s}
+.term-card:hover .term-num{color:var(--gold-light)}
+.term-label{font-size:12px;letter-spacing:3px;color:var(--text-muted);margin-top:8px;position:relative;z-index:1}
+.term-stats{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-dim);margin-top:8px;position:relative;z-index:1;line-height:1.7}
+.term-stats .has-star{color:var(--gold);opacity:.8}
+.term-stats .has-wrong{color:var(--red);opacity:.8}
+
+/* ══ QUIZ SCREEN ══ */
+#quiz{padding:0}
+.quiz-topbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(10,10,15,.95);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.progress-track{height:3px;background:rgba(201,168,76,.1)}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));transition:width .4s ease}
+.quiz-nav{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;gap:10px}
+.quiz-nav-left{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.back-btn{background:none;border:1px solid var(--border);color:var(--text-muted);padding:5px 12px;font-size:12px;cursor:pointer;font-family:'Noto Serif TC',serif;transition:all .2s;border-radius:2px;white-space:nowrap}
+.back-btn:hover{border-color:var(--gold);color:var(--gold)}
+.quiz-title{font-size:13px;color:var(--text-muted);font-family:'JetBrains Mono',monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.quiz-nav-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.live-stat{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-muted);white-space:nowrap}
+.live-stat b{color:var(--gold)}
+
+/* dot navigation */
+.dot-strip{padding:10px 20px 8px;display:flex;flex-wrap:wrap;gap:4px;max-height:86px;overflow:hidden;transition:max-height .3s}
+.dot-strip.expanded{max-height:300px}
+.dot-expand-btn{font-size:10px;color:var(--text-dim);cursor:pointer;margin-left:4px;padding:2px 6px;border:1px solid var(--border);background:none;color:var(--text-muted);font-family:'JetBrains Mono',monospace;border-radius:2px}
+.dot-expand-btn:hover{color:var(--gold);border-color:var(--gold)}
+.q-dot{width:22px;height:22px;border-radius:3px;border:1px solid var(--border);background:var(--surface);color:var(--text-dim);font-size:9px;font-family:'JetBrains Mono',monospace;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;position:relative;flex-shrink:0}
+.q-dot:hover{border-color:var(--gold);color:var(--gold)}
+.q-dot.cur{border-color:var(--gold);color:var(--gold);background:var(--gold-dim)}
+.q-dot.ok{background:var(--green-dim);border-color:var(--green-border);color:var(--green)}
+.q-dot.ng{background:var(--red-dim);border-color:var(--red-border);color:var(--red)}
+.q-dot.starred::after{content:'★';position:absolute;top:-5px;right:-5px;font-size:8px;color:var(--gold);line-height:1}
+
+/* Quiz content */
+.quiz-content{max-width:820px;margin:0 auto;padding:20px 16px 120px;margin-top:0}
+/* The topbar takes space - we'll use padding-top dynamically */
+
+.q-card{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:24px;margin-bottom:14px}
+.q-header{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.q-badge{font-family:'JetBrains Mono',monospace;font-size:11px;padding:3px 10px;border-radius:2px;border:1px solid}
+.q-badge.num{border-color:rgba(201,168,76,.3);color:var(--gold);background:var(--gold-dim)}
+.q-badge.pts{border-color:var(--border2);color:var(--text-muted);background:var(--surface2)}
+.q-badge.term{border-color:var(--border);color:var(--text-dim)}
+.star-btn{margin-left:auto;background:none;border:1px solid var(--border);color:var(--text-dim);cursor:pointer;font-size:14px;padding:3px 10px;border-radius:2px;transition:all .2s;flex-shrink:0}
+.star-btn:hover,.star-btn.on{border-color:var(--gold);color:var(--gold)}
+.star-btn.on{background:var(--gold-dim)}
+
+.q-text{font-size:.95rem;line-height:1.9;color:var(--text);font-weight:500;margin-bottom:18px}
+
+.opts-list{display:flex;flex-direction:column;gap:8px}
+.opt-btn{display:flex;align-items:flex-start;gap:12px;background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:12px 14px;cursor:pointer;text-align:left;font-family:'Noto Serif TC',serif;font-size:.9rem;color:var(--text);line-height:1.7;transition:all .18s;width:100%}
+.opt-btn:hover:not(:disabled){border-color:rgba(201,168,76,.4);background:rgba(201,168,76,.05);transform:translateX(3px)}
+.opt-btn:disabled{cursor:default}
+.opt-label{font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:700;color:var(--text-muted);min-width:22px;padding-top:.1em;flex-shrink:0}
+.opt-btn.correct{border-color:var(--green-border);background:var(--green-dim)}
+.opt-btn.correct .opt-label{color:var(--green)}
+.opt-btn.wrong{border-color:var(--red-border);background:var(--red-dim)}
+.opt-btn.wrong .opt-label{color:var(--red)}
+.opt-btn.reveal{border-color:var(--green-border);background:var(--green-dim);opacity:.7}
+.opt-btn.reveal .opt-label{color:var(--green)}
+
+.feedback{display:none;margin-top:12px;padding:10px 14px;border-radius:4px;font-size:.88rem;font-weight:600}
+.feedback.show{display:block}
+.feedback.fb-ok{background:var(--green-dim);border:1px solid var(--green-border);color:var(--green)}
+.feedback.fb-ng{background:var(--red-dim);border:1px solid var(--red-border);color:var(--red)}
+
+/* Nav bar */
+.quiz-botbar{position:fixed;bottom:0;left:0;right:0;background:rgba(10,10,15,.95);backdrop-filter:blur(10px);border-top:1px solid var(--border);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:100;flex-wrap:wrap}
+.bot-stat{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-muted);display:flex;gap:12px;flex-wrap:wrap}
+.bot-stat span{white-space:nowrap}
+.bot-stat .ok{color:var(--green)}
+.bot-stat .ng{color:var(--red)}
+.bot-stat .sc{color:var(--gold)}
+.bot-btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.qbtn{padding:8px 16px;border-radius:3px;font-family:'Noto Serif TC',serif;font-size:.82rem;font-weight:600;cursor:pointer;border:1px solid;transition:all .2s}
+.qbtn.primary{background:var(--gold);color:#0a0a0f;border-color:var(--gold)}
+.qbtn.primary:hover{background:var(--gold-light)}
+.qbtn.secondary{background:transparent;color:var(--text-muted);border-color:var(--border)}
+.qbtn.secondary:hover{border-color:var(--gold);color:var(--gold)}
+.qbtn.danger{background:transparent;color:var(--red);border-color:rgba(224,92,92,.3)}
+.qbtn.danger:hover{background:var(--red-dim)}
+.qbtn:disabled{opacity:.35;cursor:default}
+
+/* ══ RESULT SCREEN ══ */
+#result{display:flex;flex-direction:column;align-items:center;padding:60px 20px 80px}
+.result-card{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:40px 32px;max-width:680px;width:100%;text-align:center;margin-bottom:32px}
+.result-score-ring{width:150px;height:150px;border-radius:50%;border:4px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 20px;background:var(--surface2);box-shadow:0 0 40px var(--gold-glow)}
+.result-score-num{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;color:var(--gold);line-height:1}
+.result-score-denom{font-size:12px;color:var(--text-muted);font-family:'JetBrains Mono',monospace;margin-top:2px}
+.result-grade{font-size:1.3rem;font-weight:700;margin:12px 0 6px}
+.result-sub{font-size:13px;color:var(--text-muted);margin-bottom:24px}
+.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.result-stat{background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:14px 10px;text-align:center}
+.result-stat-val{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;line-height:1}
+.result-stat-lbl{font-size:11px;color:var(--text-muted);margin-top:4px;letter-spacing:2px}
+.result-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.rbtn{padding:10px 24px;border-radius:3px;font-family:'Noto Serif TC',serif;font-size:.9rem;font-weight:600;cursor:pointer;border:1px solid;transition:all .2s}
+.rbtn.gold{background:var(--gold);color:#0a0a0f;border-color:var(--gold)}
+.rbtn.gold:hover{background:var(--gold-light)}
+.rbtn.outline{background:transparent;color:var(--text-muted);border-color:var(--border)}
+.rbtn.outline:hover{border-color:var(--gold);color:var(--gold)}
+
+/* Review */
+.review-wrap{max-width:820px;width:100%}
+.review-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px}
+.review-title{font-size:1rem;font-weight:700;color:var(--gold);letter-spacing:2px}
+.review-item{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--border);border-radius:4px;padding:16px;margin-bottom:10px}
+.review-item.ri-ok{border-left-color:var(--green)}
+.review-item.ri-ng{border-left-color:var(--red)}
+.review-item.ri-skip{border-left-color:var(--text-dim)}
+.ri-meta{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-muted);margin-bottom:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ri-meta .ok{color:var(--green)}
+.ri-meta .ng{color:var(--red)}
+.ri-meta .skip{color:var(--text-dim)}
+.ri-q{font-size:.88rem;line-height:1.75;color:var(--text);margin-bottom:8px}
+.ri-ans{font-size:.82rem;line-height:1.8;color:var(--text-muted)}
+.ri-ans .ok{color:var(--green);font-weight:600}
+.ri-ans .ng{color:var(--red);font-weight:600}
+
+/* ══ UTILITIES ══ */
+.divider{width:80px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:16px auto}
+
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+.anim-in{animation:cardIn .3s ease both}
+
+/* Responsive */
+@media(max-width:600px){
+  .term-grid{grid-template-columns:repeat(2,1fr)}
+  .action-row{grid-template-columns:1fr}
+  .quiz-botbar{padding:8px 12px}
+  .bot-btns .qbtn{padding:7px 11px;font-size:.78rem}
+  .result-stats{grid-template-columns:repeat(3,1fr)}
+  .result-score-ring{width:120px;height:120px}
+  .result-score-num{font-size:2.2rem}
+}
+
+/* Mode badge in quiz */
+.mode-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:2px;font-size:11px;font-family:'JetBrains Mono',monospace;border:1px solid;margin-left:6px}
+.mode-badge.star{border-color:rgba(201,168,76,.3);color:var(--gold);background:var(--gold-dim)}
+.mode-badge.wrong{border-color:var(--red-border);color:var(--red);background:var(--red-dim)}
+.mode-badge.single{border-color:var(--border2);color:var(--text-muted)}
+</style>
+</head>
+<body>
+
+<!-- ════════════════ HOME ════════════════ -->
+<div id="home" class="screen active">
+  <header class="home-header">
+    <p class="home-label">貓咪狼 · 台灣金融研訓院</p>
+    <h1 class="home-title">風險管理題庫</h1>
+    <p class="home-sub">第 12 屆 — 第 21 屆 · 全屆整合</p>
+    <div class="home-divider"></div>
+  </header>
+
+  <!-- Cross-term action cards -->
+  <div class="action-row">
+    <div class="action-card" onclick="startCrossMode('wrong')">
+      <div class="action-icon">❌</div>
+      <div class="action-info">
+        <div class="action-title">跨屆錯題複習</div>
+        <div class="action-desc">彙整所有屆次中答錯的題目<br>一次集中火力複習弱點</div>
+        <div class="action-count" id="wrong-count-label">計算中…</div>
+      </div>
+    </div>
+    <div class="action-card" onclick="startCrossMode('star')">
+      <div class="action-icon">⭐</div>
+      <div class="action-info">
+        <div class="action-title">跨屆星號複習</div>
+        <div class="action-desc">彙整所有屆次中標記星號的題目<br>重點題目不遺漏</div>
+        <div class="action-count" id="star-count-label">計算中…</div>
+      </div>
+    </div>
+    <div class="action-card" onclick="startCrossMode('all')">
+      <div class="action-icon">🎲</div>
+      <div class="action-info">
+        <div class="action-title">全屆混合挑戰</div>
+        <div class="action-desc">從所有屆次隨機抽取60題<br>最高難度綜合測驗</div>
+        <div class="action-count">600 題題庫隨機出題</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-label">▸ 選擇屆次</p>
+
+  <!-- Term cards -->
+  <div class="term-grid" id="term-grid"></div>
+
+  <footer style="margin-top:48px;font-size:12px;color:var(--text-dim);letter-spacing:2px;animation:fadeUp .6s .5s ease both;position:relative;z-index:1">
+    ⭐ 星號與錯題紀錄儲存於本機，重新整理後仍保留
+  </footer>
+</div>
+
+<!-- ════════════════ QUIZ ════════════════ -->
+<div id="quiz" class="screen">
+  <div class="quiz-topbar">
+    <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    <div class="quiz-nav">
+      <div class="quiz-nav-left">
+        <button class="back-btn" onclick="goHome()">← 返回</button>
+        <span class="quiz-title" id="quiz-title"></span>
+      </div>
+      <div class="quiz-nav-right">
+        <span class="live-stat" id="live-stat"></span>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;padding:0 20px 6px;gap:6px">
+      <div class="dot-strip" id="dot-strip"></div>
+      <button class="dot-expand-btn" id="dot-expand-btn" onclick="toggleDots()">展開</button>
+    </div>
+  </div>
+
+  <div class="quiz-content" id="quiz-content" style="padding-top:140px"></div>
+
+  <div class="quiz-botbar">
+    <div class="bot-stat" id="bot-stat"></div>
+    <div class="bot-btns">
+      <button class="qbtn secondary" id="btn-prev" onclick="navigate(-1)">← 上一題</button>
+      <button class="qbtn secondary" onclick="jumpUnanswered()">未答↓</button>
+      <button class="qbtn secondary" onclick="jumpStarred()">⭐星號</button>
+      <button class="qbtn danger" onclick="finishQuiz()">交卷</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ RESULT ════════════════ -->
+<div id="result" class="screen">
+  <div class="result-card" id="result-card"></div>
+  <div class="review-wrap" id="review-wrap"></div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// RAW DATA — ALL TERMS
+// ══════════════════════════════════════════
+
+const RAW_12 = [
+// Q1-40 1.5分
+{id:1, pts:1.5, q:'「借長貸短」的資金部位，可能存在何種風險？', opts:['再投資風險','再融資風險','市場價值風險','信用風險'], ans:1},
+{id:2, pts:1.5, q:'原則上，銀行的自有資本對風險性資產的比率愈高時，其承擔的資本風險將如何變化？', opts:['愈大','愈小','不變','無關'], ans:1},
+{id:3, pts:1.5, q:'大衛是美國的投資者，購買一張德國債券 1,000 歐元，購買當時的即期匯率為 1 歐元兌換 1.25 美元，經過了一年，歐元升值至 1 歐元兌換 1.5385 美元，請問此投資者來自匯率變動的損益如何？', opts:['獲利 288.5 美元','損失 288.5 美元','獲利 288.5 歐元','損失 288.5 歐元'], ans:0},
+{id:4, pts:1.5, q:'有關績效評量，下列哪些單位不適用利潤中心制？ A.資訊處 B.人力資源處 C.總務處 D.法令遵循處', opts:['僅 D','僅 ABD','僅 BCD','ABCD'], ans:3},
+{id:5, pts:1.5, q:'有關資金移轉價格，下列敘述何者較不適當？', opts:['全行的會計利潤係指「本期損益」，用來描述銀行在某段經營期間的經營成果','銀行營業單位所稱的營運利潤，包括內部損益與外部損益','銀行的聯行往來政策，應優先追求閒置資金的利潤極大化','存放款顧客的價格簡稱存款利率與放款利率，是藉由內部移轉價格加減利潤目標而訂定'], ans:2},
+{id:6, pts:1.5, q:'下列何者不屬於「責任中心體系」的分類要素？', opts:['區域中心','成本（費用）中心','利潤中心','投資中心'], ans:0},
+{id:7, pts:1.5, q:'銀行整合組織目標與部門目標之管理機制，下列敘述何者錯誤？', opts:['單軌制的內部轉撥價格相較於多軌制的內部轉撥價格更能正確反映政策目標','根據風險資本的配置系統(Capital allocation system)，應將營業單位、業務項目和交易活動的所有風險，緊密地與銀行自有資本搭配','各項業務及主管的風險權限若按「風險值」衡量，對風險資本的配置與績效目標有否達成的研判可更加客觀','總行財務處可以使用聯行往來的資金調撥系統，剖析分行等營業單位的營運利潤，並引導各項業務配合全行的經營政策'], ans:0},
+{id:8, pts:1.5, q:'下列何者是合理的風險管理觀念？', opts:['不宜使用相同風險標準看待所有員工，但部屬的責任要大於主管','組織的前台與中台部門均要面對風險挑戰，只有後台部門不用','風險管理的決策，「從上而下」比「由下往上」的重要','風險產生單位與監督單位不宜相互隸屬，使用風險管理指標和標準也應不同'], ans:3},
+{id:9, pts:1.5, q:'本國銀行以「內保外貸」承作陸資企業授信之運作模式，係指下列何者？', opts:['借款企業需提供外資銀行開立的擔保信用狀，擔保該借款客戶履行合約義務或責任','借款企業之負責人需提供連帶保證，擔保該借款客戶履行合約義務或責任','借款企業需提供銀行存單做為放款之擔保品','借款企業需提供其境外子公司做為放款擔保人，共同承擔履約義務'], ans:0},
+{id:10, pts:1.5, q:'關於財務比率分析，下列敘述何者錯誤？', opts:['企業預付費用變高而導致速動比率降低時，其短期償債能力即變差','企業財務槓桿比率愈高，承擔之財務風險即愈大','企業存貨週轉率愈高，意味庫存管理能力愈差及資金積壓愈多','企業應收帳款週轉率愈高，意味現金回收速度即越快'], ans:2},
+{id:11, pts:1.5, q:'銀行接受廠商委託，向國外商品勞務的賣方簽定「即期跟單匯票」，於完成信用狀約定下，先行墊付款項。然後，通知借款人在合理期限內「備款贖單」之票據融通方式，稱為哪種業務？', opts:['墊付國內票款','墊付出口票款','出口押匯','進口押匯'], ans:3},
+{id:12, pts:1.5, q:'根據 2020 年 12 月底的統計數據，消費性貸款中，哪項業務承作金額最多？', opts:['購置住宅貸款','房屋修繕貸款','汽車貸款','信用卡循環信用餘額'], ans:0},
+{id:13, pts:1.5, q:'關於房屋淨值放款，下列敘述何者錯誤？', opts:['有時稱為二胎房貸，還款方式不屬於「封閉式信用貸款」','求償權居於第二順位','以房屋市場價值而非房屋淨值，當作抵押品','房屋淨值是由房屋市場價值與第一順位抵押借款餘額相減而得'], ans:2},
+{id:14, pts:1.5, q:'企業想在國外發行普通公司債、轉換公司債與存託憑證，適宜接觸何種信用評等機構？', opts:["Joint Credit Information Center;JCIC","Taiwan Ratings Corp.;TRC","Moody's","Taiwan Economic Journal;TEJ"], ans:2},
+{id:15, pts:1.5, q:'銀行藉由內部評等模型計算出的風險限額，稱為下列何者？', opts:['信用風險值','違約機率','逾放比率','市場風險值'], ans:0},
+{id:16, pts:1.5, q:'銀行法對「利害關係人」之規範，下列敘述何者錯誤？', opts:['適用同一授信客戶之每筆或累計擔保授信金額達新臺幣 1 億元以上或銀行淨值 1%孰低者','對同一法人之擔保授信總餘額，不得超過銀行淨值 10%','對同一自然人之擔保授信總餘額，不得超過銀行淨值 2%','對所有利害關係人之擔保授信總餘額，不得超過銀行淨值二倍'], ans:3},
+{id:17, pts:1.5, q:'銀行授信或風險管理主管依主觀經驗與判斷，考量借戶有否警示性財務比率、重複計算定性指標的分數、黑名單等資訊，並做等級調整，屬於何種評等？', opts:['基本模型的評等','授信戶的個別評等','授信特徵評等','財務評等'], ans:1},
+{id:18, pts:1.5, q:'銀行在信用風險集中度的授信架構，將授信對象分成哪三種層面做總風險限額的控管？', opts:['自然人、法人與集團企業','大型企業、中型企業與小型企業','優等客戶、一般客戶與高風險客戶','客戶、產業與國家別分類'], ans:3},
+{id:19, pts:1.5, q:'銀行公會針對中小型企業的信用評分，構面包括財務狀況、經營管理，以及產業特性暨展望三項，此三項構面的評分比重為何？', opts:['50%、30%及 20%','40%、40%及 20%','40%、30%及 30%','30%、30%及 40%'], ans:1},
+{id:20, pts:1.5, q:'歐債危機時期，歐豬國家(PIIGS)經濟金融受到明顯衝擊，下列哪個不屬於歐豬國家？', opts:['西班牙','捷克','義大利','愛爾蘭'], ans:1},
+{id:21, pts:1.5, q:'S & P 國際信評機構的國家主權評等，攸關等級制度，下列敘述何者正確？ A.分成投資級與投機級兩大類 B.信用等級介於 AA 與 CCC 之間者，相同等級再細分三個層級 C.旨在反映各國「主權債」的償還能力 D.旨在反映各國政府機關所發行「權益證券」的信用品質', opts:['僅 ABC','僅 BCD','僅 ABD','ABCD'], ans:0},
+{id:22, pts:1.5, q:'國家風險的演進，大致分為三個階段涵蓋三種風險概念，下列哪項內容不符合此風險概念？', opts:['匯率風險','國家風險','外匯移轉風險','主權風險'], ans:0},
+{id:23, pts:1.5, q:'依據銀行資本適足性及資本等級管理辦法，本國銀行之普通股權益比率，自 108 年起不得低於多少？', opts:['6.375%','7.00%','8.50%','10.50%'], ans:1},
+{id:24, pts:1.5, q:'票券金融公司的資本適足率在 13%以上時，辦理短期票券之保證、背書總餘額不得超過公司淨值多少？', opts:['4 倍','5 倍','5.5 倍','6 倍'], ans:2},
+{id:25, pts:1.5, q:'證券商向主管機關申請經營衍生性業務時，最近六個月每月申報的資本適足率均須超過下列何者？', opts:['100%','150%','200%','250%'], ans:2},
+{id:26, pts:1.5, q:'下列何種風險較不屬於人身保險業的風險項目？', opts:['資產風險','信用風險','保險風險','利率風險'], ans:1},
+{id:27, pts:1.5, q:'下列何種違約屬於「尚未履行付款義務」的違約？ A.逾期放款 B.經濟違約 C.技術性違約 D.預借現金 E.催收款', opts:['僅 AB','僅 AE','僅 ACD','僅 CDE'], ans:1},
+{id:28, pts:1.5, q:'客戶申貸時，提供第三人保證可提升銀行或有債權，假設借款人與保證人的違約機率分別為 1%與 0.5%，隨著第三人保證，承貸銀行的違約機率成為下列何者？', opts:['1.50%','1.00%','0.01%','0.005%'], ans:3},
+{id:29, pts:1.5, q:'有關信用風險之暴險部位，下列敘述何者錯誤？', opts:['暴險部位依業務性質，分成表內與表外暴險','信用額度內尚未動用的授信資產，客戶隨時可能動用，致使銀行承擔「或有」的再融資風險，但此項餘額免列示於公開說明書','表內業務之暴險部位，係指客戶目前使用之融資餘額','計提信用風險資本需求額的標準法，係以表內項目之「帳面金額」乘以風險權數，來表達「風險性資產」'], ans:1},
+{id:30, pts:1.5, q:'計算非衍生性業務之信用風險性資產時，計算過程不包含下列何者？', opts:['信用相當額','交易金額','暴險額','風險權數'], ans:2},
+{id:31, pts:1.5, q:'假設常態情況的容忍水準為 1%，殖利率之標準差為 0.5%，敏感性係數β為 0.5，下列敘述何者正確？', opts:['VaR=0-2.325×1×0.005','VaR=0-2.325×1×0.01','VaR=0-2.325×0.5×0.01','VaR=0-2.325×0.5×0.005'], ans:3},
+{id:32, pts:1.5, q:'已知債券市值為 10,000 元，PVBP(Present Value of One Basis Point)為 5。利率若上升 10 基點(basis point)，債券價格將成為下列何者？', opts:['9,995 元','9,950 元','10,005 元','10,050 元'], ans:1},
+{id:33, pts:1.5, q:'有關銀行的放款對存款之比率（簡稱存放比率），下列敘述何者錯誤？', opts:['存放比率愈高，意味銀行的流動性愈低','存放比率愈高，意味銀行的流動能力愈強','存放比率愈高，意味銀行的流動性風險愈大','存放款業務為主的銀行，存放比率仍具相當參考價值'], ans:1},
+{id:34, pts:1.5, q:'銀行之流動性風險與利率風險管理的監督指標，下列敘述何者錯誤？', opts:['存款準備與流動準備，係與利率風險有關的準備部位','存款準備與流動準備，係與流動性風險有關的準備部位','利率風險以資產負債的「利率敏感性和非敏感性」為基準，設置缺口指標','流動性風險以現金流入與流出相減的「淨現金流量」為基礎，設置缺口指標'], ans:0},
+{id:35, pts:1.5, q:'有關利率風險管理的重新訂價缺口指標，下列敘述何者錯誤？', opts:['類似流動性缺口指標是以不同天期「累計」概念衡量','實務上，利率風險的缺口指標，適合觀察個別營業單位','實務上，利率風險的缺口指標，均以全行或其銀行簿的部位為主','部位幣別以新臺幣與美金計價兩種為主，人民幣計價的部位為輔'], ans:1},
+{id:36, pts:1.5, q:'下列何者非屬金融機構的作業風險監督機構？', opts:['金管會銀行局','金管會檢查局','中央銀行','內政部警政署'], ans:3},
+{id:37, pts:1.5, q:'有關作業風險的標準法，下列敘述何者錯誤？', opts:['依八種業務類別，設定計提指標','每種業務類別均以「營業毛利」作為計提指標','風險係數介於 12%與 18%之間','利用各類業務之營業利益，乘以對應的風險係數，作為「資本計提額」'], ans:3},
+{id:38, pts:1.5, q:'第二類資本之合計數額不包含下列哪一種？', opts:['長期次順位債券','特別盈餘公積','可轉換之次順位債券','營業準備及備抵呆帳'], ans:1},
+{id:39, pts:1.5, q:'「信用風險加權風險性資產」主要是因下列何種狀況導致銀行產生損失？', opts:['股票價格下跌','債券價格下跌','債券評等下跌','交易對手不履約'], ans:3},
+{id:40, pts:1.5, q:'IFRS 9 的估計方式以下列何者為基礎？', opts:['歷史損失經驗模式','有限損失認列模式','預期信用損失模式','實際損失認列模式'], ans:2},
+
+// Q41-60 2分
+{id:41, pts:2, q:'有關市場風險，下列敘述何者錯誤？', opts:['外匯由各國央行發行，因此外匯無個別市場風險，毋須計提此類風險的資本需求額，只計提一般市場風險的資本需求額','一般市場風險反映總體經濟產生的價格波動','個別市場風險反映金融工具產生的價格波動','石油、貴金屬的價格波動風險，係由個別市場風險及一般市場風險構成'], ans:0},
+{id:42, pts:2, q:'甲銀行投資 1 億元債券，年利率 3%，同時發行 1 億元定期存單，年利率 2%，請問此交易一季的淨利息利潤為多少？', opts:['$250,000','$1,000,000','$1,500,000','$1,750,000'], ans:0},
+{id:43, pts:2, q:'有關營運利潤、會計利潤和財務利潤，下列敘述何者正確？', opts:['財務利潤＝營運利潤＋會計利潤','會計利潤＝營運利潤＋財務利潤','營運利潤＝財務利潤＋會計利潤','三者非屬相同會計基礎，無法衡量'], ans:1},
+{id:44, pts:2, q:'銀行分行（營業單位）主要收入來源不包括下列何者？', opts:['供應多餘內部資金時，按照供應利率賺取的利息收入','手續費收入','承作授信業務的放款利息收入','調撥資金產生之財務投資收入'], ans:3},
+{id:45, pts:2, q:'甲企業 2019 年 12 月 31 日的流動資產為 85,951 萬元，其中現金及約當現金 35,664 萬元、應收票據及帳款淨額 28,180 萬元、存貨 10,968 萬元、預付費用 125 萬元、其他流動資產 11,014 萬元。負債總額 79,219 萬元，除長期負債 38,030 萬元外，其餘為流動負債，請問該公司的速動比率為何？（四捨五入取最接近值）', opts:['209%','199%','182%','185%'], ans:2},
+{id:46, pts:2, q:'Basel II 及 III 在世界各國推動以來，國際性銀行即朝向標準法和內部評等法併行發展，但實施內部評等法的銀行估計違約機率時，須搭配多少年以上之授信資料？', opts:['2 年','5 年','7 年','10 年'], ans:1},
+{id:47, pts:2, q:'假設 ARMs 定儲利率指數為 2.5%，銀行承作房貸之成本加碼為 2.55%，違約風險相關之信用等級加碼為 1%，請根據 ARMs 房貸之利率訂價方式，計算房貸利率為何？', opts:['6.05%','5.05%','3.55%','3.50%'], ans:1},
+{id:48, pts:2, q:'有關自用住宅貸款的敘述，下列何者錯誤？', opts:['借戶於寬限期只付本金、不付利息','「指數型」房屋貸款的利率，通常浮動計價、而非固定','無自用住宅者購買自用住宅之放款，借款期別可視需要超過 30 年','此項貸款通常以房屋作為擔保品，簡稱「抵押貸款」'], ans:0},
+{id:49, pts:2, q:'依據標準普爾信用評等機構之觀點，下列哪些指標可以衡量受評公司之現金流量是否足夠？ A.營業利益／營業收入 B.長短期借款／總資產 C.（正常營業活動的現金流量＋利息費用）／利息費用 D.借款的還本期限', opts:['僅 CD','僅 AD','僅 BCD','ABCD'], ans:0},
+{id:50, pts:2, q:"有關 Moody's 對公司債等級的定量分析，下列敘述何者正確？ A.主要指標為利息保障倍數 B.主要指標為經營效能 C.次要指標為短期償債能力，財務指標是負債比率與財務槓桿比率 D.次要指標為長期償債能力，用以判斷公司是否舉債過多", opts:['僅 AC','僅 BC','僅 AD','僅 CD'], ans:2},
+{id:51, pts:2, q:'銀行為提高普通股權益比率，可採用下列哪些措施？ A.現金增資 B.盈餘轉增資 C.不動產重估 D.發行可轉換次順位債券', opts:['僅 AB','僅 CD','僅 BCD','ABCD'], ans:0},
+{id:52, pts:2, q:'有關淨穩定資金比率，下列敘述何者錯誤？', opts:['為短期流動性量化指標','定義為可取得的穩定資金除以法定穩定資金','強調支應業務活動的資金，須一定比率來自穩定負債','自 107 年 1 月 1 日實施'], ans:0},
+{id:53, pts:2, q:'銀行因資本適足率而受到之業務規範與限制，下列敘述何者正確？ A.投資金融相關事業，其屬同一業別者，以一家為限 B.資本適足等級之銀行可發行現金儲值卡，惟金管會可限制該資本適足等級之銀行，只辦「避險」目的之衍生性業務，不可承作「交易目的」 C.申請轉投資金融相關事業的資本計提，自 2020 年開始改採國際作法，細分成重大投資、非重大投資及交叉持股三部分 D.銀行的資本等級屬於資本顯著不足，不得使用現金分配盈餘，惟可以現金買回流通在外股份', opts:['僅 AC','僅 BC','僅 AD','僅 CD'], ans:0},
+{id:54, pts:2, q:'有關授信案之回收風險，下列敘述何者錯誤？', opts:['銀行訴諸法律，用意在請求法院裁定財產之處分權，以回收相關借款','擔保品及第三人保證，是因應違約發生採取之債權保障措施，為備而不用之風險管理制度','客戶違約時，銀行沒收或出售擔保品，以降低或消除信用損失，同時將信用風險移轉為回收風險與資產價值風險','回收風險具體反映在擔保品之帳面價值'], ans:3},
+{id:55, pts:2, q:'銀行的授信客戶集中在信用等級不佳的企業，常理上使用何種方法，計提的資本額較少？', opts:['內部模型法','內部評等法','標準法','與計提方法無關'], ans:2},
+{id:56, pts:2, q:'A 銀行的表內項目及表外項目，信用風險性資產分別為新臺幣 1,500 億元與 500 億元，依現行規定須計提多少資本？', opts:['210 億元','160 億元','158 億元','120 億元'], ans:0},
+{id:57, pts:2, q:'全行的「市場風險」，依據巴賽爾委員會與金管會規範，係指資產負債表的表內及表外部位，因市場價格變動，而可能產生的已實現和未實現的損失。所稱市場價格之變動，下列敘述何者錯誤？', opts:['市場利率','市場匯率','股票價格','金融負債短部位'], ans:3},
+{id:58, pts:2, q:'假設英國政府發行 5 年期零息債券，到期一次還本、面額 1 百萬英鎊，市場顯示相同風險等級之 5 年期殖利率為 6%。當殖利率上升 1%時，由敏感性係數估算之債券價值變化，下列何者正確？', opts:['約-35,200 英鎊','約+35,200 英鎊','約-37,400 英鎊','約+37,400 英鎊'], ans:0},
+{id:59, pts:2, q:'銀行財務部門的交易員，因參與資金調撥或買賣過程，須承擔價格風險責任，則下列敘述何者錯誤？', opts:['交易員通常依資金部位之交易對象和商品種類區分','交易員依交易對象區分，可分為同業互拆交易員和公司戶交易員','交易員依商品種類區分，可分為固定收益證券交易員、權益證券交易員和外匯交易員','當交易發生違約，相關交易員不須承擔信用風險，但須承擔價格風險'], ans:3},
+{id:60, pts:2, q:'觀察銀行是否存在嚴重的流動性風險，下列敘述何者錯誤？', opts:['對外籌資窒礙難行，組織內部彼此牽制，推動困難','借款客戶嚴重違約，導致銀行發生擠兌，宣告破產','存款客戶嚴重違約，導致銀行發生擠兌，宣告破產，俗稱致命性風險(Fatal Risk)','銀行資產負債項目，長短期結構不一致，呈現負缺口部位愈來愈大'], ans:2},
+];
+const RAW_13 = [
+  {n:1,text:"面對風險問題的態度，下列何者錯誤？",opts:["主管責任大於部屬","使用最高且相同的單一行為標準看待所有員工與主管","不可忽略組織成員的權責差異","宜區分出資的所有者與被雇用的員工"],ans:1,pts:1.5},
+  {n:2,text:"下列何種風險不包括在客戶「信用風險值」的計算過程？",opts:["違約風險(Default Risk)","回收風險(Recovery Risk)","暴露風險(Exposure Risk)","作業風險(Operation Risk)"],ans:3,pts:1.5},
+  {n:3,text:"銀行自行建立的內部評等法，優點中未包括下列何者？",opts:["反應個別客戶之違約風險","反應個別客戶之暴露風險","反應個別客戶之回收風險","反應個別客戶之作業風險"],ans:3,pts:1.5},
+  {n:4,text:"下列何者不是經濟移轉價格(Economic Transfer Prices)的構成要素？",opts:["預定的利潤目標","與資金來源有關的借款成本","與信用風險有關的呆帳準備","與流動性風險有關的流動性貼水"],ans:0,pts:1.5},
+  {n:5,text:"利潤中心制度最好使用下列何者當作績效衡量指標？",opts:["營業利益","邊際貢獻","可控制利益","淨利(Net Income)"],ans:2,pts:1.5},
+  {n:6,text:"可控制成本不包括下列何項？",opts:["直接材料","直接人工","沉沒成本","半變動成本"],ans:2,pts:1.5},
+  {n:7,text:"本國銀行的美金部位為短部位時，市場出現美金貶值，該銀行的匯率風險將如何變化？",opts:["無關","不變","降低","提高"],ans:2,pts:1.5},
+  {n:8,text:"假設A銀行持有本金$10,000、票面利率固定5%之5年期債券外，其餘資產均為現金；負債部分只發行一年到期的定期存單，金額$8,000，固定利率2%，到期後發行新存單的利率隨市場走勢調整，並預期未來無另外資產。市場利率在第一年年底，若上升50個基準點，請問第二年年底的淨利息利潤，相較於第一年年底變動多少？",opts:["減少$50","減少$40","增加$40","增加$50"],ans:1,pts:1.5},
+  {n:9,text:"針對借款企業，下列何者非屬銀行之經常性融資業務？",opts:["票據融通","住宅用之房屋抵押貸款","擔保透支","短期放款"],ans:1,pts:1.5},
+  {n:10,text:"有關銀行的票據承兌業務，下列何者錯誤？",opts:["銀行代替買方，為其賣方所發匯票之付款人提供承兌，稱為「買方委託承兌」","買方業者基於資金調度考量，進口貨物時，可藉由開發「即期信用狀」取代「遠期信用狀」","銀行受理之賣方委託承兌，旨在協助賣方將取得的「遠期支票」轉換為「銀行承兌匯票」","票據承兌業務屬於銀行授信業務之一"],ans:1,pts:1.5},
+  {n:11,text:"企業金融業務之放款利率＝基準利率＋風險加減碼，有關風險加減碼下列何者錯誤？",opts:["信用等級加碼","外匯實績加減碼","存款實績加減碼","借款期別加減碼"],ans:3,pts:1.5},
+  {n:12,text:"有關自用住宅抵押貸款，下列敘述何者錯誤？",opts:["依據銀行法規定，購買或建造住宅之放款期限不得超過二十年","寬限期係指貸款期間只付利息，不攤還本金","求償順位要求，先向借款人求償，次就不足部分向保證人求償","銀行辦理自用住宅放款，不得要求提供連帶保證人"],ans:0,pts:1.5},
+  {n:13,text:"下列哪項業務非屬消費金融業務？",opts:["信用卡循環貸款","汽車貸款","應收帳款融資貸款","房屋修繕貸款"],ans:2,pts:1.5},
+  {n:14,text:"根據國際信用評等機構Standard & Poor's的信用等級分類，下列何者屬於「投資等級」債券？",opts:["BBB＋","BB","B＋","CCC+"],ans:0,pts:1.5},
+  {n:15,text:"下列哪項不符企業的非公開舉債(Private Debt)？",opts:["銀行借款","增資發行普通股","保單借款","證券金融公司提供的融資"],ans:1,pts:1.5},
+  {n:16,text:"銀行承作中小企業授信時，尋求「中小企業信保基金」給予保證，對於債權銀行的信用風險有何影響？",opts:["降低","提高","不變","無關"],ans:0,pts:1.5},
+  {n:17,text:"授信對象若在英屬維京群島、開曼群島、百慕達群島或其他免稅地區註冊，但未實際營運，也無提供十足擔保時，如何認定國家別？",opts:["以承擔償還責任或保證責任者之法定國籍歸屬","以資金主要使用所在地","不須納入國別認定","按照屬地或屬人主義歸屬均可"],ans:1,pts:1.5},
+  {n:18,text:"風險趨避(Risk Averse)的債權銀行，哪項內容不符管理理念？",opts:["面對信用等級越佳客戶，給予越高風險限額","期待利息利潤越多越好，但利潤增加到某種程度後，滿足的效用呈現遞減","面對信用等級越佳客戶，儘管能夠賺取可觀利息利潤，也不願提高風險限額","屬於理性的授信行為"],ans:2,pts:1.5},
+  {n:19,text:"透過借款企業的財務報表，建立的評等模式，稱為何種評等？",opts:["基本模型之評等","財務評等","授信戶評等","授信特徵評等"],ans:1,pts:1.5},
+  {n:20,text:"有關國家主權評等之預告機制，下列敘述何者錯誤？",opts:["預告機制包括觀察名單和展望兩種制度","觀察名單反映被觀察國家未來一年，信用等級可能朝向哪種變動","觀察國家為正向者，政府部門發行的債券或主權評等在短期內可能調升","展望機制著眼於政府發行的長期債務，未來一至二年的信用走向"],ans:1,pts:1.5},
+  {n:21,text:"有關信用違約交換（Credit Default Swap;簡稱CDS）的特性與應用，下列敘述何者不符合？",opts:["該指標可檢視交易對手國於國際金融市場的信用狀況","CDS加碼101基點，等於1.01%","單一事件造成某國CDS價格低於原來標準，且連續發生數日時，銀行可能凍結該國的風險限額","單一事件造成某國CDS價格高於原來標準，且連續發生數日時，銀行可能凍結該國的風險限額"],ans:1,pts:1.5},
+  {n:22,text:"台灣的票券金融公司資本適足率未達多少時，不得設立分公司？",opts:["未達6%","未達8%","未達10%","未達12%"],ans:1,pts:1.5},
+  {n:23,text:"依據銀行資本適足性及資本等級管理辦法，槓桿比率係指下列何者？",opts:["第一類資本淨額／暴險總額","第一類資本淨額／總資產","合格資本／暴險總額","總負債／總資產"],ans:0,pts:1.5},
+  {n:24,text:"作業風險管理之涵蓋範圍，包括下列哪些項目？A.內部人員作業失誤、B.電腦系統當機、C.組織變革與創新、D.破壞環境生態",opts:["僅A、B","僅C、D","僅A、B、C","A、B、C、D"],ans:0,pts:1.5},
+  {n:25,text:"證券商的資本適足率，計算範圍包括下列哪些？A.市場風險、B.信用風險、C.作業風險、D.財富管理通路風險",opts:["僅A","僅A、B","僅A、B、C","A、B、C、D"],ans:2,pts:1.5},
+  {n:26,text:"金融控股公司的資本適足率管理未達標準，主管機關得採行下列哪些措施？A.盈餘不得以現金分配、B.限制給付董事、監察人酬勞、C.命令限期裁撤子公司之分支機構或部門、D.命令其於一定期間內處分所持有被投資事業之股份",opts:["僅A","僅A、B","僅B、C、D","A、B、C、D"],ans:3,pts:1.5},
+  {n:27,text:"客戶的「直接放款風險」，通常使用下列何者衡量暴露風險？",opts:["借款金額","還款金額","未還清餘額","融資額度"],ans:2,pts:1.5},
+  {n:28,text:"負責授信業務的清算、交割與保全任務的作業中心或債權管理部門，扮演信用風險的何種角色？",opts:["前台","中台","後台","與信用風險無關"],ans:2,pts:1.5},
+  {n:29,text:"有關信用風險的「標準法」，下列敘述何者錯誤？",opts:["「標準法」是依授信對象之信用等級，決定風險權數","授信對象之信用等級，隨著違約機率而改變","授信對象之違約機率，反映市場風險大小","資產規模、市場展望等因素，皆可作為估算違約機率之重要指標"],ans:2,pts:1.5},
+  {n:30,text:"自2017年12月31日起，借款人以自用住宅做為十足擔保，設定抵押權於債權銀行以取得資金者，有關「風險權數」之敘述，下列何者正確？",opts:["一律僅適用45%風險權數","貸放比率在75%以下之貸款，適用25%的風險權數","貸放比率在75%以下之貸款，適用35%的風險權數","貸放比率在75%以上之貸款，適用55%的風險權數"],ans:2,pts:1.5},
+  {n:31,text:"假設容忍水準為1%，標準差為0.6%，敏感性係數β為0.5，下列敘述何者正確？",opts:["VaR = 0 － 2.325 × 0.5 × 0.005","VaR = 0 － 2.325 × 0.6 × 0.006","VaR = 0 － 2.325 × 0.5 × 0.01","VaR = 0 － 2.325 × 0.5 × 0.006"],ans:3,pts:1.5},
+  {n:32,text:"藉由「向下風險」衡量市場風險時，下列敘述何者錯誤？",opts:["向下風險，著重在不利方向之變動，對部位價值之影響","以盈餘指標衡量時，向下風險係在容忍水準假設下，估算最差情況剩下多少盈餘","市場風險值=損失波動幅度×波動倍數","操作越保守，市場風險的容忍度越高，越期待投資時避免損失超過門檻"],ans:3,pts:1.5},
+  {n:33,text:"有關市場風險之管理指標，不包含下列何者？",opts:["市場風險部位概況","市場風險之評價損益概況","市場走勢","敏感性風險因子及權益證券之市場風險值"],ans:2,pts:1.5},
+  {n:34,text:"有關銀行之利率風險管理，下列敘述何者錯誤？",opts:["「資產管理」為主要工具，不重視「負債管理」","須評估銀行的資金成本與運用收益","「重新訂價缺口模型」為主要分析工具","透過資產負債表，探討資金來源與資金運用項目的系統分析"],ans:0,pts:1.5},
+  {n:35,text:"基於獲利性考量，市場利率由低往高攀升時，銀行宜逐步擴大哪種缺口部位？",opts:["負缺口部位","正缺口部位","零缺口部位","市場利率與缺口部位無關"],ans:1,pts:1.5},
+  {n:36,text:"金融商品的流動性，是指下列何種特性？",opts:["獲利能力","變現能力","償債能力","違約機率"],ans:1,pts:1.5},
+  {n:37,text:"為避免投資人交易匯率類複雜性較高之商品，導致重大風險，主管機構限制此類的契約期限不得超過下列何者？",opts:["三個月","六個月","一年","五年"],ans:2,pts:1.5},
+  {n:38,text:"金管會「銀行資本適足性及資本等級管理辦法」第2條第1項，定義自有資本與風險性資產之比率不包括下列哪個項目？",opts:["法定資本","資本適足率","普通股權益比率","第一類資本比率"],ans:0,pts:1.5},
+  {n:39,text:"普通股權益之合計數，不包含下列哪種？",opts:["庫藏股","預收股本","資本公積","累積盈餘"],ans:0,pts:1.5},
+  {n:40,text:"第二類資本之合計數，不包含下列哪種？",opts:["長期次順位債券","特別盈餘公積","可轉換之次順位債券","營業準備及備抵呆帳"],ans:1,pts:1.5},
+  {n:41,text:"銀行要達到風險分散效應，需具備下列何種特徵？",opts:["銀行的每股盈餘大於個別業務的每股盈餘相加","銀行的總經濟資本承擔大於個別業務的經濟資本相加","銀行的總作業成本小於個別業務的作業成本相加","銀行的總風險小於個別業務不同風險的相加"],ans:3,pts:2},
+  {n:42,text:"銀行將資金貸放給違約機率高者，卻未順勢提高其借款利率的授信行為，稱為下列何者？",opts:["不確定性","道德危險","金融中介","逆選擇"],ans:3,pts:2},
+  {n:43,text:"下列哪個敘述非屬適當的責任中心分類？",opts:["成本中心的作業活動具有客觀明確的投入產出關係時，稱為機械性的成本中心","利潤中心提供的金融業務或服務，是高階主管主導售價時，稱為「人為」的利潤中心","利潤中心提供的金融業務或服務，由市場供需決定售價時，稱為「自然」的利潤中心","成本中心的作業活動在投入產出關係不明確，而困難客觀衡量時，稱為標準成本中心"],ans:3,pts:2},
+  {n:44,text:"銀行的營業單位遇到資金剩餘時，透過聯行往來供應資金適用的利率，係指下列何者？",opts:["供應利率","借用利率","補貼利率","懲罰利率"],ans:0,pts:2},
+  {n:45,text:"銀行的營業單位有放款資產120億元及存款負債80億元，其中不足的40億元資金，由財務處以利率8%向同業融資，在聯行往來利率為7%的基礎下，計算財務處的財務利潤為多少？",opts:["虧損3.2億元","虧損0.4億元","獲利0.4億元","獲利2.8億元"],ans:1,pts:2},
+  {n:46,text:"乙公司2020年度損益表的主要會計科目為：營業收入166,228萬元、營業成本92,304萬元、營業費用13,384萬元、利息費用1,858萬元、處分固定資產損失99萬元、匯兌損失33萬元，請問該公司的財務費用率為多少？",opts:["0.54%","0.84%","1.04%","1.14%"],ans:3,pts:2},
+  {n:47,text:"下列哪項內容不符合消費金融的授信5P原則？",opts:["資產取得或債務償還屬於「資金用途」的說明範圍","客戶所得來源屬於「還款來源」的說明範圍","申貸時有否提供擔保品或請第三人保證，屬於「債權保障」的說明範圍","客戶的責任感、發展潛力和其他特質，屬於「授信展望」的說明範圍"],ans:3,pts:2},
+  {n:48,text:"有關信用卡業務的管理，下列敘述何者錯誤？",opts:["發卡銀行核發的信用卡，包括正卡及附卡","發卡銀行的「入帳」扣款日，通常是特約商店辦理請款的收款日","持卡人在銀行扣款日只繳「最低應繳金額」時，須按「刷卡金額」計算利息費用","針對持卡人的利息費用，銀行從「扣款日」的未還清金額起算"],ans:2,pts:2},
+  {n:49,text:"公司債等級之決定因素，攸關「定量分析」時，下列何者最為重要？",opts:["利息保障倍數","短期償債能力","長期償債能力","獲利能力"],ans:0,pts:2},
+  {n:50,text:"信用評等機構定期發布的信用等級，下列何項不符合銀行的管理用途？",opts:["屬於外部評等","評等資訊有助於篩選外國金融同業","承作國外聯貸案件時，有助於認識借款客戶的信用體質","評等資訊無法提供海外債票券「附買回」或「附賣回」交易對象的篩選"],ans:3,pts:2},
+  {n:51,text:"基於風險管理需要，本國銀行和陸資銀行之業務往來，下列哪些應設定限額？A.進口融資墊款 B.出口融資墊款 C.資金拆放 D.保兌墊款",opts:["A、C","B、C","B、D","A、B、C、D"],ans:3,pts:2},
+  {n:52,text:"有關淨穩定資金比率，下列敘述何者錯誤？",opts:["為短期流動性量化指標","定義為可取得的穩定資金除以法定穩定資金","強調支應業務活動的資金，須一定比率來自穩定負債","自107年1月1日實施"],ans:0,pts:2},
+  {n:53,text:"某銀行的資本適足率為9.5%、第一類資本比率為8.0%、普通股權益比率7.5%，依據銀行資本等級劃分標準，應為下列何者？",opts:["資本適足","資本不足","資本顯著不足","資本嚴重不足"],ans:1,pts:2},
+  {n:54,text:"銀行經營業務面對違約行為的挑戰，下列敘述何者錯誤？",opts:["客戶的市場「淨值」為負，稱為經濟違約","逾期放款、催收款及呆帳，屬於尚未履行付款義務之違約","交易對手未遵守契約規定的違約，稱為技術性違約","掌握擔保品的處分權與第三人的保證，即無違約問題"],ans:3,pts:2},
+  {n:55,text:"依規定授信資產分成五類，並依授信資產債權餘額一定比率提列放款損失準備，下列何者錯誤？",opts:["第一類正常授信者，無須計提損失準備","第二類應予注意者，2%","第三類可望收回者，10%","第五類收回無望者，100%"],ans:0,pts:2},
+  {n:56,text:"甲銀行（賣方）與乙銀行（買方）承作CDS合約，名目本金為100元，逐日清算價值(mark-to-market)若為-3元，則衍生性金融商品的當期暴險額為多少？",opts:["0元","-3元","+3元","+100元"],ans:0,pts:2},
+  {n:57,text:"當「利率敏感性係數」為5，且殖利率上升0.01%時，原來為1百萬元的債券，市場價格將變為下列何者？",opts:["999,500元","1,000,500元","999,100元","1,000,100元"],ans:0,pts:2},
+  {n:58,text:"假設英國政府發行5年期純折扣債券，到期一次還本、面額1百萬英鎊，市場顯示相同風險等級之5年期殖利率為6%。假設英鎊對美元為1:1.3時，英國公債之美元現值為下列何者（取最接近值）？",opts:["約971,435","約916,448","約1,029,721","約1,091,373"],ans:0,pts:2},
+  {n:59,text:"金融機構的資產與負債，缺口部位越大時，則：",opts:["利率風險的波動越小","利率風險的波動越大","利率風險不變","作業風險越低"],ans:1,pts:2},
+  {n:60,text:"原則上，採用「標準法」計提作業風險的資本額，相較於「基本指標法」，通常對資本計提的影響為：",opts:["較少","較多","相同","兩者間無法比較"],ans:0,pts:2},
+];
+const RAW_14 = [
+  {id:1,p:1,t:"銀行爰用「信用風險值」當作放款權限設置準則時，下列何者屬於無法反映的個別客戶風險？",o:["市場風險","違約風險","暴露風險","回收風險"],a:0},
+  {id:2,p:1,t:"關於風險管理的組織運作方式，下列敘述何者錯誤？",o:["強調風險產生單位與監督單位宜相互隸屬","風險管理的決策過程，涵蓋「從上而下」與「由下往上」兩種","不論哪種風險均應詳細釐清前台、中台及後台的職掌，集中控制、分權營運","業務管理部門須定期評估所有營業單位的營業概況，包括不同業務的收支、利潤與風險承擔"],a:0},
+  {id:3,p:1,t:"有關資產負債管理委員會之權責，下列敘述何者錯誤？",o:["審核全行作業風險的緊急應變計畫","審核流動性管理指標的門檻標準","審核利率風險之避險策略","審核金融同業的拆款額度"],a:0},
+  {id:4,p:1,t:"關於成本中心，下列敘述何者錯誤？",o:["成本中心的主管僅能控制成本或費用","成本中心以追求產品或服務成本最低為其努力目標","成本中心主管無權參與選擇各項投入資源的標準及來源","成本中心適用的單位，「無權決定」產量或服務多寡，以及產量或服務售價"],a:2},
+  {id:5,p:1,t:"轉投資類型的投資中心，宜使用下列何者當作績效衡量指標？",o:["銷售額","內外部損益","資本或股權投資的報酬率","可控制成本"],a:2},
+  {id:6,p:1,t:"經濟移轉價格通常考量下列哪些因子？ A.作業成本 B.與資金來源有關的借款成本 C.與流動性風險有關的流動性貼水 D.與信用風險有關的呆帳準備",o:["僅 B","僅 A、B","僅 B、C、D","A、B、C、D"],a:3},
+  {id:7,p:1,t:"銀行基於規避匯率風險，最好保持每種幣別的資產與負債相同。所謂資產與負債相同，不包括下列何者？",o:["金額大小力求相近","到期日結構力求相近","匯率與利率走勢力求相近","平均期限(Duration)力求相近"],a:2},
+  {id:8,p:1,t:"假設小王購買一張期別 2 年、AA 等級、平價發行的本國債券，該債券的票面價值$100,000 且票面利率為每年 4%，經過一年以後，該債券被信用評等機構調降評等，導致該債券的市場殖利率從原本的 4%上升至 5%，請問該債券遭調降評等，導致市場價值變動多少？",o:["減少$962","減少$952","增加$952","增加$962"],a:1},
+  {id:9,p:1,t:"衡量公司之短期償債能力，下列何者正確？",o:["速動比率＝速動資產／速動負債","速動比率＝（流動資產－預付費用）／速動負債","速動比率＝速動資產／流動負債","速動比率＝流動資產／速動負債"],a:2},
+  {id:10,p:1,t:"關於應收帳款代收融資業務，下列敘述何者錯誤？",o:["係根據企業尚未收妥的應收帳款，提供週轉資金並賺取利息收入","有追索權的應收帳款管理商，得向商品或勞務供應者追討墊付之帳款","無追索權的授信對象為商品或勞務的提供者","銀行可要求應收帳款讓與者額外負擔保險費用，以降低信用風險"],a:2},
+  {id:11,p:1,t:"銀行辦理的短期債務保證，下列哪種項目不屬於此類業務？",o:["記帳稅款","預收定金之返還","預付款之返還","押標金"],a:0},
+  {id:12,p:1,t:"發卡銀行辦理的信用卡業務，主要有三種收入來源，不包含下列何者？",o:["利息收入","國外刷卡之匯差收入","手續費收入","向特約商店收取折扣費用"],a:1},
+  {id:13,p:1,t:"某甲的月收入平均 6 萬元，目前的無擔保債務僅有向乙銀行申辦信用卡，刷卡使用尚有的循環信用餘額 80 萬元。某甲打算再向丙銀行申辦信用貸款，依主管機關規定，請問某甲最高可貸多少金額？",o:["32 萬元","42 萬元","52 萬元","62 萬元"],a:2},
+  {id:14,p:1,t:"依據標準普爾信評公司之評等架構，下列哪些因子會影響營運風險之規模？ A.產業發展前景 B.產品分散程度 C.市場競爭地位 D.管理階層的領導能力",o:["僅 A","僅 B、C","僅 A、B、C","A、B、C、D"],a:3},
+  {id:15,p:1,t:"下列哪項不屬於企業的非公開舉債(Private Debt)？",o:["銀行借款","發行公司債","保單借款","證券金融公司提供的融資"],a:1},
+  {id:16,p:1,t:"銀行依照授信法規，對「所有利害關係人」的擔保授信總餘額，不得超過銀行淨值多少倍數？",o:["1 倍","1.5 倍","2 倍","2.5 倍"],a:1},
+  {id:17,p:1,t:"授信業務的系統性信用風險，不包括哪項影響因素？",o:["產業環境","總體環境","政治及社會因素","個別借款客戶"],a:3},
+  {id:18,p:1,t:"授信資產的配置，重視「報酬率與風險」構成的效率原則，下列哪項內容符合該原則？",o:["追求短期平均成本最低","追求長期生產成本最低","承擔高風險時，要求對應產生高報酬","低風險時，仍要追求高報酬"],a:2},
+  {id:19,p:1,t:"授信客戶的國家別歸屬，實務上採法定歸屬。假設本國 A 銀行之香港分行對位於新加坡之美商Ｂ公司辦理授信，且由 B 公司之美國母公司 C 提供保證。請問該授信客戶的國家別歸屬應為何國？",o:["臺灣","中國","新加坡","美國"],a:3},
+  {id:20,p:1,t:"國家主權評等的信用等級極可能在三個月內調升時，國際信用評等機構會將該國列於下列何者？",o:["正向觀察名單","正向展望","穩定展望","正向調升名單"],a:0},
+  {id:21,p:1,t:"依據 S&P 的國家主權評等，非投資級是指下列何者？",o:["A 等級以下","BBB 等級以下","BB 等級以下","B 等級以下"],a:2},
+  {id:22,p:1,t:"A 銀行在 110 年 12 月底之信用風險加權風險性資產為新臺幣（以下同）1,000 億元，市場風險和作業風險應計提資本各為 5 億元，請問三種風險合計的加權風險性資產為下列何者？",o:["1,000 億元","1,005 億元","1,010 億元","1,125 億元"],a:3},
+  {id:23,p:1,t:"有關槓桿比率，下列敘述何者錯誤？",o:["目的係用來補充以風險衡量為基礎之最低資本要求","槓桿比率之分子為第一類資本淨額","槓桿比率之分母為暴險總額","最低要求的槓桿比率為 6%"],a:3},
+  {id:24,p:1,t:"銀行為提高普通股權益比率，可採用下列哪些措施？ A.現金增資 B.盈餘轉增資 C.不動產重估 D.發行可轉換次順位債券",o:["僅AB","僅CD","僅BCD","ABCD"],a:0},
+  {id:25,p:1,t:"保險業的資本適足率多少時，會被視為資本顯著不足？",o:["最近二期淨值比率均未達百分之三且其中至少一期在百分之二以上","200%以上，未達 250%","150%以上，未達 200%","50%以上，未達 150%；最近二期淨值比率均未達 2%且在 0 以上"],a:3},
+  {id:26,p:1,t:"有關金控公司之敘述，下列何者正確？ A.金控公司對信託子公司持股至少 50%，才具有控制權 B.金控公司對所有非金融相關事業總投資，不得超過金控公司淨值 15% C.金控公司對創業投資子公司的持股，不得超過被投資公司股份總數 10%",o:["僅AB","僅AC","僅BC","ABC"],a:0},
+  {id:27,p:1,t:"實務上，銀行的「債權管理」會發生回收風險，該回收風險不包括下列何者？",o:["擔保品風險","第三人保證的風險","簽訂的法律契約風險","違約機率固定且已知的風險"],a:3},
+  {id:28,p:1,t:"有關信用風險的衡量類型，不包含下列何者？",o:["直接放款風險","或有風險（如承兌）","交割日風險","交割後風險"],a:3},
+  {id:29,p:1,t:"信用風險標準法設定的風險權數，遵循「信用等級越差，權數越高」原則，當授信對象為政府機關時，有關信用等級與適用權數，下列何者錯誤？",o:["AAA 至 AA─，0%","A+至 A─，10%","BBB+至 BBB─，50%","BB+至 B─，100%"],a:1},
+  {id:30,p:1,t:"A 銀行的信用等級為 AAA─，B 銀行的信用等級為 A+，當 B 銀行買入 A 銀行發行之七年期金融債券新臺幣 1 億元時，B 銀行持有此筆金融債券，構成多少信用風險性資產？",o:["1 億元","0.5 億元","0.2 億元","0"],a:2},
+  {id:31,p:1,t:"假設債券部位的投資損失符合常態分配，單尾的容忍水準 2.5%當作損失門檻，殖利率的標準差為 0.5%，敏感性係數為 1 時，下列市場風險值(VaR)的敘述何者正確？",o:["VaR=0－1.96×1×0.005","VaR=0－1.96×1×0.025","VaR=0－1.645×1×0.005","VaR=0－2.325×1×0.005"],a:0},
+  {id:32,p:1,t:"銀行藉由「損失波動幅度」與「波動倍數」的相乘，估算部位何種風險指標？",o:["信用風險值或限額","市場風險值或限額","作業風險值或限額","信用損失的期望值與標準差"],a:1},
+  {id:33,p:1,t:"王先生持有與大盤風險類似的股票組合市值 500 萬元，年報酬的標準差為 20%，假設一年有 250 個交易日，報酬率彼此獨立，且波動同質的常態分配，在單尾容忍水準 5%下，一天的市場風險值(VaR)最接近下列何者？【標準常態值：N(0.95)=1.65，N(0.975)=1.96】",o:["10 萬元","12 萬元","165 萬元","196 萬元"],a:0},
+  {id:34,p:1,t:"銀行「存款準備金」之構成項目中，下列項目何者錯誤？",o:["儲蓄存款","庫存現金","開立在臺灣銀行的「票據交換清算帳戶」存款","開立在央行或受託管理機構之存款準備金甲戶與乙戶之存款"],a:0},
+  {id:35,p:1,t:"下列資產何者的「利率敏感性」最低？",o:["現金","股票","期貨","債券"],a:0},
+  {id:36,p:1,t:"下列哪項「會計科目」屬於負債，不可當作流動準備的資產項目？",o:["金融業互拆淨貸差","金融業互拆淨借差","超額準備","持有政府公債"],a:0},
+  {id:37,p:1,t:"下列何者不是計提作業風險資本需求額的方法？",o:["標準法","風險值法","進階衡量法","基本指標法"],a:1},
+  {id:38,p:1,t:"有關金融機構的作業風險，下列何者非屬主要監督機構？",o:["金管會銀行局","金管會檢查局","中央銀行","內政部警政署"],a:3},
+  {id:39,p:1,t:"主管機關於必要時，得要求銀行提列抗景氣循環的緩衝資本，並以普通股權益第一類資本支應，下列何者為計提比率的限制？",o:["最低不得小於 2%","最高不超過 2%","最高不超過 2.5%","最低不得小於 3%"],a:2},
+  {id:40,p:1,t:"普通股權益之合計數，不包含下列哪種？",o:["庫藏股","預收股本","資本公積","累積盈餘"],a:0},
+  {id:41,p:2,t:"台灣在實施新的資本適足規範後，對於資本風險的衡量，集中在下列哪四大要項上？ A.信用風險 B.市場風險 C.價格風險 D.作業風險 E.流動性風險",o:["ABCD","ABCE","ABDE","BCDE"],a:2},
+  {id:42,p:2,t:"銀行根據風險胃納、策略及管理所需建立之損失機率範圍，進一步計算非預期損失的資本需求額，名稱為下列何者？",o:["法定資本","經濟資本","已投入資本","緩衝資本"],a:1},
+  {id:43,p:2,t:"有關作業基礎成本制度(Activity-Based Costing, ABC)，下列敘述何者正確？",o:["金融服務業面對的是人的交易行為，人的慣性行為使得「標準」作業很容易設定","ABC 制度的各項作業成本，是由作業動因的作業量除以「動因費率」計算而得","ABC 制度的作業成本，不須納入每項作業的「風險成本」","ABC 成本制度的特色之一，在於能夠區分個別業務及客戶的績效差異"],a:3},
+  {id:44,p:2,t:"A 銀行目前提供客戶約 1%的存款利率，而對客戶的貸款利率為 2.5%，若該行存放比率為 80%。請問該行每吸收 1,000 萬元存款後將其貸出時，在不考慮相關成本下，可獲得多少利潤？",o:["25 萬元","15 萬元","12 萬元","10 萬元"],a:2},
+  {id:45,p:2,t:"銀行對外舉借期限一年、年利率 1%的債務，支應兩年、年報酬率 2%的資產，第一年結束，銀行在該年有利息利潤還是利息損失？原來債務一年後到期，需要重新舉債，隱含再融資風險，如果第二年新債務的年利率為 3%，第二年產生利息利潤還是利息損失？",o:["第一年：1%利息利潤，第二年：1%利息損失","第一年：1%利息損失，第二年：1%利息利潤","第一年：1%利息利潤，第二年：2%利息損失","第一年：1%利息損失，第二年：2%利息利潤"],a:0},
+  {id:46,p:2,t:"在授信契約的保障條款中，下列何者不屬於正向條款？",o:["借戶須定期陳送財務報表","借戶未獲得債權銀行同意，不得發行新債","借戶的利息保障倍數須大於 3","借戶的資產報酬率須大於 5%"],a:1},
+  {id:47,p:2,t:"若客戶的住宅狀況有下列四種：A.為本人或配偶的房屋，且該房屋設定抵押權予本行、B.為本人或配偶的房屋，且該房屋設定抵押權予他人、C.為本人或配偶的房屋，且該房屋未設定他項權利、D.房屋為家族所有。銀行辦理消費性放款的信用評分時，請問評分由高至低依序為何？",o:["ABCD","DABC","CABD","CBAD"],a:2},
+  {id:48,p:2,t:"張先生以市價 1,200 萬的房屋向 A 銀行貸款，A 銀行核予之貸放成數為 75%後，張先生再向 T 銀行申請二胎房貸，T 銀行依其風險容忍度以第一順位質權設定金額的 15%核予張先生二胎房貸，請問張先生可由 A 銀行及 T 銀行獲得的總貸款金額為多少？（依一般實務慣例，第一順位銀行通常會以貸放金額的 1.2 倍設定質權）",o:["960 萬","1,062 萬","1,080 萬","1,200 萬"],a:1},
+  {id:49,p:2,t:"有關受評公司資本結構之長期償債能力，下列何者不宜當作主要衡量指標？",o:["長短期借款／總資產","（長短期借款+或有負債)／（長短期借款+或有負債+股東權益）","資產重估增值（不包括無形資產）","比率值愈小，財務風險愈低"],a:2},
+  {id:50,p:2,t:"有關 Moody's 信評機構對公司債定量分析之敘述，下列何者錯誤？",o:["主要指標是利息保障倍數","流動與速動比率：比率值愈高，財務風險愈大","負債比率：比率值愈高，財務風險愈大","財務槓桿比率：比率值愈高，長期償債能力愈差"],a:1},
+  {id:51,p:2,t:"為有效控制國家風險，避免外幣債權之風險過度集中在同等級或低等級之風險國家，主管機關要求銀行逐日統計並定期提報董事會，相關說明何者正確？ A.授信業務按目前放款餘額計算暴險值 B.投資業務分成股權投資、有價證券投資及外匯交易三種，其中股權投資按交割前名目本金計算暴險值 C.對國外銀行之資金拆放、同業進出口融資墊款等，按使用餘額計算暴險值",o:["僅AB","僅AC","僅BC","ABC"],a:1},
+  {id:52,p:2,t:"臺灣的主管機關對於資本等級不同的銀行，規範的業務項目跟著不同，下列敘述何者錯誤？",o:["資本適足等級之銀行，可辦理「財富管理」業務","資本適足等級之銀行，資本適足率依規定加計，可轉投資「非金融」相關事業","銀行呈現資本不足時，主管機關便得「限制或禁止」其與利害關係人之授信或其他交易","銀行的資本等級屬於資本不足、顯著不足或嚴重不足時，主管機關可命令銀行或其負責人在期限內，提出資本重建或其他財務業務改善計畫"],a:2},
+  {id:53,p:2,t:"依銀行流動性覆蓋比率實施標準，有關流動性覆蓋比率，下列敘述何者錯誤？",o:["自 108 年起不得低於 100%","輸出入銀行、外國銀行在臺分行，不適用本標準","指合格高品質流動性資產總額除以未來 60 個日曆日之淨現金流出總額","銀行應按月計算並申報流動性覆蓋比率"],a:2},
+  {id:54,p:2,t:"有關違約、違約風險及違約事件，下列敘述何者錯誤？",o:["違約風險係由違約事件的發生機率加以描述","交易對手未遵守契約規定之違約，屬於技術性違約","逾期放款係指屆清償期達六個月以上，仍無法繳交本金或利息者","經濟違約，係指授信客戶總資產市值低於總負債市值"],a:2},
+  {id:55,p:2,t:"有關信用風險的類型與暴露風險，下列敘述何者錯誤？",o:["土建融案件之擔保品風險使用擔保成數衡量，亦即實際貸款額佔可貸值的比率(Loan-to-Value)，擔保成數越高，銀行債權保障越低","授信客戶未依還款計畫逕自提前還款，構成「提前還款風險」(Prepayment Risk)，性質類似「再投資風險」","衍生性業務之「當期暴險額」，反映目前的暴露風險，有別於反映未來可能存在風險之「潛在暴險額」","信用額度內未被動用之授信資產，稱為「放款承諾」，此項承諾使銀行承擔或有之「再投資風險」"],a:3},
+  {id:56,p:2,t:"某銀行承做兩筆衍生性金融交易，其一為名目本金$200,000，期別 5 年的利率交換契約，計算權數為 0.005，當期暴險額為$5,000。另一筆為名目本金$100,000，期別 3 年的外匯交換契約，計算權數為 0.05，當期暴險額為$3,000，請問該銀行的信用相當額為何？",o:["3,000 元","6,000 元","7,000 元","14,000 元"],a:3},
+  {id:57,p:2,t:"不論單一金融商品、組合部位或全行資產負債觀點，衡量「市場風險」最常見的市場因素不包括下列何者？",o:["利率","匯率","生產要素成本","非生產要素的固定成本"],a:3},
+  {id:58,p:2,t:"有關市場風險標準法與內部模型法，下列敘述何者錯誤？",o:["標準法在正常情形，可使市場風險之門檻設計及風險配置更加精緻","銀行可使用內部模型法，計算各部位之市場風險值與資本計提額","常理上，內部模型法在風險衡量精細程度優於標準法，計提的資本需求額也較標準法少","銀行可使用標準法計算各部位之市場風險限額與資本計提額"],a:0},
+  {id:59,p:2,t:"有關利率風險管理與重新訂價缺口模型，預期利率上升時，銀行應該如何因應？",o:["增加利率敏感性負債","減少匯率敏感性負債","增加利率敏感性資產","減少利率敏感性資產"],a:2},
+  {id:60,p:2,t:"根據 2022 年起的法規，銀行的資本等級被劃分為「資本顯著不足」，表示此銀行：",o:["資本適足比率達 2%以上，但未達 8.5%","資本適足比率未達 2%","資本適足比率達 9%","資本適足比率達 10%"],a:0}
+];
+const RAW_15 = [
+{o:1,s:1.5,t:"下列何者屬於銀行的表外非衍生性業務？",ops:["金融交換","遠期契約","擔保信用狀","不動產證券化契約"],a:2},
+{o:2,s:1.5,t:"「借長貸短」的資金部位，可能存在何種風險？",ops:["再投資風險","再融資風險","市場價值風險","信用風險"],a:0},
+{o:3,s:1.5,t:"銀行營業單位有 100 億元放款資產及 60 億元存款負債，已知放款利率 9%、存款利率 4%、聯行往來利率為 7%，請計算營業單位的營運利潤？",ops:["1.8 億元","2 億元","3.8 億元","5 億元"],a:2},
+{o:4,s:1.5,t:"關於營運利潤、財務利潤與會計利潤之關係，下列敘述何者錯誤？",ops:["會計利潤為營運利潤與財務利潤相加","財務利潤為內部移轉價格與市場價格的差額","營運利潤為顧客價格與內部移轉價格的差額","會計利潤為內部損益與外部損益的合計，不同營業單位的內部損益相抵銷時，合計數通常不為零"],a:3},
+{o:5,s:1.5,t:"利潤中心制度最好使用下列何者當作績效衡量指標？",ops:["營業利益","邊際貢獻","可控制利益","淨利(Net Income)"],a:2},
+{o:6,s:1.5,t:"將各項作業費用，按不同分攤基礎分攤至產品，一般稱此成本管理模式為下列何者？",ops:["實際成本法","正常成本法","作業基礎成本法","標準成本法"],a:2},
+{o:7,s:1.5,t:"下列何種風險不包括在客戶「信用風險值」的計算過程？",ops:["違約風險(Default Risk)","回收風險(Recovery Risk)","暴露風險(Exposure Risk)","作業風險(Operation Risk)"],a:3},
+{o:8,s:1.5,t:"本國銀行以「內保外貸」承作陸資企業授信之運作模式，係指下列何者？",ops:["借款企業需提供外資銀行開立的擔保信用狀，擔保該借款客戶履行合約義務或責任","借款企業之負責人需提供連帶保證，擔保該借款客戶履行合約義務或責任","借款企業需提供銀行存單做為放款之擔保品","借款企業需提供其境外子公司做為放款擔保人，共同承擔履約義務"],a:0},
+{o:9,s:1.5,t:"有關企業貸款的利率水準，下列敘述何者錯誤？",ops:["基準利率旨在反映短期資金市場的走勢，概由個別銀行所主導","基準利率通常決定於信用市場的寬鬆與緊俏","信用等級佳的企業，信用等級加碼低","就相同借戶而言，擔保貸款利率通常低於信用貸款利率"],a:0},
+{o:10,s:1.5,t:"企業金融業務的信用評分與評等制度，下列敘述何者錯誤？",ops:["信用評分越高，信用等級越佳","「5P 授信原則」的構成項目，包括借戶的還款來源與債權保障，但未包括資金用途","信用等級加計一碼，意指借戶的貸款利率加計 0.25%","授信展望係依據授信戶的發展潛力加以衡量"],a:1},
+{o:11,s:1.5,t:"丁公司 2019 年 12 月 31 日的流動資產為 90,381 萬元、長期投資 33,422 萬元、固定資產 207,005 萬元、流動負債 41,189 萬元、長期負債 29,000 萬元 、淨值或股東權益 261,754 萬元，請問該公司的固定長期適合率為多少？",ops:["78%","81%","83%","85%"],a:2},
+{o:12,s:1.5,t:"消費金融業務的信用評等與風險管理，下列敘述何者錯誤？",ops:["銀行與消金客戶發生理賠爭議，會破壞「公平待客」的誠信原則","銀行取得足額擔保時，仍得要求借款人提供「保證人」","銀行辦理「無擔保」授信而徵取的保證人，以「一定保證金額」為限","向保證人求償時，保證人有數人時，各保證人先平均求償"],a:1},
+{o:13,s:1.5,t:"仁愛銀行辦理信用卡業務時，每名好客戶平均每年創造 1,050 元利潤，又知該銀行的再投資報酬率為 5%，過去與這類好客戶平均維持 3 年的往來，請問該銀行延攬一名好客戶可為其創造多少利潤？",ops:["2,659 元","2,759 元","2,859 元","2,959 元"],a:2},
+{o:14,s:1.5,t:"Moody's 信評公司將短期別債券之信用等級分為 Prime-1、Prime-2、Prime-3 以及 Not-Prime。請問其中 Not-Prime 類似於長期債券何項信用等級以下？",ops:["Aa1","A1","Baa1","Ba1"],a:3},
+{o:15,s:1.5,t:"企業想籌措自有資金，透過興櫃、上櫃或上市途徑，發行的金融商品屬於下列何者？",ops:["票券","債券","債務憑證","權益證券"],a:3},
+{o:16,s:1.5,t:"有關授信對象「授信總餘額」之敘述，下列何者錯誤？",ops:["同一自然人，不得超過銀行淨值 3%","同一法人，不得超過銀行淨值 20%","同一關係人，不得超過銀行淨值 40%","同一關係人無擔保授信，不得超過銀行淨值 10%"],a:1},
+{o:17,s:1.5,t:"為避免承擔過高的信用風險，銀行會以客戶和產業為對象訂定風險限額。經由銀行內部自建的評等模型，計算出的風險限額稱為下列何者？",ops:["信用風險值","授信總餘額","融資額度","信用暴險額"],a:0},
+{o:18,s:1.5,t:"銀行彙總授信對象所隸屬國家，可了解國家風險的高低。若授信對象登記在開曼群島時，應：",ops:["以該授信對象之所有人所屬國別認列","將該授信對象彙整入高風險類之其他國別","將該授信對象之國別風險彙整入開曼群島","以該授信對象資金主要使用所在地國別認列"],a:3},
+{o:19,s:1.5,t:"銀行公會的信用評分制度，不包括申貸企業哪項構面或內容？",ops:["產業特性暨展望","經營管理","授信與外匯往來的利潤貢獻","財務狀況"],a:2},
+{o:20,s:1.5,t:"銀行授信或風險管理主管依主觀經驗與判斷，考量借戶有否警示性財務比率、重複計算定性指標的分數、黑名單等資訊，並做等級調整，屬於何種評等？",ops:["基本模型的評等","授信戶的個別評等","授信特徵評等","財務評等"],a:1},
+{o:21,s:1.5,t:"依據標準普爾信評公司(S&P)之國家主權評等，下列哪些評級屬於非投資等級？ (A) C 級 (B) B 級 (C) BB 級 (D) BBB 級",ops:["僅(A)","僅(A)(B)(C)","僅(A)(B)(D)","(A)(B)(C)(D)"],a:1},
+{o:22,s:1.5,t:"依銀行法規定，下列何者非屬銀行？",ops:["保險公司","商業銀行","專業銀行","信託投資公司"],a:0},
+{o:23,s:1.5,t:"台灣的票券金融公司資本適足率未達多少時，不得設立分公司？",ops:["未達 6%","未達 8%","未達 10%","未達 12%"],a:1},
+{o:24,s:1.5,t:"A 銀行於 110 年 12 月 31 日之資本適足率、第一類資本比率和普通股權益比率分別為 9%、8%和 6.5%，依銀行資本適足性及資本等級管理辦法之資本等級劃分標準，應歸類為下列何者？",ops:["資本適足","資本不足","資本顯著不足","資本嚴重不足"],a:1},
+{o:25,s:1.5,t:"巴塞爾資本協定增訂之流動性風險指標，下列敘述何者錯誤？",ops:["流動性覆蓋比率係指高品資的流動資產除以 30 天期之淨現金流出","流動性覆蓋比率大於 100%，意指銀行在監理機關嚴峻的流動性管理下，有足夠能力處分資產、換取現金","淨穩定資金比率係指法定穩定資金除以可取得的穩定資金","淨穩定資金比率強調支應資產和業務活動的資金，至少須一定比率來自於穩定的負債"],a:2},
+{o:26,s:1.5,t:"保險業經營人身保險業務，其風險構成項目包括下列哪些？ A.保險風險 B.利率風險 C.資產風險 D.資產負債配置風險",ops:["僅 AB","僅 CD","僅 ABC","ABCD"],a:2},
+{o:27,s:1.5,t:"有關保險公司的資本適足率與業務限制，下列敘述何者錯誤？",ops:["人身保險業之資本適足率達 200%以上者，可申請辦理外幣收付之非投資型人身保險業務","最近一年的資本適足率達 200%以上時，得申請設立國外子公司或分公司","保險公司的資本適足率達 300%以上時，得申請從事增加投資效益之衍生性金融商品交易","財務和業務健全的財產保險公司，最近一年之資本適足率達 200%時，可申請「傷害保險」及「健康保險」"],a:2},
+{o:28,s:1.5,t:"有關授信案之回收風險，下列敘述何者錯誤？",ops:["銀行訴諸法律，用意在請求法院裁定財產之處分權，以回收相關借款","擔保品及第三人保證，是因應違約發生採取之債權保障措施，為備而不用之風險管理制度","客戶違約時，銀行沒收或出售擔保品，以降低或消除信用損失，同時將信用風險移轉為回收風險與資產價值風險","回收風險具體反映在擔保品之帳面價值"],a:3},
+{o:29,s:1.5,t:"客戶申貸時，提供第三人保證可提升銀行或有債權，假設借款人與保證人的違約機率分別為 1%與 0.5%，隨著第三人保證，承貸銀行的違約機率成為下列何者？",ops:["1.50%","1.00%","0.01%","0.005%"],a:3},
+{o:30,s:1.5,t:"A 銀行買入國庫券新臺幣 10 億元，根據「標準法」，該筆國庫券之信用風險性資產為何？",ops:["0","2 億元","5 億元","10 億元"],a:0},
+{o:31,s:1.5,t:"衡量市場風險時，常見之市場因素不包含下列何者？",ops:["利率","國際政治情勢","匯率","生產要素成本"],a:1},
+{o:32,s:1.5,t:"下列何種資金來源，屬於銀行「非自主性」的債務？",ops:["央行融資","同業融資","權益資金","存款負債"],a:3},
+{o:33,s:1.5,t:"下列哪項部位不須提列個別市場風險的資本需求額？",ops:["固定收益證券部位","利率商品部位","外匯商品部位","權益證券部位"],a:2},
+{o:34,s:1.5,t:"利率攀升時，銀行應該採用何種資金管理策略？",ops:["零缺口部位","負缺口部位","正缺口部位","不須採用任何策略"],a:2},
+{o:35,s:1.5,t:"有關銀行的放款對存款之比率（簡稱存放比率），下列敘述何者錯誤？",ops:["存放比率愈高，意味銀行的流動性愈低","存放比率愈高，意味銀行的流動能力愈強","存放比率愈高，意味銀行的流動性風險愈大","存放款業務為主的銀行，存放比率仍具相當參考價值"],a:1},
+{o:36,s:1.5,t:"投資人可由何種現象觀察銀行是否存在嚴重的流動性風險？",ops:["銀行發生擠兌","銀行存款增加","銀行增購股票","銀行增購公債"],a:0},
+{o:37,s:1.5,t:"金融機構業務上所謂的「KYC」為下列何者？",ops:["Know Your Customer","Know Your Clerk","Know Your Case","Know Your Circumstance"],a:0},
+{o:38,s:1.5,t:"下列何種方法不屬於作業風險的資本計提方法？",ops:["進階衡量法","內部模型法","標準法","基本指標法"],a:1},
+{o:39,s:1.5,t:"第二類資本之合計數，不包含下列哪種？",ops:["長期次順位債券","特別盈餘公積","可轉換之次順位債券","營業準備及備抵呆帳"],a:1},
+{o:40,s:1.5,t:"根據我國最新的「銀行資本適足性及資本等級管理辦法」，「槓桿比率」的最低要求為下列何者？",ops:["3%","5%","7%","9%"],a:0},
+{o:41,s:2,t:"下列何者不屬於回收風險的構成因素?",ops:["擔保品","息票利率","第三人保證","契約保障條款"],a:1},
+{o:42,s:2,t:"有關外幣資產組合管理，當投資標的報酬率間之相關係數為多少時，可使投資組合的風險分散至最低？",ops:["1","0.5","0","-1"],a:3},
+{o:43,s:2,t:"銀行總行與分行面臨資金過剩與不足時，可以透過下列何種制度，相互調撥資金？",ops:["風險調整後報酬","資金移轉價格","風險限額移轉","固定資產調撥"],a:1},
+{o:44,s:2,t:"銀行建立責任中心體系，應考慮的責任中心體系包括下列哪些？ A.成本 B.收入 C.利潤 D.投資",ops:["僅 AB","僅 CD","僅 ABC","ABCD"],a:3},
+{o:45,s:2,t:"下列何者非屬於資產負債管理委員會(Asset and Liability Committee)的職掌範圍？",ops:["監督與流動性風險和利率風險有關的目標與風險門檻","審核資產負債部位的額度權限與控管方法","編製資產負債表","審查流動性風險和利率風險的避險策略"],a:2},
+{o:46,s:2,t:"A 公司全年營業收入為新臺幣（以下同）1.2 億元，其中內銷占九成，其應收款項（含應收票據）週轉次數 2 次，該公司在其他行庫辦理票據融資額度為 3,000 萬元，假定 A 公司預期未來一年營業及收款條件無明顯變化，銀行墊付成數最高為八成，則 A 公司可獲核定之客票融資額度以不超過多少金額為宜？",ops:["1,320 萬元","1,800 萬元","2,500 萬元","3,000 萬元"],a:0},
+{o:47,s:2,t:"大明在全體金融機構中現有信用貸款餘額 85 萬元、房屋擔保貸款餘額 100 萬，大明平均月收入為 5.5 萬元，擬向銀行申請一筆新增的信用貸款，依據金管會 2005 年 12 月 19 日發函金融機構有關「債務人於全體金融機構之無擔保債務歸戶之總餘額」規範，銀行可以核給大明的信用貸款額度最高為多少？",ops:["25 萬","36 萬","51 萬","64 萬"],a:1},
+{o:48,s:2,t:"某甲的房屋市值 1,600 萬元，乙銀行對於房屋第一順位抵押貸款的可貸金額為房屋市值的 75% ，並按照第一順位可貸金額的 1.2 倍設定質權；另丙銀行對於房屋第二順位抵押貸款的可貸金額為第一順位質權設定金額的 20% 。若某甲以其房屋依序向乙銀行與丙銀行貸滿第一順位與第二順位的抵押貸款，請問某甲的房屋淨值還剩多少金額？",ops:["112 萬元","128 萬元","144 萬元","160 萬元"],a:0},
+{o:49,s:2,t:"下列哪項資金來源，不屬於企業的外來資金或債務？",ops:["股票發行","票券發行","銀行借款","銀行以外的金融機構借款"],a:0},
+{o:50,s:2,t:"有關信評機構之評估過程，針對受評公司之財務分析的評定敘述，下列何者錯誤？",ops:["財務分析即財務風險分析","獲利能力與盈餘保障，反映還款的市場風險","利息保障倍數強調利息費用愈低，越有保障","固定費用的財務保障倍數係衡量公司的成本負擔能力"],a:1},
+{o:51,s:2,t:"國家風險限額的調整時機與特性，下列敘述何者錯誤？",ops:["分成靜態核配與動態調整兩大類","借款企業的債務憑證越佳者，銀行優先分配該國風險限額","國家風險限額優先分配給予國家主權評等優良的國家","常理上，銀行在當地設置分行或代表處者，配置國家風險限額的機會，高於尚未設立營業據點的國家"],a:1},
+{o:52,s:2,t:"依銀行法第 74 條規定，銀行得投資「金融相關事業」及「非金融相關事業」，下列何者錯誤？",ops:["投資總額不得超過投資時銀行淨值之百分之四十","投資非金融相關事業之總額不得超過投資時淨值之百分之十","投資金融相關事業，其屬同一業別者，除配合政府政策，經主管機關核准者外，以一家為限","投資非金融相關事業，對每一事業之投資金額不得超過該被投資事業實收資本總額或已發行股份總數之百分之三"],a:3},
+{o:53,s:2,t:"針對銀行發行「金融債券」，資本適足率應達到的標準，下列何者錯誤？",ops:["普通股權益比率達百分之七","第一類資本比率達百分之八點五","資本適足比率達百分之十一點五","未達資本適足率最低標準，但經主管機關核准發行最低面額新臺幣一千萬元"],a:2},
+{o:54,s:2,t:"銀行有四個借款戶 A、B、C、D，借款金額相同，其違約機率分別為 0.3%、0.5%、0.8%、1%，回收率分別為 50%、20%、30%、70%，在其他因素均一樣下，四個客戶之信用風險高低為何？",ops:["C>B>D>A","D>C>B>A","D>C>A>B","D>A>C>B"],a:0},
+{o:55,s:2,t:"有關信用風險各項指標的計算，下列何項計算公式錯誤?",ops:["表外非衍生性業務的信用相當額 = 交易金額 × 信用轉換係數","表外衍生性業務的信用相當額 = 當期暴險額 + 潛在暴險額","資本適足率 = 第一類合格資本／風險性資產","損失準備覆蓋率 = 損失準備／不良授信資產"],a:2},
+{o:56,s:2,t:"某銀行承做兩筆衍生性金融交易，其一為名目本金$200,000，期別 5 年的利率交換契約，計算權數為 0.005，當期暴險額為 5,000，另一筆為名目本金$100,000，期別 3 年的外匯交換契約，計算權數為 0.05，當期暴險額為 3,000，請問該銀行的潛在暴險額為何？",ops:["3,000","6,000","7,000","14,000"],a:1},
+{o:57,s:2,t:"有關市場風險中，主要部位之價格風險，下列敘述何者正確？",ops:["假設債券之利率敏感係數為 5，利率若變動 0.01%，債券價格將變動 0.05%","債券之敏感性因子主要是指利率，也就是債券之票面利率","「PVBP」係指利率變動 1%，債券價格將變動多少數額","有一 10,000 元之債券，敏感性係數為 5，殖利率上升 0.01%，將使債券價格上升 5 元，成為 10,005 元"],a:0},
+{o:58,s:2,t:"銀行通常從業務管理與風險管理兩方向訂定所需指標，以管理與監督市場風險之變化，下列敘述何者錯誤？",ops:["以輕微壓力與嚴重壓力情境進行壓力測試，屬於風險管理指標","投資部位之停損限額，以單筆持有金額一定比率為門檻，屬於業務管理指標","市場風險之部位概況為一種風險管理指標","掛帳在銀行簿之金融商品，設定最大可能損失或風險容忍度，屬於業務管理指標"],a:3},
+{o:59,s:2,t:"銀行之流動性風險與利率風險管理的監督指標，下列敘述何者錯誤？",ops:["存款準備與流動準備，係與利率風險有關的準備部位","存款準備與流動準備，係與流動性風險有關的準備部位","全行的利率風險以資產負債的「利率敏感性和非敏感性」為基準，設置缺口指標","流動性風險以現金流入與流出相減的「淨現金流量」為基礎，設置缺口指標"],a:0},
+{o:60,s:2,t:"有關銀行的作業風險管理，從監督管理層面觀察有三道防線，下列敘述何者錯誤？",ops:["第一道防線，指營業單位的自評及自行查核","第二道防線，包括總行業務管理單位、風險管理及法令遵循部門","第三道防線，包括銀行董事會轄下的稽核處","第三道防線，不包括董事會轄下的風險管理委會、監事會"],a:3}
+];
+const RAW_16 = [
+  {id:1,pts:1.5,text:"本國 A 銀行於承作 5,000 萬美元放款時，同時發行 4,500 萬美元定期存單，借貸相抵後該行擁有多少美元外幣部位？",opts:["短部位 500 萬美元","短部位 5,000 萬美元","長部位 500 萬美元","長部位 5,000 萬美元"],ans:2},
+  {id:2,pts:1.5,text:"銀行的外匯資產遠大於國外債務時，其外匯淨部位，簡稱為下列何者？",opts:["長部位","短部位","美金部位","歐元部位"],ans:0},
+  {id:3,pts:1.5,text:"銀行的存款負債瀰漫著鉅額且異常的提領，可能帶來下列何種風險？",opts:["再投資風險","流動性風險","信用風險","市場風險"],ans:1},
+  {id:4,pts:1.5,text:"利潤中心制度最好使用下列何者當作績效衡量指標？",opts:["營業利益","邊際貢獻","可控制利益","淨利(Net Income)"],ans:2},
+  {id:5,pts:1.5,text:"有關銀行組織規劃，在總行轄下第一層級分別設立營業、信託、財務、國外等處級單位之設計架構稱為下列何者？",opts:["企業機能別","金融商品別","敏捷型組織","變形蟲組織"],ans:0},
+  {id:6,pts:1.5,text:"有關營運利潤、會計利潤和財務利潤，下列敘述何者正確？",opts:["財務利潤=營運利潤+會計利潤","會計利潤=營運利潤+財務利潤","營運利潤=財務利潤+會計利潤","三者非屬相同會計基礎，無法衡量"],ans:1},
+  {id:7,pts:1.5,text:"銀行整合組織目標與部門目標之管理機制，下列敘述何者錯誤？",opts:["單軌制的內部轉撥價格相較於多軌制的內部轉撥價格更能正確反映資金成本與政策目標","根據風險資本的配置系統(Capital Allocation System)，應將營業單位、業務項目和交易活動的所有風險，緊密地與銀行自有資本搭配","按照「風險值」衡量各項業務及主管的風險權限，可更客觀研判風險資本的配置與績效目標有否達成","總行財務處可以使用聯行往來的資金調撥系統，剖析分行等營業單位的營運利潤，並引導各項業務配合全行的經營政策"],ans:0},
+  {id:8,pts:1.5,text:"有關應收帳款代收融資，下列何者正確？",opts:["應收帳款管理商無法向商品勞務供應者，追回墊付帳款時，稱為有追索權之應收帳款承購","有追索權的授信對象為應收帳款的讓與者（即商品勞務的賣方），無追索權的授信對象為應收帳款的還款者（即商品勞務的買方）","辦理應收帳款承購業務的銀行承擔過高流動性風險與信用風險時，可將部分應收帳款在初級市場轉售予其他銀行","辦理應收帳款承購業務的銀行發現商品勞務買方存在明顯不同的信用等級時，無須自行負擔保險費用（一般無法要求應收帳款讓與者額外負擔保險費用），即可降低信用風險"],ans:1},
+  {id:9,pts:1.5,text:"企業授信案件之訂價原則，應考慮下列哪些風險貼水因子？ A.信用等級加碼 B.借款期別加碼 C.擔保品成數或比例加碼 D.授信展望加減碼",opts:["僅 AC","僅 BD","僅 ABC","ABCD"],ans:3},
+  {id:10,pts:1.5,text:"針對授信契約的保障條款，下列何者不屬於正向條款？",opts:["借戶須定期陳送財務報表","借戶未獲得債權銀行同意，不得發行新債","借戶的利息保障倍數須大於 3","借戶的資產報酬率須大於 5%"],ans:1},
+  {id:11,pts:1.5,text:"有關財務比率的敘述，下列何者不適當？",opts:["負債對淨值的比率越高，借戶的財務結構越不健全","財務費用率越高，借戶的財務運用越不適當","固定長期適合率小於 1，表示借戶「以短支長」，易造成短期資金不足","借戶的淨值報酬率越高，意味獲利表現越好"],ans:2},
+  {id:12,pts:1.5,text:"購置住宅貸款之借款客戶要降低還本付息壓力，可在最初幾年申請「寬限期」，意指這段期間的還款方式為下列何者？",opts:["付息不還本","還本不付息","不還本不付息","少還本少付息"],ans:0},
+  {id:13,pts:1.5,text:"假設 ARMs 定儲利率指數為 2.5%，銀行承作房貸之成本加碼為 2.55%，企業金融業務有關違約風險之信用等級加碼為 1%，請根據 ARMs 房貸之利率訂價方式，計算房貸利率為何？",opts:["6.05%","5.05%","3.55%","3.50%"],ans:1},
+  {id:14,pts:1.5,text:"依據穆迪信評公司之定義，下列何種等級（含）以上可視為投資等級？",opts:["Aaa","A","Baa","Caa"],ans:2},
+  {id:15,pts:1.5,text:"國際信評機構的評等收費不低，所以借款企業在籌措哪種資金，通常不會申請受評？",opts:["在日本發行普通公司債","在英國發行轉換公司債","發行美國存託憑證","向本國銀行融資借款"],ans:3},
+  {id:16,pts:1.5,text:"銀行依照授信法規，對「所有利害關係人」的擔保授信總餘額，不得超過銀行淨值多少倍數？",opts:["1 倍","1.5 倍","2 倍","2.5 倍"],ans:1},
+  {id:17,pts:1.5,text:"為避免承擔過高的信用風險，銀行會以客戶和產業為對象訂定風險限額。經由銀行內部自建的評等模型，計算出「表內業務」的風險限額稱為下列何者？",opts:["信用風險值","授信總餘額","融資額度","信用暴險額"],ans:0},
+  {id:18,pts:1.5,text:"授信業務的集中性風險，主要針對哪種授信特徵而衡量？",opts:["關係企業","利害關係人","產業","國家"],ans:2},
+  {id:19,pts:1.5,text:"已知 A 銀行之總資產為 6,000 億元和淨值為 800 億元，下列敘述何者正確？",opts:["A 銀行對同一自然人之授信總餘額不得超過 30 億元","A 銀行對同一自然人之無擔保授信總餘額不得超過 8 億元","A 銀行對同一法人之授信總餘額不得超過 100 億元","A 銀行對同一法人之無擔保授信總餘額不得超過 80 億元"],ans:1},
+  {id:20,pts:1.5,text:"開發中國家致力於國內基礎建設，為籌措建設資金而向國際資本市場大量舉債，但借款國家經濟良窳影響未來的償債能力。銀行稱此風險為下列何者？",opts:["主權風險","匯兌風險","外匯移轉風險","政治風險"],ans:0},
+  {id:21,pts:1.5,text:"有關信用違約交換（Credit Default Swap;簡稱 CDS）的特性與應用，下列敘述何者不合理？",opts:["該指標可檢視交易對手國於國際金融市場的信用狀況","CDS 加碼 101 基點，等於 1.01%","單一事件造成某國 CDS 價格低於原來標準，且連續發生數日時，銀行可能凍結該國的風險限額","單一事件造成某國 CDS 價格高於原來標準，且連續發生數日時，銀行可能凍結該國的風險限額"],ans:2},
+  {id:22,pts:1.5,text:"依據銀行資本適足性及資本等級管理辦法，槓桿比率係指下列何者？",opts:["第一類資本淨額 / 暴險總額","第一類資本淨額 / 總資產","合格資本 / 暴險總額","總負債 / 總資產"],ans:0},
+  {id:23,pts:1.5,text:"有關銀行的業務限制，下列敘述何者錯誤？",opts:["資本不足者，主管機關得限制新增風險性資產","資本顯著不足者，主管機關得限制轉投資","資本不足者，主管機關得禁止與利害關係人授信或其他交易","資本顯著不足者，主管機關得限制存款利率不得超過其他銀行同性質存款"],ans:2},
+  {id:24,pts:1.5,text:"票券金融公司的資本適足率在 6%以上，未達 8%，主管機關得採行下列哪些措施？ A.不得以現金分配盈餘 B.不得以現金買回流通在外股份 C.限期提出資本重建計畫 D.限期提出財務業務改善計畫",opts:["僅 ABC","僅 CD","僅 BCD","ABCD"],ans:3},
+  {id:25,pts:1.5,text:"下列何種風險較不屬於人身保險業的風險項目？",opts:["資產風險","信用風險","保險風險","利率風險"],ans:1},
+  {id:26,pts:1.5,text:"保險公司申請從事衍生性金融商品交易之資格，請問其資本適足率至少須達多少以上？",opts:["150%","200%","250%","300%"],ans:2},
+  {id:27,pts:1.5,text:"國際清算銀行(Bank for International Settlements, BIS)之巴賽爾委員會推動資本適足管理，針對授信業務的風險管理制度，除傳統指標外，透過內部評等法(Internal Rating-Based Approach, IRB)開始重視風險量化指標，但不包括下列何者？",opts:["違約風險","暴露風險","回收風險","市場風險"],ans:3},
+  {id:28,pts:1.5,text:"下列金融業務何者較不會衍生信用風險？",opts:["應收帳款承購業務","財富管理業務","自用住宅貸款業務","擔保信用狀業務"],ans:1},
+  {id:29,pts:1.5,text:"下列何種違約屬於「尚未履行付款義務」的違約？ A.逾期放款 B.經濟違約 C.技術性違約 D.預借現金 E.催收款",opts:["僅 AB","僅 AE","僅 ACD","僅 CDE"],ans:1},
+  {id:30,pts:1.5,text:"銀行除授信資產提列損失準備外，扣除對政府機關之債權，其餘債權統稱為非授信資產，此非授信資產亦依損失程度分成五類，有關損失準備率，下列何者錯誤？",opts:["第一類為 1%","第二類為 2%","第三類為 10%","第四類為 50%"],ans:0},
+  {id:31,pts:1.5,text:"有關不良授信資產，下列述敘何者錯誤？",opts:["不良授信資產比率為不良授信資產除以總授信資產之比率","不良授信資產係指第三類可望收回者至第五類收回無望者之授信資產合計","逾期放款比率為逾期放款（依法認列，還包括催收款及呆帳）對放款總額之比率","備抵呆帳覆蓋率為備抵呆帳對逾期放款（依法認列，還包括催收款及呆帳）之比率"],ans:1},
+  {id:32,pts:1.5,text:"銀行發行的票券或債券商品，迄今仍流通在外的餘額，實務上稱為下列何者？",opts:["買入票券或債券","金融資產","金融負債","長部位"],ans:2},
+  {id:33,pts:1.5,text:"原來為 10,000 元的債券，敏感性係數為 5 時，殖利率上升 1 個基本點(Basis Point)，試問此時的債券價格應為多少元？",opts:["9,950 元","9,500 元","9,995 元","500 元"],ans:2},
+  {id:34,pts:1.5,text:"藉由「向下風險」衡量市場風險時，下列敘述何者錯誤？",opts:["向下風險，著重在不利方向變動時，對部位價值之影響","以盈餘指標衡量時，向下風險係在容忍水準假設下，估算最差情況剩下多少盈餘","市場風險值=損失波動幅度 ﹡波動倍數","操作越保守，市場風險的容忍度越高，越期待投資時避免損失超過門檻"],ans:3},
+  {id:35,pts:1.5,text:"觀察銀行是否存在嚴重的流動性風險，下列敘述何者錯誤？",opts:["對外籌資窒礙難行，組織內部彼此牽制，推動困難","借款客戶嚴重違約，導致銀行發生擠兌，宣告破產","存款客戶嚴重違約，導致銀行發生擠兌，宣告破產，俗稱致命性風險(Fatal Risk)","銀行的資產負債項目，因長短期結構不一致，而使負缺口部位愈來愈大"],ans:2},
+  {id:36,pts:1.5,text:"新臺幣存款的類別中，支票存款的法定準備率為何？",opts:["9.75%","10.025%","10.75%","11.00%"],ans:3},
+  {id:37,pts:1.5,text:"金融商品的賣價減去買價大於 0 時，實務上如何看待？",opts:["該交易呈現「資本損失」","該交易有「利息收入」","該交易有「證券交易所得」","該交易存在「價格風險」"],ans:2},
+  {id:38,pts:1.5,text:"採用「標準法」計提作業風險的資本需求額時，該方法相較於「基本指標法」，通常對資本計提的影響為：",opts:["較少","較多","相同","兩者間無法比較"],ans:0},
+  {id:39,pts:1.5,text:"依銀行資本適足性及資本等級管理辦法規定，銀行本行及合併之資本適足比率，在第一類資本比率上應符合下列何者？",opts:["不得低於 7%","不得低於 8.5%","不得低於 9.5%","不得低於 10.5%"],ans:1},
+  {id:40,pts:1.5,text:"依銀行資本適足性及資本等級管理辦法規定，銀行的資本等級被劃分為「資本嚴重不足」，表示此銀行：",opts:["資本適足比率未達 2%","資本適足比率達 2%以上但未達 8.5%","資本適足比率達 8.5%以上但未達 10.5%","資本適足比率達 10.5%"],ans:0},
+  {id:41,pts:2,text:"有關企業信用地位下滑之徵兆，下列敘述何者錯誤？",opts:["企業發行新債務憑證需訂定比較高的票面利率","市場對企業流通在外的股票，長期看跌其價格","信用評等機構調降該企業發行之債務憑證","企業之利息保障倍數高於產業平均水準"],ans:3},
+  {id:42,pts:2,text:"銀行對外借入期限 1 年、利率 1.5%的債務，取得 2 年期、年報酬率 3%之資產，請問債務 1 年到期後再舉債時，下列哪一個利率水位會發生再融資風險？",opts:["0.50%","1.00%","1.50%","2.00%"],ans:3},
+  {id:43,pts:2,text:"以資金調撥做為核心職掌的單位，其業務活動應聚焦在下列哪些？ A.積極擴大衍生性商品部位 B.同業拆款 C.提高黃金商品多頭部位，抵抗通膨風險 D.票債券管理",opts:["僅 AC","僅 BD","僅 ABD","僅 BCD"],ans:1},
+  {id:44,pts:2,text:"營業單位給予客戶的平均放款利率為 5%，銀行牌告的存款利率為 3%，若存放款資金的移轉價格(FTP)相同，常理上，下列何者為營業單位營運利潤之計算公式？",opts:["放款×(5%-FTP)+存款×(FTP-3%)","放款×(5%-FTP)-存款×(FTP-3%)","放款×(FTP-5%)+存款×(FTP-3%)","放款×(FTP-5%)-存款×(FTP-3%)"],ans:0},
+  {id:45,pts:2,text:"有關資產負債管理委員會之權責，下列敘述何者錯誤？",opts:["審核全行作業風險的緊急應變計畫","審核流動性管理指標的門檻標準","審核利率風險之避險策略","審核金融同業的拆款額度"],ans:0},
+  {id:46,pts:2,text:"丙公司發行一張由商業銀行允諾承兌的匯票，面額 500 萬元，180 天到期，貼現率為 6%，請問銀行承兌匯票的發行價格為何？",opts:["470 萬元","475.21 萬元","485.21 萬元","480.21 萬元"],ans:2},
+  {id:47,pts:2,text:"企業金融業務之放款利率＝基準利率＋風險加減碼，有關風險加減碼下列何者錯誤？",opts:["信用等級加碼","外匯實績加減碼","存款實績加減碼","借款期別加減碼"],ans:3},
+  {id:48,pts:2,text:"有關消費金融之業務特點，下列敘述何者錯誤？",opts:["利率訂價相對具僵硬性且偏高","業務成長循環和景氣榮枯存在高度相關性","因規模經濟導致其作業成本是所有放款項目中最低","借款人普遍對利率變化缺乏敏感性"],ans:2},
+  {id:49,pts:2,text:"有關 Standard & Poor 信用評等機構的敘述，下列何項內容不適當？",opts:["評等過程包括業務及財務兩種層面作分析","定義「自由現金流量」為正常營業活動的現金流量，減去投資總額","將債務憑證等級為 AAA 到 CCC 者，按品質差異細分相同等級為 3 級","將信用等級分為投資級和投機級兩大類別"],ans:2},
+  {id:50,pts:2,text:"有關信用等級的移轉矩陣，下列敘述何項不符合此理論？",opts:["違約機率越高，信用風險越大，信用等級即越差","信用風險越低時，信用等級加碼宜越少","年初屬於某種等級，年底維持在原來等級，以及移轉至其他等級的機率，相加以後總和為 1","常理上，信用等級越佳企業，年底仍在原來等級的比率越低"],ans:3},
+  {id:51,pts:2,text:"有關國家主權評等之預告機制，下列敘述何者錯誤？",opts:["預告機制包括觀察名單和展望兩種制度","觀察名單反映被觀察國家未來一年，信用等級可能朝向哪種變動","觀察國家為正向者，政府部門發行的債券或主權評等在短期內可能調升","展望機制著眼於政府發行的中長期債務，未來一至二年的信用走向"],ans:1},
+  {id:52,pts:2,text:"A 銀行在 110 年 12 月底之信用風險加權風險性資產為新臺幣（以下同）1,000 億元，市場風險和作業風險應計提資本各為 5 億元，請問三種風險合計的加權風險性資產為下列何者？",opts:["1,000 億元","1,005 億元","1,010 億元","1,125 億元"],ans:3},
+  {id:53,pts:2,text:"A 票券金融公司之資本適足率為 13%，其辦理短期票券之保證、背書總餘額不得超過其淨值多少？",opts:["5.5 倍","5 倍","4.5 倍","4 倍"],ans:0},
+  {id:54,pts:2,text:"有關金融控股公司之合格資本，應包括下列哪些項目？ A.普通股 B.特別股 C.商譽 D.按持股比例乘於子公司合格資本 E.次順位債券",opts:["僅 AE","僅 ABE","僅 ACD","ABCDE"],ans:1},
+  {id:55,pts:2,text:"辦理客戶申貸時，為確保債權及降低信用損失，會要求客戶提供相關文件，下列敘述何者錯誤？",opts:["要求客戶提供硬式資訊，如薪資所得、職位等","要求客戶提供軟式資訊，如往來關係、借款者願景等","將硬式資訊及軟式資訊轉換成制度性文件，即為授信契約","接受客戶高階主管個人作保當作抵押，稱為內部抵押(Inside Collateral)"],ans:3},
+  {id:56,pts:2,text:"D 銀行承作二筆衍生性金融交易：其一為名目本金新臺幣 100 億元之五年期利率交換契約，適用計算權數為 0.005；其二為名目本金新臺幣 10 億元之三年期外匯交換契約，適用計算權數為 0.05。假設利率交換契約與外匯交換契約之結算價（視為二項交換契約之當期暴險額）分別為 1 億元與 0.5 億元，而衍生性金融商品之風險權數為 50%，則該二筆交換契約之信用風險性資產為下列何者？",opts:["2.5 億元","1.25 億元","0.25 億元","0.125 億元"],ans:1},
+  {id:57,pts:2,text:"下列哪項指標非屬市場風險的衡量指標？",opts:["利率敏感性係數","匯率敏感性係數","利率波動的敏感性係數","信用轉換係數"],ans:3},
+  {id:58,pts:2,text:"銀行之金融交易部有四個科，分配個別的市場風險限額如下：固定收益證券科 20 億元、資金調撥科 10 億元、權益證券科 40 億元、外匯商品科 30 億元。其中固定收益證券科再分配給二位交易員 5 億元及 15 億元，權益證券科再分配給三位交易員 20 億元、15 億元及 5 億元，請問金融交易部之總市場風險限額為下列何者？",opts:["100 億元","80 億元","70 億元","60 億元"],ans:0},
+  {id:59,pts:2,text:"重新訂價的缺口又稱「資金缺口」，有關資金缺口的敘述，下列何者錯誤？",opts:["是某天期的敏感性資產與敏感性負債相減而得","敏感性資產除以敏感性負債大於 0 時，稱為「正」資金缺口","利率由高往低下滑時，適合採用「負」資金缺口策略","利率處於最高點或最低點時，適合採用「零」資金缺口策略"],ans:1},
+  {id:60,pts:2,text:"依據金管會「銀行資本適足性及資本等級管理辦法」，有關「風險性資產總額」，指信用風險加權風險性資產總額，加計市場風險及作業風險應計提之資本乘以多少之合計數，下列敘述何者正確？",opts:["12","12.5","15","18"],ans:1},
+];
+const RAW_17 = [
+  {id:1,orig:1,text:"下列何種風險不包括在客戶「信用風險值」的計算過程？",opts:["違約風險(Default Risk)","回收風險(Recovery Risk)","暴露風險(Exposure Risk)","作業風險(Operation Risk)"],ans:3},
+  {id:2,orig:2,text:"銀行要達到風險分散效應，需具備下列何種特徵？",opts:["銀行的每股盈餘大於個別業務的每股盈餘相加","銀行的總經濟資本承擔大於個別業務的經濟資本相加","銀行的總作業成本小於個別業務的作業成本相加","銀行的總風險小於個別業務不同風險的相加"],ans:3},
+  {id:3,orig:3,text:"有關作業基礎成本制度，下列敘述何者錯誤？",opts:["各項作業成本是由其成本動因的活動數量乘以動因費率而求得","作業基礎成本制度旨在促使成本與成本標的對資源需求的因果關係更明確","傳統成本制度相較於作業基礎成本制度，更能清楚浮現各項金融業務的獲利情形","作業基礎成本制度相較於傳統成本制度，更著重在「資源分配」的合理性與需要性"],ans:2},
+  {id:4,orig:4,text:"有關銀行財務處的直接成本和間接成本管理，下列敘述何者錯誤？",opts:["財務處轄下資金調撥部經理的薪水，是該部的直接成本","財務處轄下資金調撥部經理的薪水，是上級單位財務處的直接成本","財務處處長的薪水，是轄下資金調撥部的直接成本","財務處處長的薪水，是財務處的直接成本"],ans:2},
+  {id:5,orig:5,text:"有關利潤中心管理，下列何者可做為績效衡量指標？",opts:["可控制利益","可控制成本","營業收入","沉沒成本"],ans:0},
+  {id:6,orig:6,text:"有關聯行往來利率之功能，下列敘述何者錯誤？",opts:["誘導相關部門，落實業務策略目標","加速業務部門開發有利提高績效的目標市場","提高資金定價成本，不利市場競爭","有利提升全行的營運利潤"],ans:2},
+  {id:7,orig:7,text:"下列何者不屬於回收風險的構成因素？",opts:["擔保品","息票利率","第三人保證","契約保障條款"],ans:1},
+  {id:8,orig:8,text:"本國銀行為承作1億美元放款，發行0.8億美元定期存單，若美元升值，其對會計損益會有何種影響？",opts:["出現匯兌獲利","出現匯兌損失","備抵呆帳需增加","備抵呆帳需減少"],ans:0},
+  {id:9,orig:9,text:"甲公司的年度財務數字如下：賒銷產生的營業收入166佰萬元、營業成本92佰萬元、營業外收入5佰萬元、期初應收帳款淨額13佰萬元、期末應收帳款淨額28佰萬元，請計算該公司的應收帳款週轉率約為何？",opts:["6.1","8.1","10.1","13.1"],ans:1},
+  {id:10,orig:10,text:"下列哪種金融工具本質上屬於「見票即付」的支付工具？",opts:["本票","匯票","支票","所有票據"],ans:2},
+  {id:11,orig:11,text:"銀行辦理授信業務時，何者屬於借戶的軟式資訊(Soft Information)？",opts:["年齡","薪資所得","營業收入","經營理念"],ans:3},
+  {id:12,orig:12,text:"有關授信業務的承諾費用(Up-Front Fee)，下列敘述何者錯誤？",opts:["此項費用適用在融資額度內，尚未動用的部分","借戶在融資額度內尚未動用的部分，不須負擔利息費用，惟須支付承諾費用","銀行給予借戶隨時動用款項，因而承擔「再融資風險」","銀行給予借戶隨時動用款項，因而承擔「再投資風險」"],ans:3},
+  {id:13,orig:13,text:"消費金融業務的信用評等與風險管理，下列敘述何者錯誤？",opts:["就學貸款屬於消費金融業務","信用卡客戶可申請辦理「預借現金」，此項貸款屬於短期擔保貸款","支票帳戶要享有「透支」額度，須向往來銀行提出申請","支票存款客戶產生的透支餘額，須負擔「利息費用」"],ans:1},
+  {id:14,orig:14,text:"有關公司債之敘述，下列何者正確？",opts:["同一發行機構的短期債券評等與長期債券評等並無絕對關係，意味信用等級不一定相同","同一發行機構的短期債券評等較高，則長期債券評等較高","同一發行機構的長期債券評等較高，則短期債券評等較高","公司長期債券評等的最重要因素是評估該公司的流動能力"],ans:0},
+  {id:15,orig:15,text:"依據標準普爾信用評等機構之觀點，下列哪些指標可以衡量受評公司之現金流量是否足夠？ A.營業利益/營業收入 B.長短期借款/總資產 C.(正常營業活動的現金流量+利息費用)/利息費用 D.借款的還本期限",opts:["僅CD","僅AD","僅BCD","ABCD"],ans:0},
+  {id:16,orig:16,text:"銀行承作中小企業授信時，尋求「中小企業信保基金」給予保證，對於債權銀行的信用風險有何影響？",opts:["降低","提高","不變","無關"],ans:0},
+  {id:17,orig:17,text:"根據銀行法，授信業務對同一關係企業之風險限額，下列敘述何者正確？",opts:["授信總餘額不得超過銀行淨值的3%，其中無擔保授信總餘額不得超過銀行淨值的1%","授信總餘額不得超過銀行淨值的15%，其中無擔保授信總餘額不得超過銀行淨值的5%","授信總餘額不得超過銀行淨值的40%，其中無擔保授信總餘額不得超過銀行淨值的15%","授信總餘額不得超過銀行淨值的45%，其中無擔保授信總餘額不得超過銀行淨值的15%"],ans:2},
+  {id:18,orig:18,text:"有關信用風險值，下列哪些敘述正確？ A.計算過程需考慮違約機率、信用暴險額和違約損失率 B.信賴水準高低會影響信用風險值大小 C.無法反映未來的潛在風險 D.可以公允衡量授信主管應承擔之授信權利和責任",opts:["僅AC","僅ABC","僅ABD","僅BCD"],ans:2},
+  {id:19,orig:19,text:"授信客戶的國家別歸屬，實務上採法定歸屬。假設本國A銀行之香港分行對位於新加坡之美商B公司辦理授信，且由B公司之美國母公司C提供保證。請問該授信客戶的國家別歸屬應為何國？",opts:["臺灣","中國","新加坡","美國"],ans:3},
+  {id:20,orig:20,text:"關於國家風險的統計，下列敘述何者錯誤？",opts:["總暴險除已動用的放款餘額，還需加計剩餘可用或未動用部份","信用狀保兌按承作金額計算暴險值","已提列資產減損之有價證券投資，直接按減損後之資產價值計算","附賣回證券直接以有價證券之市場價值計算"],ans:3},
+  {id:21,orig:21,text:"根據金管會規定，本國銀行在大陸地區的授信、投資與資金拆存總額，不得高於銀行淨值的多少比重？",opts:["2倍","1.5倍","1倍","0.5倍"],ans:2},
+  {id:22,orig:22,text:"A銀行於111年12月31日之資本適足率、第一類資本比率和普通股權益比率分別為9.5%、8%和6.5%，依銀行資本適足性及資本等級管理辦法之資本等級劃分標準，應歸類為下列何者？",opts:["資本適足","資本不足","資本顯著不足","資本嚴重不足"],ans:1},
+  {id:23,orig:23,text:"票券金融公司之資本適足率須達到多少以上，才可辦理外幣債券及股權商品的投資？",opts:["8%","9%","10%","12%"],ans:2},
+  {id:24,orig:24,text:"有關資本適足率的意義，下列敘述何者正確？ A.可衡量銀行營運健全性 B.防止風險性資產造成重大損失 C.可衡量經濟成長幅度 D.提供央行調整貨幣政策參考",opts:["僅AB","僅CD","僅ACD","ABCD"],ans:0},
+  {id:25,orig:25,text:"有關銀行業的槓桿比率，下列敘述何者錯誤？",opts:["目的係用來補充以風險衡量為基礎之最低資本要求","槓桿比率之分子為第一類資本淨額","槓桿比率之分母為暴險總額","最低要求的槓桿比率為6%"],ans:3},
+  {id:26,orig:26,text:"就臺灣證券商的資本適足率辦法規定，證券金融公司的資本適足率須至少高於下列何者？",opts:["100%","150%","200%","250%"],ans:1},
+  {id:27,orig:27,text:"證券商的資本適足率，計算的風險範圍包括下列哪些？ A.市場風險 B.信用風險 C.作業風險 D.財富管理通路風險",opts:["僅A","僅AB","僅ABC","ABCD"],ans:2},
+  {id:28,orig:28,text:"當銀行知悉授信客戶之信用暴險額及違約損失率，但未知違約發生機率時，可藉由「簡化」公式估算客戶的信用損失，下列公式何者錯誤？",opts:["信用損失=信用暴險額*違約機率*違約損失率","信用損失=信用暴險額*違約機率*(1－回收率)","信用損失=信用暴險額*違約機率*呆帳準備率","信用損失=信用暴險額*違約機率－回收金額"],ans:2},
+  {id:29,orig:29,text:"銀行有四個借款戶A、B、C、D，借款金額相同，其違約機率分別為0.3%、0.5%、0.8%、1%，回收率分別為50%、20%、30%、70%，在其他因素均一樣下，四個客戶之信用風險高低為何？",opts:["C>B>D>A","D>C>B>A","D>C>A>B","D>A>C>B"],ans:0},
+  {id:30,orig:30,text:"依規定授信資產分成五類，並依授信資產債權餘額一定比率提列放款損失準備，下列何者錯誤？",opts:["第一類正常授信者，無須計提損失準備","第二類應予注意者，2%","第三類可望收回者，10%","第五類收回無望者，100%"],ans:0},
+  {id:31,orig:31,text:"依主管機關2017年12月31日起的資本適足率規定，以「非自用住宅」當作擔保品，適用的風險權數應如何訂定？",opts:["一律以貸放比率(Loan to Value; LTV)為基礎劃分","一律適用100%風險權數","一律適用75%風險權數","一律適用45%風險權數"],ans:2},
+  {id:32,orig:32,text:"銀行藉由「損失波動幅度」與「波動倍數」的相乘，估算哪種風險部位的限額門檻？",opts:["信用風險值或限額","市場風險值或限額","作業風險值或限額","信用損失的期望值與標準差"],ans:1},
+  {id:33,orig:33,text:"評估債券之「利率敏感性係數」，是以「Present Value of Basis Point；PVBP」指標為代表，試問實務上所稱1 BP為下列何者？",opts:["0.001%","0.01%","0.1%","1%"],ans:1},
+  {id:34,orig:34,text:"當「利率敏感性係數」為5，且殖利率上升0.01%時，原來1百萬元的債券，市場價格（值）變為下列何者？",opts:["1,000,500元","1,000,100元","999,500元","999,100元"],ans:2},
+  {id:35,orig:35,text:"中台部門是全行市場風險的管理單位，有關工作重點之敘述，下列何者錯誤？",opts:["定期估算金融商品或業務之損益概況及市場風險值，向上陳報","部位價值之評估，如每月評估所持有之衍生性商品部位價值","隨時注意交易部位的部位水準與投資損失，是否超過風險權限","留意金融交易員是否依照停損規定辦理業務"],ans:1},
+  {id:36,orig:36,text:"有關銀行的放款對存款之比率（簡稱存放比率），下列敘述何者錯誤？",opts:["存放比率愈高，銀行的流動性愈低","存放比率愈高，銀行的流動能力愈強","存放比率愈高，銀行的流動性風險愈大","存放款業務為主的銀行，存放比率仍具相當參考價值"],ans:1},
+  {id:37,orig:37,text:"依「金融機構存款及其他各種負債準備金調整及查核辦法」規定，有關存款負債應提「存款準備金」的敘述，下列何者不應納入？",opts:["支票存款","活期存款","定期存款","庫存現金"],ans:3},
+  {id:38,orig:38,text:"下列何者非屬作業風險損失事件的項目？",opts:["詐欺","盜用公款","股價下跌","挪用客戶資金"],ans:2},
+  {id:39,orig:39,text:"IFRS 9的損失估計方式，以下列何者為基礎？",opts:["歷史損失經驗模式","有限損失認列模式","預期信用損失模式","實際損失認列模式"],ans:2},
+  {id:40,orig:40,text:"依據銀行淨穩定資金比率實施標準規定，自民國107年1月1日起，淨穩定資金比率之最低標準為下列何者？",opts:["70%","80%","90%","100%"],ans:3},
+  {id:41,orig:41,text:"銀行根據風險胃納、策略及管理所需建立之損失機率範圍，藉由內部風險管理部門，計算非預期損失的資本需求額，名稱為下列何者？",opts:["法定資本","經濟資本","已投入資本","緩衝資本"],ans:1},
+  {id:42,orig:42,text:"銀行的董事會將授信管理處定義為利潤中心時，其權責宜包括下列哪些？ A.信用風險的監督管理 B.承擔授信績效的使命 C.監控資本適足率的任務 D.訂定風險胃納制度",opts:["僅A","僅AB","僅ABC","ABCD"],ans:1},
+  {id:43,orig:43,text:"銀行的聯行往來利率，應由下列哪一個單位核定？",opts:["資產負債管理委員會","風險管理委員會","授信審查委員會","董事會"],ans:0},
+  {id:44,orig:44,text:"銀行的營業單位遇到資金不足時，透過聯行往來取得資金適用的利率，係指下列何者？",opts:["存款利率","放款利率","借用利率","供應利率"],ans:2},
+  {id:45,orig:45,text:"關於成本與收入觀念，下列敘述何者錯誤？",opts:["投資中心包括在責任中心體系內","成本中心追求最低成本，利潤中心強調利潤最高","成本中心的主管通常無權決定產品售價","任何收入中心的主管，均應有權決定行銷產品的數量多寡與售價高低"],ans:3},
+  {id:46,orig:46,text:"假設A銀行持有本金$10,000、票面利率固定5%之5年期債券外，其餘資產均為現金；負債部分只發行一年到期的定期存單，金額$8,000，固定利率2%，到期後發行新存單的利率隨市場走勢調整，並預期未來無另外資產。市場利率在第一年年底，若上升50個基準點，請問第二年年底的淨利息利潤，相較於第一年年底變動多少？",opts:["減少$50","減少$40","增加$40","增加$50"],ans:1},
+  {id:47,orig:47,text:"乙公司2022年度損益表的主要會計科目為：營業收入166,228萬元、營業成本92,304萬元、營業費用13,384萬元、利息費用1,858萬元、處分固定資產損失99萬元、匯兌損失33萬元，請問該公司的財務費用率為多少？",opts:["0.54%","0.84%","1.04%","1.14%"],ans:3},
+  {id:48,orig:48,text:"有關房屋淨值貸款的敘述，下列敘述何者錯誤？",opts:["房屋淨值係指房屋市價減去公告現值的餘額","辦理「二胎房貸」時，此申貸之房屋未必有淨值，屬於信用貸款成分居多","房屋淨值貸款又稱第二順位房屋抵押貸款","「二胎房貸」的額度可隨借隨還、循環動用"],ans:0},
+  {id:49,orig:49,text:"有關「指數型」住宅貸款的產品特性，下列哪項內容不適當？",opts:["授信對象以自然人為主","屬於固定利率計息，借款人須每月還本付息","搭配「指標利率」計算貸款利率，但此指標須貸放機構不能直接操控","除承貸銀行事先約定外，該類貸款仍可提前還款"],ans:1},
+  {id:50,orig:50,text:"下列何者非屬國內信用評等或評分機構？",opts:["中華信用評等公司","台灣經濟新報","惠譽公司","金融聯合徵信中心"],ans:2},
+  {id:51,orig:51,text:"有關評等模型的建置方法，下列敘述何者錯誤？",opts:["財務評等模型強調，只能蒐集到企業的「財務狀況」，其他構面無法納入模型","基本模型的評等強調，資料來源還包括申貸客戶的授信與外匯往來的利潤貢獻、股價等因素","將授審主管主觀判斷因素納入，作加減分調整，成為「授信戶的個別評等」","授信戶的個別評等，實務上又稱「授信特徵評等」"],ans:3},
+  {id:52,orig:52,text:"S&P國際信評機構的國家主權評等，攸關等級制度，下列敘述何者正確？ A.分成投資級與投機級兩大類 B.信用等級介於AA與CCC之間者，相同等級再細分三個層級 C.旨在反映各國「主權債」的償還能力 D.旨在反映各國政府機關所發行「權益證券」的信用品質",opts:["僅ABC","僅BCD","僅ABD","ABCD"],ans:0},
+  {id:53,orig:53,text:"依據銀行資本適足性及資本等級管理辦法，下列何者不得列為普通股權益的第一類資本？",opts:["資本公積","可轉換之次順位債券","累積盈虧","普通股"],ans:1},
+  {id:54,orig:54,text:"金融控股公司的資本適足率未達標準時，主管機關得採行下列哪些措施？ A.盈餘不得以現金分配 B.限制給付董事、監察人酬勞 C.命令限期裁撤子公司之分支機構或部門 D.命令其於一定期間內處分所持有被投資事業之股份",opts:["僅A","僅AB","僅BCD","ABCD"],ans:3},
+  {id:55,orig:55,text:"與信用風險有關之業務項目，下列敘述何者錯誤？",opts:["表內(On-The-Balance-Sheet)與表外(Off-The-Balance-Sheet)項目皆可能產生信用風險","表內(On-The-Balance-Sheet)泛指企業金融業務，消費金融業務則被歸類在表外(Off-The-Balance-Sheet)","表外(Off-The-Balance-Sheet)的非衍生性業務項目如循環式包銷融通(Revolving Underwriting Facility; RUFs)","表外(Off-The-Balance-Sheet)的衍生性業務項目如金融交換(SWAP)，可能同時存在市場風險與信用風險"],ans:1},
+  {id:56,orig:56,text:"有關授信業務之回收風險構成因素及其效益，不包含下列何者？",opts:["契約保障條款：效益為積極採取法律行動矯正","擔保品：效益為將信用風險移轉為資產風險","建立拍賣市場：效益為損失回收","第三人保證：效益為風險由借款人移轉為借款人與保證人"],ans:2},
+  {id:57,orig:57,text:"某銀行承做兩筆衍生性金融交易，其一為名目本金$200,000，期別5年的利率交換契約，計算權數為0.005，當期暴險額為$5,000。另一筆為名目本金$100,000，期別3年的外匯交換契約，計算權數為0.05，當期暴險額為$3,000，請問該銀行的信用相當額為何？",opts:["3,000元","6,000元","7,000元","14,000元"],ans:3},
+  {id:58,orig:58,text:"全行的「市場風險」，依據巴賽爾委員會與金管會規範，係指資產負債表的表內及表外部位，因市場價格變動，而可能產生的已實現和未實現的損失。所稱市場價格之變動，下列敘述何者錯誤？",opts:["市場利率","市場匯率","股票價格","金融負債短部位"],ans:3},
+  {id:59,orig:59,text:"基於獲利性考量，市場利率由低往高攀升時，銀行宜逐步擴大哪種缺口部位？",opts:["負缺口部位","正缺口部位","零缺口部位","市場利率與缺口部位無關"],ans:1},
+  {id:60,orig:60,text:"有關作業風險之資本計提，標準法是依業務別設定計提指標，並與對應且權數固定的β值相乘求得資本計提額，下列敘述何者錯誤？",opts:["將銀行業務活動分為八大類別","八類業務均以「營業毛利」作為計提標準","八類業務均以「營業利益」作為計提標準","風險係數β值，依業務屬性與暴險程度，定在12%至18%之間"],ans:2},
+];
+const RAW_18 = [{id:1,pts:1.5,part:1,text:"銀行根據風險胃納、策略及管理所需建立之損失機率範圍，藉由內部風險管理部門，計算「非預期損失」的資本需求額，名稱為下列何者？",options:["法定資本","經濟資本","已投入資本","緩衝資本"],answer:1},{id:2,pts:1.5,part:1,text:"下列何者是合理的風險管理觀念？",options:["不宜使用相同風險標準看待所有員工，但部屬的責任要大於主管","組織的前台與中台部門均要面對風險挑戰，只有後台部門不用","風險管理的決策，「從上而下」比「由下往上」的重要","風險產生單位與監督單位不宜相互隸屬，使用的風險管理指標和標準也宜儘量不同"],answer:3},{id:3,pts:1.5,part:1,text:"關於成本中心，下列敘述何者錯誤？",options:["成本中心的主管僅能控制成本或費用","成本中心以追求產品或服務成本最低為努力目標","成本中心主管無權參與選擇各項投入資源的標準及來源","適用成本中心的單位，「無權決定」產量或服務多寡，以及產量或服務售價"],answer:2},{id:4,pts:1.5,part:1,text:"利潤中心制度最好使用下列何者當作績效衡量指標？",options:["營業利益","邊際貢獻","可控制利益","淨利(Net Income)"],answer:2},{id:5,pts:1.5,part:1,text:"關於營運利潤、財務利潤與會計利潤之關係，下列敘述何者錯誤？",options:["會計利潤為營運利潤與財務利潤相加","財務利潤為內部移轉價格與市場價格的差額","營運利潤為顧客價格與內部移轉價格的差額","會計利潤為內部損益與外部損益的合計，將不同營業單位的內部損益相抵銷，合計數通常不為零"],answer:3},{id:6,pts:1.5,part:1,text:"銀行業要成功推動作業基礎成本制(Activity-Based Costing, ABC)，下列何者因素最重要？",options:["企業社會責任","遵循會計公報規定","主管機關要求","作業標準化"],answer:3},{id:7,pts:1.5,part:1,text:"傑克在 1 歐元兌換 1.25 美元時，購買德國債券 1,000 歐元，持有至市價 884 歐元、匯率為 1 歐元兌換 1.5385 美元時賣出，在不考慮其他收益下，請問此投資者的損益為何？",options:["損失 116 美元","獲利 360 美元","獲利 110 美元","損失 178 美元"],answer:2},{id:8,pts:1.5,part:1,text:"有關銀行的風險管理，下列敘述何者錯誤？",options:["表外業務須揭露於資產負債表的附註","資產負債的到期期限相等，銀行即不存在利率風險","透過內部模型推估的風險值，須進行回溯測試","銀行應採取多軌制 FTP 系統，以降低財務風險、反映資金成本"],answer:1},{id:9,pts:1.5,part:1,text:"依銀行公會的評分標準，下列四種公司組織型態，由高至低的信用得分依序為何？ A.股份有限公司、B.股票公開發行公司、C.股票上市公司、D.股票上櫃與興櫃公司",options:["ABCD","BCDA","CDAB","CDBA"],answer:3},{id:10,pts:1.5,part:1,text:"銀行接受廠商委託，向國外商品勞務的賣方簽定「即期跟單匯票」，於完成信用狀約定下，先行墊付款項。然後，通知借款人在合理期限內「備款贖單」之票據融通方式，稱為哪種業務？",options:["墊付國內票款","墊付出口票款","出口押匯","進口押匯"],answer:3},{id:11,pts:1.5,part:1,text:"A 公司全年的營業收入為新臺幣（以下同）1.2 億元，其中內銷占九成，其應收款項（含應收票據）週轉次數 2 次，該公司在其他行庫辦理票據融資額度為 3,000 萬元，假定 A 公司預期未來一年營業及收款條件無明顯變化，銀行墊付成數最高為八成，則 A 公司可獲核定之客票融資額度以不超過多少金額為宜？",options:["1,320 萬元","1,800 萬元","2,500 萬元","3,000 萬元"],answer:0},{id:12,pts:1.5,part:1,text:"常見的中長期融資不包含下列何者？",options:["自創品牌放款","企業天然災害復建放款","民間投資興辦公共設施放款","墊付出口票款"],answer:3},{id:13,pts:1.5,part:1,text:"有關信用卡收單機構的收單業務，下列敘述何者正確？",options:["製作新卡、掛失補發與換發到期新卡","辦理持卡人逾期帳款的催繳","代理收付在特約商店簽卡消費的帳款","招募發卡機構成為會員，提供授權與清算之網路服務"],answer:2},{id:14,pts:1.5,part:1,text:"根據國際信用評等機構 Standard & Poor's 的信用等級分類，下列何者信用等級最佳？",options:["AAA","AA+","A+","BBB"],answer:0},{id:15,pts:1.5,part:1,text:"借款客戶與所有往來銀行的融資額度與未還清餘額、有否退票、逾期及呆帳等不良紀錄，可在下列何機構取得資訊？",options:["聯合信用卡處理中心","金融聯合徵信中心","財金資訊股份有限公司","臺灣票據交換所"],answer:1},{id:16,pts:1.5,part:1,text:"有關授信對象的風險限額之敘述，下列何者錯誤？",options:["承作授信額度的上限稱為風險限額","個別戶的所有案件仍受總風險限額規範","風險限額又稱風險權限","傳統方法訂定的放款額度，衡量風險限額時，能快速反映違約風險，實務上優於「信用風險值」的計算"],answer:3},{id:17,pts:1.5,part:1,text:"為避免承擔過高的信用風險，銀行經由違約機率、信用暴險額與違約損失率建立的評等模型，計算的風險限額，稱為下列何者？",options:["信用風險值","授信總餘額","融資額度","潛在暴險額"],answer:0},{id:18,pts:1.5,part:1,text:"銀行公會制定之「授信企業信用評等表」，藉由三個構面評分，其中哪兩個構面隨著大型企業與中小型企業差異，將信用評分的比重設定不同？",options:["財務狀況、經營管理","經營管理、產業特性暨展望","財務狀況、產業特性暨展望","獲利情形、經營管理"],answer:0},{id:19,pts:1.5,part:1,text:"銀行授信主管考量借戶有否警示性財務比率、重複計算定性指標的分數、黑名單等資訊，而調整信用等級，實務上稱為何種評等？",options:["基本模型的評等","授信戶的個別評等","授信特徵評等","財務評等"],answer:1},{id:20,pts:1.5,part:1,text:"國家風險的演進，大致分為三個階段涵蓋三種風險概念，下列哪項內容不符合此風險概念？",options:["匯率風險","國家風險","外匯移轉風險","主權風險"],answer:0},{id:21,pts:1.5,part:1,text:"常理上，銀行的「跨國授信」，不包括下列何種風險？",options:["利率風險","匯率風險","信用風險","財務風險"],answer:3},{id:22,pts:1.5,part:1,text:"台灣的票券金融公司在資本適足率未達多少時，不得設立分公司？",options:["未達 6%","未達 8%","未達 10%","未達 12%"],answer:1},{id:23,pts:1.5,part:1,text:"A 銀行在 112 年 12 月底之信用風險加權風險性資產為新臺幣（以下同）1,000 億元，市場風險和作業風險應計提資本各為 5 億元，請問三種風險合計的加權風險性資產為下列何者？",options:["1,000 億元","1,005 億元","1,010 億元","1,125 億元"],answer:3},{id:24,pts:1.5,part:1,text:"依據銀行資本適足性及資本等級管理辦法，本國銀行之普通股權益比率，自 108 年起不得低於多少？",options:["6.375%","7.00%","8.50%","10.50%"],answer:1},{id:25,pts:1.5,part:1,text:"依銀行法第 74 條規定，銀行得投資「金融相關事業」及「非金融相關事業」，下列何者錯誤？",options:["投資總額不得超過投資時銀行淨值之百分之四十","投資非金融相關事業之總額，不得超過投資時淨值之百分之十","投資金融相關事業，其屬同一業別者，除配合政府政策，經主管機關核准者外，以一家為限","投資非金融相關事業，對每一事業之投資金額不得超過該被投資事業實收資本總額或已發行股份總數之百分之三"],answer:3},{id:26,pts:1.5,part:1,text:"有關保險公司的資本適足率與業務限制，下列敘述何者錯誤？",options:["人身保險業之資本適足率達 200%以上者，可申請辦理外幣收付之非投資型人身保險業務","最近一年的資本適足率達 200%以上時，得申請設立國外子公司或分公司","保險公司的資本適足率達 300%以上時，得申請從事增加投資效益之衍生性金融商品交易","財務和業務健全的財產保險公司，最近一年之資本適足率達 200%時，可申請「傷害保險」及「健康保險」"],answer:2},{id:27,pts:1.5,part:1,text:"證券商的資本適足率高於 100%，但低於 120%，應提列節餘數多少比率當作特別盈餘公積？",options:["10%","20%","30%","40%"],answer:3},{id:28,pts:1.5,part:1,text:"信用風險的「內部評等法」，依據授信對象的「信用等級」，決定「風險權數」；目前國內銀行常用的信用等級資訊來源，下列敘述何者錯誤？",options:["公開資訊觀測站資訊","信用評等機構的信用資訊","銀行自行建立的信用評分模型","金融聯合徵信中心(JCIC)提供的「信用資料庫」"],answer:0},{id:29,pts:1.5,part:1,text:"已知借款客戶的帳面價值為 100 億元，總資產的市場價值為 60 億元，總負債的市場價值為 75 億元，請問銀行產生的違約類型如何？",options:["會產生經濟違約","會產生技術性違約","會產生流動性違約","不會有任何影響"],answer:0},{id:30,pts:1.5,part:1,text:"銀行除授信資產提列損失準備外，扣除對政府機關之債權，其餘債權衍生的「非授信資產」，依照損失程度將損失準備率分成五類，有關損失準備率之敘述，下列何者錯誤？",options:["第一類為 1%","第二類為 2%","第三類為 10%","第四類為 50%"],answer:0},{id:31,pts:1.5,part:1,text:"某銀行承作兩筆衍生性金融交易，其一為名目本金$200,000，期別 5 年的利率交換契約，計算權數為 0.005，當期暴險額為 5,000 元，另一筆為名目本金$100,000，期別 3 年的外匯交換契約，計算權數為 0.05，當期暴險額為 3,000 元，請問該銀行的潛在暴險額為何？",options:["3,000 元","6,000 元","7,000 元","14,000 元"],answer:1},{id:32,pts:1.5,part:1,text:"A 銀行買入國庫券新臺幣 10 億元，根據「標準法」的風險權數設計，該筆國庫券之信用風險性資產為何？",options:["0","2 億元","5 億元","10 億元"],answer:0},{id:33,pts:1.5,part:1,text:"假設常態情況的容忍水準為 1%，殖利率之標準差為 0.5%，敏感性係數β為 0.5，下列敘述何者正確？",options:["VaR=0-2.325×1×0.005","VaR=0-2.325×1×0.01","VaR=0-2.325×0.5×0.01","VaR=0-2.325×0.5×0.005"],answer:3},{id:34,pts:1.5,part:1,text:"市場風險係指資產負債表之表內及表外部位，隨著市場價格的變動，而出現已實現和未實現的損失，這裡所指的市場價格不包含下列何者？",options:["利率","匯率","加密貨幣","商品價格"],answer:2},{id:35,pts:1.5,part:1,text:"針對金融商品部位之價格風險，有關市場風險的敘述，下列何者正確？",options:["假設債券之利率敏感係數為 5，利率若變動 0.01%，債券價格將變動 0.05%","債券之敏感性因子主要是指利率，也就是債券之票面利率","「PVBP」係指利率變動 1%，債券價格將變動多少數額","假設 10,000 元債券的敏感性係數為 5，殖利率上升 0.01%時，債券價格將上升 5 元，成為 10,005 元"],answer:0},{id:36,pts:1.5,part:1,text:"負責流動性管理政策與策略的功能性委員會，在銀行內部是下列何種委員會？",options:["薪酬管理委員會","投資審議委員會","授信審查委員會","資產負債管理委員會"],answer:3},{id:37,pts:1.5,part:1,text:"下列何者不屬於「存款準備」部位的項目？",options:["庫存現金","存款負債","存款準備金帳戶餘額","跨行業務清算基金專戶的存款"],answer:1},{id:38,pts:1.5,part:1,text:"有關作業風險之資本計提，標準法是依業務別設定計提指標，並與對應且權數固定的β值相乘求得資本計提額，下列敘述何者錯誤？",options:["將銀行業務活動分為八大類別","八類業務均以「營業毛利」作為計提標準","八類業務均以「營業利益」作為計提標準","風險係數β值，依業務屬性與暴險程度，定在 12%至 18%之間"],answer:2},{id:39,pts:1.5,part:1,text:"為使銀行維持適足資本，金管會公告之銀行資本適足性及資本等級管理辦法，是依下列何者法規訂定？",options:["證券交易法","銀行法","洗錢防制法","公司法"],answer:1},{id:40,pts:1.5,part:1,text:"「資本適足比率」的分子分母項目，為下列何者？",options:["負債與風險性資產之比率","固定資產與風險性資產之比率","自有資本與固定資產之比率","自有資本與風險性資產之比率"],answer:3},{id:41,pts:2,part:2,text:"有關資產負債管理委員會之權責，下列敘述何者錯誤？",options:["審核全行作業風險的緊急應變計畫","審核流動性管理指標的門檻標準","審核利率風險之避險策略","審核金融同業的拆款額度"],answer:0},{id:42,pts:2,part:2,text:"銀行的董事會將授信管理處定義為利潤中心時，其權責宜包括下列哪些？ A.信用風險的監督管理 B.承擔授信績效的使命 C.監控資本適足率的任務 D.訂定風險胃納制度",options:["僅 A","僅 AB","僅 ABC","ABCD"],answer:1},{id:43,pts:2,part:2,text:"銀行的營業單位遇到資金剩餘時，透過聯行往來供應資金給予總行財務處統一運用，適用的利率係指下列何者？",options:["供應利率","借用利率","補貼利率","懲罰利率"],answer:0},{id:44,pts:2,part:2,text:"經濟移轉價格通常考量下列哪些因子？ A.作業成本、B.與資金來源有關的借款成本、C.與流動性風險有關的流動性貼水、D.與信用風險有關的呆帳準備",options:["僅 B","僅 A、B","僅 B、C、D","A、B、C、D"],answer:2},{id:45,pts:2,part:2,text:"有關資金移轉制度的敘述，下列何者錯誤？",options:["銀行資金呈現浮濫時，宜透過調低供應利率，減少營業單位吸收定期性存款","銀行若要加強推動授信業務，可透過調高供應利率來間接達成","多種借用利率與供應利率構成的 FTP 制度，稱為「多軌制」的聯行往來","銀行的內部資金轉撥價格，又稱聯行往來利率"],answer:1},{id:46,pts:2,part:2,text:"基於規避匯率風險，銀行最好保持每種幣別的資產與負債相同。所謂資產與負債相同，不包括下列何者？",options:["金額大小力求相近","到期日結構力求相近","匯率與利率走勢力求相近","平均期限(Duration)力求相近"],answer:2},{id:47,pts:2,part:2,text:"甲公司的平均應收帳款為 1,200 萬元，平均總資產為 2 億元，總資產週轉率為 0.56 次，請問甲公司的應收帳款週轉率為何？",options:["8.5 次","9.3 次","10.6 次","11.2 次"],answer:1},{id:48,pts:2,part:2,text:"有關房貸業務的保證人規範，下列敘述何者正確？",options:["銀行可要求自用住宅放款及消費性放款的借款人提供連帶保證人","銀行取得足額擔保時，不得要求借款人提供保證人","銀行無擔保授信而徵取的保證人，其保證金額無上限","銀行求償時應同時向借款人與保證人求償，以利債權回收"],answer:1},{id:49,pts:2,part:2,text:"某甲的月收入平均 6 萬元，目前的無擔保債務僅有向乙銀行申辦信用卡，刷卡使用尚有的循環信用餘額 80 萬元。某甲打算再向丙銀行申辦信用貸款，依主管機關規定，請問某甲最高可貸多少金額？",options:["32 萬元","42 萬元","52 萬元","62 萬元"],answer:2},{id:50,pts:2,part:2,text:"下列何項內容符合國際信評機構目前的評等慣例？",options:["國家風險的評估，不需考慮社會和諧程度","績效卓越公司發行的債券等級，可能優於國家風險等級","績效卓越公司發行的股票等級，須低於國家風險等級","國際信評機構不發布國家風險等級"],answer:1},{id:51,pts:2,part:2,text:"銀行在信用風險集中度的授信架構，將授信對象分成哪三種層面控管總風險限額？",options:["自然人、法人與集團企業","大型企業、中型企業與小型企業","優等客戶、一般客戶與高風險客戶","客戶、產業與國家別分類"],answer:3},{id:52,pts:2,part:2,text:"國家主權評等的預告機制，下列敘述何者不適當？",options:["「展望」動態著眼於未來一至二年的信用走向","「觀察名單」關心被觀察國家未來三個月的信用等級變化","「觀察名單」的變化，分成正向、負向與穩定","「展望」的變化，分成正向、負向與穩定"],answer:2},{id:53,pts:2,part:2,text:"銀行投資「金融相關事業」時，資本計提採國際作法，其中「重大投資者」係指在被投資公司持有表決權股份總數或資本總額______；銀行普通股權益比率為 7%時______，以上空格應分別填入下列何者？",options:["百分之八；不得申設國外分支機構","百分之八；可申設國外分支機構","百分之十；不得申設國外分支機構","百分之十；可申設國外分支機構"],answer:3},{id:54,pts:2,part:2,text:"有關金控集團合格資本淨額各項扣除數，下列扣除對象的敘述，何者正確？ A.依創業投資公司之方法計算者，該子公司之「資本溢額」 B.依保險公司計算自有資本之子公司來自資本性質債券之資本溢額，補充其他保險業資本缺額後之數額的三分之一 C.已自集團合格資本總額中扣除之投資帳列金額，不再計入集團法定資本需求",options:["僅 AB","僅 AC","僅 BC","ABC"],answer:1},{id:55,pts:2,part:2,text:"有關信用風險之表外業務暴險部位，下列何者錯誤？",options:["表外業務之暴險，主要來自於集中市場","表外業務的暴險部位，可能同時存在信用風險與市場風險","從事衍生性業務時，銀行可能因客戶信用惡化而承受暴險","衍生性部位之每日清算價值(Mark-to-Market)為正，會使銀行所承擔之信用風險升高"],answer:0},{id:56,pts:2,part:2,text:"商業銀行的業務種類中，信用風險可以區分為表內業務的風險及表外業務的風險，下列何者屬於表外業務的風險？ A.承作「非衍生性業務」的「放款承諾」 B.房屋貸款 C.學生貸款 D.開立擔保信用狀 E.提供商業本票的貼現",options:["僅 BC","僅 ABC","僅 AD","ABCDE"],answer:2},{id:57,pts:2,part:2,text:"資本適足率為 10.5%的大直銀行，使用內部評等法，對 AAA 級授信客戶，設定 14%風險權數，低於標準法使用的 20%，若該銀行承作此客戶 10 億元「無擔保授信」，請問兩種方法計算的資本計提額相差多少？",options:["0.6 億元","0.063 億元","0.112 億元","0.128 億元"],answer:1},{id:58,pts:2,part:2,text:"與市場風險有關之主要部位，計算變動幅度時，具體涵義係指利率、匯率或石油價格等市場因素變動「一單位」時，觀察目標部位或金融商品的價格，變動多少幅度，針對風險指標的名稱，下列何者錯誤？",options:["風險係數","波動幅度","向下風險","敏感性係數"],answer:0},{id:59,pts:2,part:2,text:"銀行若能正確預測未來的利率水準，當市場利率由低往高攀升時，應採取之資金策略為何？ A.應採用「正缺口部位」管理資金 B.應採用「負缺口部位」管理資金 C.最好增加持有「敏感性資產」和「非敏感性負債」 D.最好減少持有「敏感性資產」和「非敏感性負債」",options:["僅 AC","僅 AD","僅 BC","僅 BD"],answer:0},{id:60,pts:2,part:2,text:"下列何者不是計提作業風險資本需求額的方法？",options:["標準法","風險值法","進階衡量法","基本指標法"],answer:1}];
+const RAW_19 = [
+  {
+    n: 1, text: "下列何種風險不包括在客戶「信用風險值」的計算過程？",
+    opts: ["違約風險(Default Risk)", "回收風險(Recovery Risk)", "暴露風險(Exposure Risk)", "作業風險(Operation Risk)"],
+    ans: 4
+  },
+  {
+    n: 2, text: "銀行組織內部第一層級的部門，若是按企業機能別劃分，部門主管較難成立下列何種責任中心？",
+    opts: ["利潤中心", "成本中心", "費用中心", "收入中心"],
+    ans: 1
+  },
+  {
+    n: 3, text: "下列何者不是經濟移轉價格(Economic Transfer Prices)的構成要素？",
+    opts: ["預定的利潤目標", "與資金來源有關的借款成本", "與信用風險有關的呆帳準備", "與流動性風險有關的流動性貼水"],
+    ans: 1
+  },
+  {
+    n: 4, text: "有關「作業活動」的標準處理時間，合理方法論為下列何者？",
+    opts: ["依據作業人員專家經驗訂定", "依據會計部門訂定全行一致性單一標準", "以碼錶多次測試，計算平均作業時間", "徵詢外部顧問公司建議"],
+    ans: 3
+  },
+  {
+    n: 5, text: "銀行的策略目標若是要強化吸收活期性存款、減少定期性存款時，可採行下列何種激勵策略？",
+    opts: ["活期性存款的供應利率優於定期性存款，但不一定前者高於後者", "活期性存款的供應利率低於定期性存款", "短期放款的借用利率高於長期放款", "短期放款的借用利率低於長期放款"],
+    ans: 1
+  },
+  {
+    n: 6, text: "下列何者不屬於回收風險的影響因素？",
+    opts: ["擔保品", "息票利率", "第三人保證", "契約保障條款"],
+    ans: 2
+  },
+  {
+    n: 7, text: "下列何者不屬於銀行實務上所稱「買入負債」的融資行為？",
+    opts: ["在債券市場，買入「金融債券」", "在貨幣市場，發行「可轉讓定期存單」", "在同業拆款市場，籌措「同業融資」", "在重貼現及短期融通市場，辦理「央行融資」"],
+    ans: 1
+  },
+  {
+    n: 8, text: "「借長貸短」的資金部位，可能存在何種風險？",
+    opts: ["再投資風險", "再融資風險", "市場價值風險", "信用風險"],
+    ans: 1
+  },
+  {
+    n: 9, text: "本國銀行的美金部位為短部位時，市場出現美金貶值，該銀行的匯率風險將如何變化？",
+    opts: ["無關", "不變", "降低", "提高"],
+    ans: 3
+  },
+  {
+    n: 10, text: "有關應收帳款代收融資業務，下列敘述何者錯誤？",
+    opts: ["係根據企業尚未收妥的應收帳款，提供週轉資金並賺取利息收入", "有追索權的應收帳款管理商，得向商品或勞務供應者追討墊付之帳款", "無追索權的授信對象為商品或勞務的提供者", "銀行可要求應收帳款讓與者額外負擔保險費用，以降低信用風險"],
+    ans: 3
+  },
+  {
+    n: 11, text: "授信契約的負面或否定保障條款強調，借戶如未獲得債權銀行同意，不得採取之理財行為，請問下列何項內容不屬於此類條款？",
+    opts: ["定期陳送財務報表", "發行新債", "購買新的固定資產", "出售資產與支付股利"],
+    ans: 1
+  },
+  {
+    n: 12, text: "仁愛公司 2024 年度的營業收入為 16,623 萬元，營業成本 9,230 萬元，營業費用 1,338 萬元，利息費用 186 萬元，處分固定資產損失 10 萬元，匯兌損失 4 萬元，則當年的財務費用率應為多少？",
+    opts: ["1.20%", "8.05%", "1.14%", "55.53%"],
+    ans: 3
+  },
+  {
+    n: 13, text: "下列哪項不適合當作「指數型」住宅貸款的指標利率？",
+    opts: ["多家銀行一年期定期儲蓄存款利率的平均", "央行的短期融通利率", "票券次級市場的殖利率", "承貸銀行的基準利率"],
+    ans: 4
+  },
+  {
+    n: 14, text: "根據國際信用評等機構 Standard & Poor's 的信用等級分類，下列何項長期別債券的信用等級最差？",
+    opts: ["B", "CCC", "CC", "C"],
+    ans: 4
+  },
+  {
+    n: 15, text: "穆迪信評公司(Moody's Investors Service)評估公司債信用等級所使用之量化財務指標，下列何者最為重要？",
+    opts: ["利息保障倍數", "流動比率", "資產報酬率", "負債比率"],
+    ans: 1
+  },
+  {
+    n: 16, text: "有關授信對象「授信總餘額」之敘述，下列何者錯誤？",
+    opts: ["同一自然人，不得超過銀行淨值 3%", "同一法人，不得超過銀行淨值 20%", "同一關係人，不得超過銀行淨值 40%", "同一關係人無擔保授信，不得超過銀行淨值 10%"],
+    ans: 2
+  },
+  {
+    n: 17, text: "下列哪項不屬於企業的非公開舉債(Private Debt)？",
+    opts: ["銀行借款", "發行公司債", "保單借款", "證券金融公司提供的融資"],
+    ans: 2
+  },
+  {
+    n: 18, text: "銀行公會的信用評分制度，不包括申貸企業哪項構面或內容？",
+    opts: ["產業特性暨展望", "經營管理", "授信與外匯往來的利潤貢獻", "財務狀況"],
+    ans: 3
+  },
+  {
+    n: 19, text: "銀行在信用風險集中度的授信架構，將授信對象分成哪三種層面控管總風險限額？",
+    opts: ["自然人、法人與集團企業", "大型企業、中型企業與小型企業", "優等客戶、一般客戶與高風險客戶", "客戶、產業與國家別分類"],
+    ans: 4
+  },
+  {
+    n: 20, text: "S & P 國際信評機構的國家主權評等，攸關等級制度，下列敘述何者正確？A.分成投資級與投機級兩大類 B.信用等級介於 AA 與 CCC 之間者，相同等級再細分三個層級 C.旨在反映各國「主權債」的償還能力 D.旨在反映各國政府機關所發行「權益證券」的信用品質",
+    opts: ["僅 ABC", "僅 BCD", "僅 ABD", "ABCD"],
+    ans: 1
+  },
+  {
+    n: 21, text: "信用違約交換（Credit Default Swap；簡稱 CDS）的 1 加碼基點(Basis Point)，換算為多少？",
+    opts: ["1%", "0.1%", "0.01%", "0.25%"],
+    ans: 3
+  },
+  {
+    n: 22, text: "有關「金融機構合併法」與「金融控股公司法」，下列敘述何者錯誤？",
+    opts: ["「金融機構合併法」旨在規範金融同業的合併", "「金融控股公司法」旨在規範金融異業的合併", "金控公司可為各金融子公司的一人股東，排除公司法對公開發行公司「股東須在 7 人以上」的規定", "要成為金控公司轄下的「銀行、證券及保險子公司」，持股須在 20%以上，或擁有三分之一以上董事席次"],
+    ans: 4
+  },
+  {
+    n: 23, text: "臺灣的主管機關對於資本等級不同的銀行，規範的業務項目跟著不同，下列敘述何者錯誤？",
+    opts: ["資本適足等級之銀行，可辦理「財富管理」業務", "資本適足等級之銀行，資本適足率依規定加計 1%以上，可轉投資「非金融」相關事業", "銀行呈現資本不足時，主管機關便得「限制或禁止」其與利害關係人之授信或其他交易", "銀行的資本等級屬於資本不足、顯著不足或嚴重不足時，主管機關可命令銀行或其負責人在期限內，提出資本重建或其他財務業務改善計畫"],
+    ans: 3
+  },
+  {
+    n: 24, text: "巴塞爾資本協定三為強化銀行體系穩健性，防範景氣循環帶來的衝擊，新增下列何種制度？",
+    opts: ["信用評價調整風險", "交易簿增額風險之資本計提", "增提額外緩衝資本", "遞延所得稅資產自資本扣除"],
+    ans: 3
+  },
+  {
+    n: 25, text: "票券金融公司的資本適足率，不得低於多少？",
+    opts: ["7.00%", "8.00%", "10.50%", "13.00%"],
+    ans: 2
+  },
+  {
+    n: 26, text: "證券商向主管機關申請經營衍生性業務時，最近六個月每月申報的資本適足率均須超過下列何者？",
+    opts: ["100%", "150%", "200%", "250%"],
+    ans: 3
+  },
+  {
+    n: 27, text: "有關金融控股公司之合格資本，應包括下列哪些項目？A.普通股 B.特別股 C.商譽 D.按持股比例乘於子公司合格資本 E.次順位債券",
+    opts: ["僅 AE", "僅 ABE", "僅 ACD", "ABCDE"],
+    ans: 2
+  },
+  {
+    n: 28, text: "國際清算銀行(Bank for International Settlements, BIS)之巴賽爾委員會推動資本適足管理，針對授信業務的風險管理制度，除傳統指標外，透過內部評等法(Internal Rating-Based Approach, IRB)開始重視風險量化指標，但不包括下列何者？",
+    opts: ["違約風險", "暴露風險", "回收風險", "市場風險"],
+    ans: 4
+  },
+  {
+    n: 29, text: "商業銀行的信用風險，來自表內的企業金融業務與消費金融業務及表外的衍生性和非衍生性業務。有關表外非衍生性業務的種類，下列敘述何者錯誤？",
+    opts: ["選擇權", "擔保信用狀", "未動用額度的「承諾協議書」", "循環式包銷融資"],
+    ans: 1
+  },
+  {
+    n: 30, text: "依規定授信資產分成五類，並依授信資產債權餘額一定比率提列放款損失準備，下列何者錯誤？",
+    opts: ["第一類正常授信者，無須計提損失準備", "第二類應予注意者，2%", "第三類可望收回者，10%", "第五類收回無望者，100%"],
+    ans: 1
+  },
+  {
+    n: 31, text: "信用風險的標準法，風險權數的大小，遵循「信用等級越差，風險權數越高」原則，當授信對象為一般企業時，有關信用等級與適用權數，下列何者錯誤？",
+    opts: ["AAA 至 AA-，0%", "A+至 A-，50%", "BBB+至 BB-，100%", "BB-以下，150%"],
+    ans: 1
+  },
+  {
+    n: 32, text: "有關非衍生性業務之信用風險性資產，計算過程不包括下列何者？",
+    opts: ["信用相當額", "交易金額", "當期暴險與潛在暴險額", "風險權數"],
+    ans: 3
+  },
+  {
+    n: 33, text: "依據巴賽爾委員會規範，與市場風險有關的「主要部位」不包括下列何者？",
+    opts: ["外匯部位", "權益證券部位", "擔保放款部位", "固定收益證券部位"],
+    ans: 3
+  },
+  {
+    n: 34, text: "銀行發行的票券或債券商品，流通在外的「未到期」餘額，實務上稱為下列何者？",
+    opts: ["買入票券或債券", "金融資產", "金融負債", "長部位"],
+    ans: 3
+  },
+  {
+    n: 35, text: "藉由「向下風險」衡量市場風險時，下列敘述何者錯誤？",
+    opts: ["向下風險，著重在不利方向變動時，對部位價值之影響", "以盈餘指標衡量時，向下風險係在容忍水準假設下，估算最差情況剩下多少盈餘", "市場風險值=損失波動幅度 × 波動倍數", "操作越保守，市場風險的容忍度越高，越期待投資時避免損失超過門檻"],
+    ans: 4
+  },
+  {
+    n: 36, text: "有關分行的放款對存款之比率（簡稱存放比率），下列敘述何者錯誤？",
+    opts: ["存放比率愈高，分行的流動性愈低", "存放比率愈高，分行的流動能力愈強", "存放比率愈高，分行的流動性風險愈大", "存放款業務為主的分行，存放比率仍具相當參考價值"],
+    ans: 2
+  },
+  {
+    n: 37, text: "銀行在利率攀升時，應該朝向何種資金管理部位？",
+    opts: ["零缺口部位", "負缺口部位", "正缺口部位", "不須採用任何策略"],
+    ans: 3
+  },
+  {
+    n: 38, text: "為避免投資人在交易匯率類複雜性較高之商品，導致重大風險，主管機構限制此類的契約期限不得超過下列何者？",
+    opts: ["三個月", "六個月", "一年", "五年"],
+    ans: 3
+  },
+  {
+    n: 39, text: "依銀行資本適足性及資本等級管理辦法規定，銀行之資本適足比率，應符合下列何者？",
+    opts: ["不得低於 13%", "不得低於 10.5%", "不得低於 8.5%", "不得低於 7%"],
+    ans: 2
+  },
+  {
+    n: 40, text: "銀行的資本適足性公式中，「第一類資本淨額，除以暴險總額」，係指下列何者？",
+    opts: ["普通股權益比率", "第一類資本比率", "槓桿比率", "資本適足率"],
+    ans: 3
+  },
+  // Part 2 (2 points each)
+  {
+    n: 41, text: "下列何者非屬於資產負債管理委員會(Asset and Liability Committee)的職掌範圍？",
+    opts: ["監督與流動性風險和利率風險有關的目標與風險門檻", "審核資產負債部位的額度權限與控管方法", "編製資產負債表", "審查流動性風險和利率風險的避險策略"],
+    ans: 3
+  },
+  {
+    n: 42, text: "有關合理分攤間接成本之原則，包括下列哪些？A.按照對象的分攤能力作分攤 B.按照對象的成本受益關係作分攤 C.按照對象的風險容忍度作分攤 D.按照總經理指示分攤",
+    opts: ["僅 B、C", "僅 A、B", "僅 A、B、C", "A、B、C、D"],
+    ans: 2
+  },
+  {
+    n: 43, text: "作業基礎成本制度(Activity-Based Costing, ABC)的執行步驟，包括：A.訂定每項作業的成本動因、B.界定作業活動、C.作業活動乘以對應之動因費率、D.衡量活動頻率或數量，請問其執行先後次序為下列何者？",
+    opts: ["ABCD", "BACD", "BADC", "ADBC"],
+    ans: 3
+  },
+  {
+    n: 44, text: "有關資金移轉價格(FTP)，下列敘述何者錯誤？",
+    opts: ["用以調撥各部門的剩餘或不足資金", "聯行往來的供應利率一定等於借用利率", "訂價策略應反映營運目標及市場狀況", "內部移轉價格與市場價格之差構成「財務利潤」"],
+    ans: 2
+  },
+  {
+    n: 45, text: "銀行的營業單位有放款資產 120 億元及存款負債 80 億元，其中不足的 40 億元資金，由財務處以利率 8%向同業融資，在聯行往來利率為 7%的基礎下，計算財務處的財務利潤為多少？",
+    opts: ["虧損 3.2 億元", "虧損 0.4 億元", "獲利 0.4 億元", "獲利 2.8 億元"],
+    ans: 2
+  },
+  {
+    n: 46, text: "甲銀行投資 1 億元債券，年利率 3%，同時發行 1 億元定期存單，年利率 2%，請問此交易一季的淨利息利潤為多少？",
+    opts: ["$250,000", "$1,000,000", "$1,500,000", "$1,750,000"],
+    ans: 1
+  },
+  {
+    n: 47, text: "有關「票據承兌業務」的敘述，下列何者錯誤？",
+    opts: ["商品勞務的買方與賣方均可擔任委託付款的當事人", "銀行只承擔買方委託開立的「遠期信用狀」，進而負擔「承兌」，而衍生的信用風險", "銀行也可承擔賣方簽發「出口跟單匯票」，而衍生承兌委託的信用風險", "依票據法規定，承兌制度僅限於匯票，本票及支票無承兌交易"],
+    ans: 2
+  },
+  {
+    n: 48, text: "甲向 A 銀行申請房屋修繕貸款新臺幣（以下同）200 萬元，並議定第一年按基準利率加五碼計息，第二年以後加碼幅度提高為六碼，假設 A 銀行的第一、二年基準利率均為 1.5%，則甲第二年之利率為多少？",
+    opts: ["3%", "2.75%", "1.75%", "3.25%"],
+    ans: 1
+  },
+  {
+    n: 49, text: "張先生以房屋市價 1,200 萬元向 A 銀行貸款，且核予貸放成數 75%。其後，張先生再向 T 銀行申請二胎房貸，T 銀行以第一順位質權設定金額的 15%核予張先生二胎房貸，請問張先生由 A 銀行及 T 銀行獲得的總貸款金額為多少？（依一般實務慣例，第一順位銀行通常會以貸放金額的 1.2 倍設定質權）",
+    opts: ["960 萬元", "1,062 萬元", "1,080 萬元", "1,200 萬元"],
+    ans: 2
+  },
+  {
+    n: 50, text: "下列哪項資金來源，不屬於企業的外來資金或債務？",
+    opts: ["股票發行", "票券發行", "銀行借款", "銀行以外的金融機構借款"],
+    ans: 1
+  },
+  {
+    n: 51, text: "有關銀行的信用風險集中度，下列敘述何者錯誤？",
+    opts: ["分成兩大類別，其一是與授信業務有關的信用風險，另一是授信以外業務的信用風險", "與授信業務有關的信用風險，又可細分為客戶別、產業別、國家別，相關風險限額係根據交易對手和投資商品作分類", "授信以外業務的信用風險，包含持有固定收益證券、權益證券、衍生性商品、存放央行等", "強調「累積衝擊」，所以著眼在各種業務暴露多少總信用風險"],
+    ans: 2
+  },
+  {
+    n: 52, text: "有關各項業務之「暴險值」的計算方法，下列敘述何者正確？A.放款、透支、貼現等授信業務，按照目前的放款餘額計算暴險值，授信額度中除動用的放款餘額外，計算暴險值時，還要加上「未動用的」剩餘額度 B.信用狀保兌及轉開信用狀（即開立擔保信用狀，簡稱 SLC），則按承作金額計算暴險值 C.外匯交易（即期、遠期外匯及換匯交易）和衍生性交易，均按潛在損失金額認列暴險值 D.有價證券投資按照證券面額計算暴險值，但對於提列資產減損者，則按減損後之資產價值計算",
+    opts: ["僅 ABC", "僅 BCD", "僅 ABD", "ABCD"],
+    ans: 3
+  },
+  {
+    n: 53, text: "有關淨穩定資金比率(NSFR)，下列敘述何者錯誤？",
+    opts: ["為短期別的流動性量化指標", "定義為可取得的穩定資金除以法定穩定資金", "強調支應資產和業務活動的資金，須一定比率來自穩定負債", "推動初期設定的比率門檻為大於 100%"],
+    ans: 1
+  },
+  {
+    n: 54, text: "保險業經營人身保險業務，其風險構成項目包括下列哪些？A.保險風險 B.利率風險 C.資產風險 D.資產負債配置風險",
+    opts: ["僅 A、B", "僅 C、D", "僅 A、B、C", "A、B、C、D"],
+    ans: 4
+  },
+  {
+    n: 55, text: "有關信用風險之類型，下列敘述何者錯誤？",
+    opts: ["直接放款風險：係指借款人或債券發行公司於還本利息到期時，無法兌現債務承諾的風險", "或有負債：係指借款人的債務承諾，於還款到期時可能無法履約構成之風險", "交割日風險：係指銀行與交易對手，從事衍生性商品交易，遇有價格大幅變動，交易對手基於自利或誠信不足，選擇不履約，而使銀行承受信用損失之風險", "信用風險區分為借貸風險或發行者風險與交易對手風險"],
+    ans: 3
+  },
+  {
+    n: 56, text: "已知某借款客戶的信用暴險額為 100 億元，違約機率預估為 5%，呆帳回收率為 80%，則該借款客戶預估的信用損失應為多少？",
+    opts: ["1 億元", "2 億元", "3 億元", "4 億元"],
+    ans: 1
+  },
+  {
+    n: 57, text: "某銀行承做兩筆衍生性金融交易，其一為名目本金$200,000，期別 5 年的利率交換契約，計算權數為 0.005，當期暴險額為 5,000 元，另一筆為名目本金$100,000，期別 3 年的外匯交換契約，計算權數為 0.05，當期暴險額為 3,000 元，請問該銀行的潛在暴險額為何？",
+    opts: ["3,000 元", "6,000 元", "7,000 元", "14,000 元"],
+    ans: 2
+  },
+  {
+    n: 58, text: "假設英國政府發行 5 年期的純折扣債券，到期一次還本，面額為 100 英鎊，殖利率為 6%，若殖利率上升 1%，試問此債券價值將降低多少幅度？",
+    opts: ["下跌 352 英鎊", "下跌 35.2 英鎊", "下跌 3.52 英鎊", "下跌 0.352 英鎊"],
+    ans: 3
+  },
+  {
+    n: 59, text: "預期市場利率將上升時，銀行根據重新訂價缺口模型，應該如何因應？",
+    opts: ["增加利率敏感性負債", "減少匯率敏感性負債", "增加利率敏感性資產", "減少利率敏感性資產"],
+    ans: 3
+  },
+  {
+    n: 60, text: "下列何種方法不屬於作業風險的資本計提方法？",
+    opts: ["進階衡量法", "內部模型法", "標準法", "基本指標法"],
+    ans: 2
+  }
+];
+const RAW_20 = [
+  {
+    id:1, part:1, score:1.5,
+    q:"面對風險問題的態度，下列何者錯誤？",
+    options:["主管責任大於部屬","使用最高且相同的單一行為標準，看待所有員工與主管","不可忽略組織成員的權責差異","宜區分出資的所有者與被雇用的員工"],
+    correct:1
+  },
+  {
+    id:2, part:1, score:1.5,
+    q:"有關間接成本的會計科目與分攤，下列敘述何者錯誤？",
+    options:["按照對象的分擔能力做分攤，係遵循「能力原則」","按照對象的成本收益關係做分攤，係採用「受益原則」","直接材料與直接人工屬於間接成本，須按照產品量做分攤","營業費用屬於間接成本，應按照「提供服務最多、接受服務最少」原則分攤至各部門"],
+    correct:2
+  },
+  {
+    id:3, part:1, score:1.5,
+    q:"銀行分行（營業單位）主要的收入來源，不包括下列何者？",
+    options:["調撥資金產生之財務投資收入","手續費收入","承作授信業務的放款利息收入","供應多餘內部資金時，按照供應利率賺取的利息收入"],
+    correct:0
+  },
+  {
+    id:4, part:1, score:1.5,
+    q:"下列何者不屬於「責任中心體系」的分類要素？",
+    options:["區域中心","成本（費用）中心","利潤中心","投資中心"],
+    correct:0
+  },
+  {
+    id:5, part:1, score:1.5,
+    q:"財富管理處的處長，每個月領取的薪資費用應如何歸屬？",
+    options:["此薪資費用是轄下理財等四個部門的間接成本","此薪資費用是財富管理處的間接成本","此薪資費用是轄下理財等四個部門的直接成本","此薪資費用不宜當作轄下任何部門的直接成本或間接成本"],
+    correct:0
+  },
+  {
+    id:6, part:1, score:1.5,
+    q:"市場利率變動，導致資產負債之經濟價值跟著變動的風險，係稱為下列何種風險？",
+    options:["再投資風險","再融資風險","市場價值風險","信用風險"],
+    correct:2
+  },
+  {
+    id:7, part:1, score:1.5,
+    q:"美國的儲蓄貸款機構於 1980 年代出現倒閉風潮，係受到下列何種風險威脅金融機構的例證？",
+    options:["國家風險","再融資風險","再投資風險","市場價值風險"],
+    correct:1
+  },
+  {
+    id:8, part:1, score:1.5,
+    q:"有關市場風險的特性，下列敘述何者錯誤？",
+    options:["個別市場風險反映金融工具產生的價格波動","一般市場風險反映總體經濟產生的價格波動","外匯由各國央行發行，因此外匯無個別市場風險，毋須計提此類風險的資本需求額，只計提一般市場風險的資本需求額","石油、貴金屬的價格波動風險，係由個別市場風險及一般市場風險構成"],
+    correct:3
+  },
+  {
+    id:9, part:1, score:1.5,
+    q:"有關企業信用地位下滑之徵兆，下列敘述何者錯誤？",
+    options:["企業發行新債務憑證需訂定比較高的票面利率","市場對企業流通在外的股票，長期看跌其價格","信用評等機構調降該企業發行之債務憑證","企業之利息保障倍數呈現提高情況"],
+    correct:3
+  },
+  {
+    id:10, part:1, score:1.5,
+    q:"銀行辦理有追索權的應收帳款融資業務，授信對象為何？",
+    options:["商品勞務的買方","商品勞務的賣方或應收帳款讓與者","承作該業務的銀行","應收帳款管理商"],
+    correct:1
+  },
+  {
+    id:11, part:1, score:1.5,
+    q:"有關企業貸款的利率水準，下列敘述何者錯誤？",
+    options:["信用等級佳的企業，信用等級加碼低","基準利率通常決定於信用市場的寬鬆與緊俏","基準利率旨在反映短期資金市場的走勢，概由個別銀行所主導","就相同借戶而言，擔保貸款利率通常低於信用貸款利率"],
+    correct:2
+  },
+  {
+    id:12, part:1, score:1.5,
+    q:"丁公司 2024 年 12 月 31 日的流動資產為 90,381 萬元、長期投資 33,422 萬元、固定資產 207,005 萬元、流動負債 41,189 萬元、長期負債 29,000 萬元、淨值或股東權益 261,754 萬元，請問該公司的固定長期適合率為多少？",
+    options:["78%","81%","83%","85%"],
+    correct:2
+  },
+  {
+    id:13, part:1, score:1.5,
+    q:"有關房屋淨值放款的特性，下列何者錯誤？",
+    options:["求償權居於第二順位","有時稱為二胎房貸，還款方式不屬於「封閉式信用貸款」","以房屋市場價值而非房屋淨值，當作抵押品","房屋淨值是由房屋市場價值與第一順位抵押借款餘額相減而得"],
+    correct:2
+  },
+  {
+    id:14, part:1, score:1.5,
+    q:"有關受評公司資本結構之長期償債能力，下列何者不宜當作主要衡量指標？",
+    options:["長短期借款／總資產","比率值愈小，財務風險愈低","資產重估增值（不包括無形資產）","（長短期借款+或有負債）／（長短期借款+或有負債+股東權益）"],
+    correct:2
+  },
+  {
+    id:15, part:1, score:1.5,
+    q:"公司債等級之決定因素，攸關「定量分析」時，下列何者最為重要？",
+    options:["利息保障倍數","短期償債能力","長期償債能力","獲利能力"],
+    correct:0
+  },
+  {
+    id:16, part:1, score:1.5,
+    q:"依照授信法規，銀行對於「所有利害關係人」的擔保授信總餘額，不得超過銀行淨值多少倍數？",
+    options:["1 倍","1.5 倍","2 倍","2.5 倍"],
+    correct:1
+  },
+  {
+    id:17, part:1, score:1.5,
+    q:"有關微型企業的經營屬性與信用風險管理之敘述，下列何者錯誤？",
+    options:["銀行承作此類授信，潛藏高信用風險","專案及批次的信保基金，可降低銀行信用風險","銀行設置「區域中心」，可降低市場風險","銀行延聘電子商務專業知識主管，開拓業績控管風險"],
+    correct:2
+  },
+  {
+    id:18, part:1, score:1.5,
+    q:"已知 A 銀行之總資產為 6,000 億元和淨值為 800 億元，下列敘述何者正確？",
+    options:["A 銀行對同一自然人之授信總餘額不得超過 30 億元","A 銀行對同一自然人之無擔保授信總餘額不得超過 8 億元","A 銀行對同一法人之授信總餘額不得超過 100 億元","A 銀行對同一法人之無擔保授信總餘額不得超過 80 億元"],
+    correct:1
+  },
+  {
+    id:19, part:1, score:1.5,
+    q:"授信業務的系統性信用風險，不包括哪項影響因素？",
+    options:["產業環境","總體環境","政治及社會因素","個別借款客戶"],
+    correct:3
+  },
+  {
+    id:20, part:1, score:1.5,
+    q:"開發中國家致力於國內基礎建設，為籌措建設資金而向國際資本市場大量舉債，但借款國家經濟良窳影響未來的償債能力。銀行稱此風險為下列何者？",
+    options:["主權風險","匯兌風險","外匯移轉風險","政治風險"],
+    correct:0
+  },
+  {
+    id:21, part:1, score:1.5,
+    q:"為有效控制國家風險，避免外幣債權之風險過度集中在同等級或低等級之風險國家，主管機關要求銀行逐日統計並定期提報董事會，相關說明何者正確？ A.主要授信業務按照目前的放款餘額計算暴險值 B.投資業務分成股權投資、有價證券投資及外匯交易三種，其中股權投資按交割前名目本金計算暴險值 C.對國外銀行之資金拆放、同業進出口融資墊款等，按使用餘額計算暴險值",
+    options:["僅 AB","僅 AC","僅 BC","ABC"],
+    correct:1
+  },
+  {
+    id:22, part:1, score:1.5,
+    q:"票券金融公司的資本適足率低於 6%者，主管機關可採行下列哪些措施？ A.解除負責人職務 B.命令取得或處分特定資產，應先經主管機關核准 C.命令處分特定資產 D.命令對負責人之報酬予以降低",
+    options:["僅 A","僅 AD","僅 BCD","ABCD"],
+    correct:3
+  },
+  {
+    id:23, part:1, score:1.5,
+    q:"為限制信用過度擴張，Basel III 規範銀行額外計提資本，此規範的用意為何？",
+    options:["早期介入監理審查","防範景氣循環的衝擊","順應景氣循環的擴張","市場紀律介入"],
+    correct:1
+  },
+  {
+    id:24, part:1, score:1.5,
+    q:"依銀行流動性覆蓋比率實施標準，有關流動性覆蓋比率，下列敘述何者錯誤？",
+    options:["自 108 年起不得低於 100%","輸出入銀行、外國銀行在臺分行，不適用本標準","指合格高品質流動性資產總額，除以未來 60 個日曆日之淨現金流出總額","銀行應按月計算並申報流動性覆蓋比率"],
+    correct:2
+  },
+  {
+    id:25, part:1, score:1.5,
+    q:"票券金融公司的資本適足率在 6%以上，未達 8%時，主管機關得採行下列哪些措施？ A.不得以現金分配盈餘 B.不得以現金買回流通在外股份 C.限期提出資本重建計畫 D.限期提出財務業務改善計畫",
+    options:["僅 ABC","僅 CD","僅 BCD","ABCD"],
+    correct:3
+  },
+  {
+    id:26, part:1, score:1.5,
+    q:"保險公司的資本適足率至少須達多少以上，才可申請從事衍生性金融商品交易之業務？",
+    options:["150%","200%","250%","300%"],
+    correct:2
+  },
+  {
+    id:27, part:1, score:1.5,
+    q:"有關證券業在不同資本適足率下之業務規範及限制，下列敘述何者錯誤？",
+    options:["證券商申請辦理有價證券借貸業務、有價證券買賣融資融券、證券業務借貸款項時，申請日前半年的資本適足率應達 150%以上","證券商申請合併，合併前 6 個月的資本適足率，均須達到 200%以上，且申請前 1 個月之「擬制性合併」的資本適足率應達 200%以上","證券商包銷有價證券時，包銷總金額不得超過其流動資產減流動負債後餘額之 20 倍；自有資本適足率低於 120%時，不得超過 10 倍","證券商辦理融資融券時，若資本適足率連續 3 個月達 250%以上時，可以提高承作規模至融資或融券的總金額，分別不得超過淨值的 400%"],
+    correct:2
+  },
+  {
+    id:28, part:1, score:1.5,
+    q:"銀行的交易對手發現，衍生性交易明顯不利於自己時，可能選擇「不履約」，稱為下列何種風險？",
+    options:["交割日風險","交割前的風險","直接放款風險","間接放款風險"],
+    correct:1
+  },
+  {
+    id:29, part:1, score:1.5,
+    q:"有關信用風險的資本計提，下列何者不屬於內部評等法(Internal Rating-Based Approach, IRB)的決定因素？",
+    options:["違約機率","存續期間","違約損失率","信用暴險值"],
+    correct:1
+  },
+  {
+    id:30, part:1, score:1.5,
+    q:"表外的非衍生性商品，估計其風險性資產時，下列敘述何者錯誤？",
+    options:["信用相當額＝交易金額×信用轉換係數","風險性資產＝信用相當額×風險權數","信用轉換係數有 0%、20%、50%、100%","風險權數有 0%、20%、50%、100%"],
+    correct:3
+  },
+  {
+    id:31, part:1, score:1.5,
+    q:"銀行的授信客戶集中在信用等級不佳的企業，常理上使用何種方法，計提的資本額較少？",
+    options:["內部模型法","內部評等法","標準法","與計提方法無關"],
+    correct:2
+  },
+  {
+    id:32, part:1, score:1.5,
+    q:"有關信用風險的資產分類與風險權數，下列敘述何者錯誤？",
+    options:["借款期間愈長，信用風險愈低","借款期間愈長，信用風險愈高","借款人的信用評等不同，即以「風險權數」反映其差異","若借款人提供抵押品，計提合格資本時，可「向下」調整風險性資產"],
+    correct:0
+  },
+  {
+    id:33, part:1, score:1.5,
+    q:"銀行通常從業務管理與風險管理兩方向訂定所需指標，以管理與監督市場風險之變化，下列敘述何者錯誤？",
+    options:["以輕微壓力與嚴重壓力情境進行壓力測試，屬於風險管理指標","投資部位之停損限額，以單筆持有金額一定比率為門檻，屬於業務管理指標","市場風險之部位概況為一種風險管理指標","掛帳在銀行簿之金融商品，設定最大可能損失或風險容忍度，屬於業務管理指標"],
+    correct:3
+  },
+  {
+    id:34, part:1, score:1.5,
+    q:"有關市場風險之管理指標，不包含下列何者？",
+    options:["市場風險的部位概況","市場風險之評價損益概況","市場走勢","敏感性風險因子及權益證券之市場風險值"],
+    correct:2
+  },
+  {
+    id:35, part:1, score:1.5,
+    q:"下列何種資金來源，屬於銀行「非自主性」的債務？",
+    options:["央行融資","同業融資","權益資金","存款負債"],
+    correct:3
+  },
+  {
+    id:36, part:1, score:1.5,
+    q:"觀察銀行是否存在嚴重的流動性風險，下列敘述何者錯誤？",
+    options:["對外籌資窒礙難行，組織內部彼此牽制，推動困難","借款客戶嚴重違約，導致銀行發生擠兌，宣告破產","存款客戶嚴重違約，導致銀行發生擠兌，宣告破產，俗稱致命性風險(Fatal Risk)","銀行的資產負債項目，因長短期結構不一致，而使負缺口部位愈來愈大"],
+    correct:2
+  },
+  {
+    id:37, part:1, score:1.5,
+    q:"銀行之流動性風險與利率風險管理的監督指標，下列敘述何者錯誤？",
+    options:["存款準備與流動準備，係與利率風險有關的準備部位","存款準備與流動準備，係與流動性風險有關的準備部位","全行的利率風險以資產負債的「利率敏感性和非敏感性」為基準，設置缺口指標","流動性風險以現金流入與流出相減的「淨現金流量」為基礎，設置缺口指標"],
+    correct:0
+  },
+  {
+    id:38, part:1, score:1.5,
+    q:"採用「標準法」計提作業風險的資本需求額時，該方法相較於「基本指標法」，通常對資本計提的影響為：",
+    options:["較少","較多","相同","兩者間無法比較"],
+    correct:0
+  },
+  {
+    id:39, part:1, score:1.5,
+    q:"根據 2025 年起的法規，銀行的資本等級被劃分為「資本顯著不足」，表示此銀行：",
+    options:["資本適足比率達 2%以上，但未達 8.5%","資本適足比率未達 2%","資本適足比率達 9%","資本適足比率達 10%"],
+    correct:1
+  },
+  {
+    id:40, part:1, score:1.5,
+    q:"主管機關於必要時，得要求銀行提列抗景氣循環的緩衝資本，並以第一類資本的普通股權益支應，下列何者為計提比率的限制？",
+    options:["最低不得小於 2%","最高不超過 2%","最高不超過 2.5%","最低不得小於 3%"],
+    correct:2
+  },
+  // Part 2 (score=2)
+  {
+    id:41, part:2, score:2,
+    q:"有關風險管理體質的檢視步驟，下列何者正確？",
+    options:["風險策略→風險組織→風險衡量→風險監控→風險願景","風險組織→風險策略→風險衡量→風險監控→風險願景","風險策略→風險衡量→風險組織→風險監控→風險願景","風險策略→風險組織→風險願景→風險衡量→風險監控"],
+    correct:0
+  },
+  {
+    id:42, part:2, score:2,
+    q:"下列敘述哪個是不適當的資金移轉價格制度？",
+    options:["銀行若要加強推動授信業務，則宜降低「借用利率」","當銀行資金浮濫時，宜調高供應利率，以減少吸收定期存款","多種供應來源與運用去路的內部利率制度，稱為「多軌制」的聯行往來利率","銀行若要鼓勵吸收「活期存款」、減少「定期存款」，則在面對「活期存款」的供應利率，即宜提供一相對優於「定期存款」的利率"],
+    correct:1
+  },
+  {
+    id:43, part:2, score:2,
+    q:"有關作業基礎成本制度(Activity-Based Costing, ABC)，下列敘述何者正確？",
+    options:["金融服務業面對的是人的交易行為，人的慣性行為使得「標準」作業很容易設定","ABC 制度的各項作業成本，是由作業動因的作業量除以「動因費率」計算而得","ABC 制度的作業成本，不須納入每項作業的「風險成本」","ABC 成本制度的特色之一，在於能夠區分個別業務及客戶的績效差異"],
+    correct:3
+  },
+  {
+    id:44, part:2, score:2,
+    q:"有關績效評估的觀念，下列何者正確？",
+    options:["銀行的營業單位或分行最好使用每股盈餘、資產報酬率及淨值報酬率，衡量其管理績效","績效管理的重點，應擺在「不可控制」的成本項目","績效管理的良窳，端視管理者對「可控制成本」的掌控能力而定","銀行使用的所有績效管理指標，均應納入全部服務成本"],
+    correct:2
+  },
+  {
+    id:45, part:2, score:2,
+    q:"銀行對外借入期限 1 年、利率 1.5%的債務，取得 2 年期、年報酬率 3%之資產，請問債務 1 年到期後再舉債時，下列哪一個利率水位會發生再融資風險？",
+    options:["0.50%","1.00%","1.50%","2.00%"],
+    correct:3
+  },
+  {
+    id:46, part:2, score:2,
+    q:"銀行營業單位有 100 億元放款資產及 60 億元存款負債，已知放款利率 9%、存款利率 4%、聯行往來利率為 7%，請計算營業單位的營運利潤？",
+    options:["1.8 億元","2 億元","3.8 億元","5 億元"],
+    correct:2
+  },
+  {
+    id:47, part:2, score:2,
+    q:"依據銀行公會公佈之大型企業信用評等表，其評分構面不包括下列何者？",
+    options:["財務狀況","經營管理","產業特性暨展望","擔保品流動性展望"],
+    correct:3
+  },
+  {
+    id:48, part:2, score:2,
+    q:"仁愛銀行辦理信用卡業務時，每名好客戶平均每年創造 1,050 元利潤，又知該銀行的再投資報酬率為 5%，過去與這類好客戶平均維持 3 年的往來，請問該銀行延攬一名好客戶可為其創造多少利潤？",
+    options:["2,659 元","2,759 元","2,859 元","2,959 元"],
+    correct:2
+  },
+  {
+    id:49, part:2, score:2,
+    q:"假設 ARMs 定儲利率指數為 2.5%，銀行承作房貸之成本加碼為 2.55%，企業金融業務有關違約風險之信用等級加碼為 1%，請根據 ARMs 房貸之利率訂價方式，計算房貸利率為何？",
+    options:["6.05%","5.05%","3.55%","3.50%"],
+    correct:1
+  },
+  {
+    id:50, part:2, score:2,
+    q:"有關 Moody's 對公司債等級的定量分析，下列敘述何者正確？ A.主要指標為利息保障倍數 B.主要指標為經營效能 C.次要指標為短期償債能力，財務指標是負債比率與財務槓桿比率 D.次要指標為長期償債能力，用以判斷公司是否舉債過多",
+    options:["僅 AC","僅 BC","僅 AD","僅 CD"],
+    correct:2
+  },
+  {
+    id:51, part:2, score:2,
+    q:"銀行法對「利害關係人」之規範，下列敘述何者錯誤？",
+    options:["適用同一授信客戶之每筆或累計擔保授信金額，達新臺幣 1 億元以上或銀行淨值 1%孰低者","對同一法人之無擔保授信總餘額，不得超過銀行淨值 5%","對同一自然人之無擔保授信總餘額，不得超過銀行淨值 1%","對所有利害關係人之擔保授信總餘額，不得超過銀行淨值二倍"],
+    correct:3
+  },
+  {
+    id:52, part:2, score:2,
+    q:"國家風險限額的調整時機與特性，下列敘述何者錯誤？",
+    options:["分成靜態核配與動態調整兩大類","借款企業的債務憑證越佳者，銀行優先分配該國風險限額","國家風險限額優先分配給予國家主權評等優良的國家","常理上，銀行在當地設置分行或代表處者，配置國家風險限額的機會，高於尚未設立營業據點的國家"],
+    correct:1
+  },
+  {
+    id:53, part:2, score:2,
+    q:"有關 Basel 監理委員會 2010 年 12 月 16 日發布的資本協定第三版(Basel III)，下列敘述何者錯誤？",
+    options:["除了法定的資本計提額，另外增訂「緩衝資本 2.5%」","提高「普通股權益資本的比率」由 2013 年起逐步調高至 2015 年的 4.5%","為防範景氣循環帶來衝擊，設計「額外緩衝資本」0~2.5%，但建議各國政府自行決定緩衝幅度","增訂長期的淨穩定資金率(Net Stable Funding Ratio)，目前該比率以「大於或等於 120%」作為門檻"],
+    correct:3
+  },
+  {
+    id:54, part:2, score:2,
+    q:"有關金融控股公司的資本適足率與業務限制，下列敘述何者錯誤？",
+    options:["計算集團子公司之合格資本，如屬信託業、期貨業及創業投資事業，則以帳列淨值計算","申請辦理集團子公司間的共同行銷業務，金融控股公司必須最近一次申報之以合併基礎計算之資本適足率未低於 150%","計算集團子公司之法定資本需求，如屬信託業、期貨業及創業投資事業，係以全部自有資產總額減除應收稅款及預付稅款後之 50%","「金融控股公司合併資本適足性管理辦法」，定義金控公司以合併基礎計算資本適足率，且其子公司應符合各業別資本適足性之相關規範"],
+    correct:1
+  },
+  {
+    id:55, part:2, score:2,
+    q:"有關授信案之回收風險，下列敘述何者錯誤？",
+    options:["銀行訴諸法律，用意在請求法院裁定財產之處分權，以回收相關借款","擔保品及第三人保證，是因應違約發生採取之債權保障措施，為備而不用之風險管理制度","客戶違約時，銀行沒收或出售擔保品，以降低或消除信用損失，同時將信用風險移轉為回收風險與資產價值風險","回收風險具體反映在擔保品之帳面價值"],
+    correct:3
+  },
+  {
+    id:56, part:2, score:2,
+    q:"客戶的「直接放款風險」，通常使用下列何者衡量暴露風險？",
+    options:["借款金額","還款金額","未還清餘額","融資額度"],
+    correct:2
+  },
+  {
+    id:57, part:2, score:2,
+    q:"A 銀行藉由表內業務及表外業務構成的「信用風險性資產」，分別為新臺幣 1,500 億元與 500 億元時，依現行的資本適足規定，須計提多少資本？",
+    options:["210 億元","160 億元","158 億元","120 億元"],
+    correct:0
+  },
+  {
+    id:58, part:2, score:2,
+    q:"假設債券部位的投資損失符合常態分配，單尾的容忍水準 2.5%當作損失門檻，殖利率的標準差為 0.5%，敏感性係數為 1 時，下列市場風險值(VaR)的敘述何者正確？",
+    options:["VaR=0－1.96×1×0.005","VaR=0－1.96×1×0.025","VaR=0－1.645×1×0.005","VaR=0－2.325×1×0.005"],
+    correct:0
+  },
+  {
+    id:59, part:2, score:2,
+    q:"下列哪項「會計科目」屬於負債，不可當作流動準備的資產項目？",
+    options:["金融業互拆淨貸差","金融業互拆淨借差","超額準備","持有政府公債"],
+    correct:0
+  },
+  {
+    id:60, part:2, score:2,
+    q:"有關作業風險的標準法，下列敘述何者錯誤？",
+    options:["依八種業務類別，設定計提指標","每種業務類別均以「營業毛利」作為計提指標","風險係數介於 12%與 18%之間","利用各類業務之營業利益，乘以對應的風險係數，作為「資本計提額」"],
+    correct:3
+  }
+];
+const RAW_21 = [
+  {orig:1,pts:1.5,text:"下列何者屬於銀行的表外非衍生性業務？",opts:["金融交換","遠期契約","擔保信用狀","不動產證券化契約"],ans:2},
+  {orig:2,pts:1.5,text:"轉投資類型的投資中心，宜使用下列何者當作績效衡量指標？",opts:["銷售額","內外部損益","可控制成本","資本或股權投資的報酬率"],ans:3},
+  {orig:3,pts:1.5,text:"有關銀行財務處的直接成本和間接成本管理，下列敘述何者錯誤？",opts:["財務處轄下資金調撥部經理的薪水，是該部的直接成本","財務處轄下資金調撥部經理的薪水，是上級單位財務處的直接成本","財務處處長的薪水，是轄下資金調撥部的直接成本","財務處處長的薪水，是財務處的直接成本"],ans:2},
+  {orig:4,pts:1.5,text:"有關利潤中心管理，下列何者可做為績效衡量指標？",opts:["可控制利益","可控制成本","營業收入","沉沒成本"],ans:0},
+  {orig:5,pts:1.5,text:"有關聯行往來利率之功能，下列敘述何者錯誤？",opts:["誘導相關部門，落實業務策略目標","加速業務部門開發有利提高績效的目標市場","提高資金定價成本，不利市場競爭","有利提升全行的會計利潤"],ans:2},
+  {orig:6,pts:1.5,text:"有關風險管理概念之敘述，下列何者正確？",opts:["經濟資本又稱風險資本，屬於官方協助建立模型而計提的資本需求額","不論競爭情勢是否激烈，金融業務成本均須納入「風險成本」項目","標準法計提的資本需求額，稱為「管制資本」或「法定資本」","實務上，「資本風險」又稱「風險資本」或「償債能力風險」"],ans:2},
+  {orig:7,pts:1.5,text:"風險管理與資產負債管理應建立在下列哪些構面上，以求得風險與報酬之最適配置？A.社會責任 B.業務 C.金融業務或商品 D.資金部位",opts:["僅A、D","僅C、D","僅B、C、D","僅A、B、C"],ans:2},
+  {orig:8,pts:1.5,text:"下列何者不是組織內部理想的風險文化？",opts:["風險管理制度能創造內部競爭的經營環境","看重組織成員能否在「小事」上忠心","凡事都盡力而為，不用區分「可控制」或「不可控制」的任務","具有廣納百川意見的胸襟，不逃避問題，相信「放棄今日的補救行動，明天仍然需要面對」"],ans:2},
+  {orig:9,pts:1.5,text:"下列敘述何者錯誤？",opts:["轉嫁「風險成本」於所有客戶的購買價格，適用在激烈競爭的市場環境","銀行的業務經營強調，尋找「最適當」的客戶，而非「最優良」的客戶","缺乏對個別商品或業務、不同客戶和營業單位的盈餘與風險資訊，可能造成授信業務的「逆選擇」決策","銀行的業務經營過於保守而處處阻礙風險承擔，最多只能賺取「正常報酬」，難以創造「超額報酬」的機會"],ans:0},
+  {orig:10,pts:1.5,text:"企業金融業務之放款利率＝基準利率＋風險加減碼，有關風險加減碼的涵蓋項目，下列何者錯誤？",opts:["信用等級加碼","外匯實績加減碼","存款實績加減碼","借款期別加減碼"],ans:3},
+  {orig:11,pts:1.5,text:"有關信用評等制度的設置功能，下列何者錯誤？",opts:["2007年之後實施的資本協定，在信用風險的資本計提方法，包括標準法與內部評等法","借款客戶的貸款利率，是由基準利率與風險加減碼所構成","基準利率的高低，反映長期資金市場的走勢，非個別銀行所能單獨主導","風險加減碼制度須視企業的經營績效與產業環境而定"],ans:2},
+  {orig:12,pts:1.5,text:"甲企業在2024年12月31日的流動資產為85,951萬元，其中現金及約當現金35,664萬元、應收票據及帳款淨額28,180萬元、存貨10,968萬元、預付費用125萬元、其他流動資產11,014萬元。負債總額79,219萬元，除長期負債38,030萬元外，其餘為流動負債，請問該公司的速動比率為何？（四捨五入取最接近值）",opts:["209%","199%","182%","185%"],ans:2},
+  {orig:13,pts:1.5,text:"有關信用卡之偽冒詐欺事件，應歸類為下列何種風險型態？",opts:["信用風險","市場風險","作業風險","流動性風險"],ans:2},
+  {orig:14,pts:1.5,text:"Moody's採取由上而下(Top-Down)的評估方式，檢視受評公司的風險等級。所謂由上而下的評估方式，係指下列何者？",opts:["由Aaa信用等級至C信用等級","風險評估的順序由國家風險至產業風險，終至企業風險","上自總經理下至各執行部門，逐一檢視各單位風險狀況","由該公司所隸屬產業之營運優劣排序，決定該公司之暴險等級"],ans:1},
+  {orig:15,pts:1.5,text:"有關標準普爾公司的信用評等制度，下列敘述何者錯誤？",opts:["分為長期及短期兩種評等類別","信用等級分為投資級和投機級兩類","不考慮產業和規模差異，實證模型統一適用「一般產業」的評等","同一等級中附加的符號「－」，表示其屬於該信用等級品質最差之類別"],ans:2},
+  {orig:16,pts:1.5,text:"銀行承作中小企業授信時，尋求「中小企業信保基金」給予保證，對於債權銀行的信用風險有何影響？",opts:["降低","提高","不變","無關"],ans:0},
+  {orig:17,pts:1.5,text:"依銀行法規定，授信業務對同一關係企業之風險限額，下列敘述何者正確？",opts:["授信總餘額不得超過銀行淨值的3%，其中無擔保授信總餘額不得超過銀行淨值的1%","授信總餘額不得超過銀行淨值的15%，其中無擔保授信總餘額不得超過銀行淨值的5%","授信總餘額不得超過銀行淨值的40%，其中無擔保授信總餘額不得超過銀行淨值的15%","授信總餘額不得超過銀行淨值的45%，其中無擔保授信總餘額不得超過銀行淨值的15%"],ans:2},
+  {orig:18,pts:1.5,text:"風險趨避(Risk Averse)的債權銀行，下列何項內容不符其管理理念？",opts:["面對信用等級越佳客戶，給予越高風險限額","期待利息利潤越多越好，但利潤增加到某種程度後，滿足的效用呈現遞減","面對信用等級越佳客戶，儘管能夠賺取可觀利息利潤，也不願提高風險限額","屬於理性的授信行為"],ans:2},
+  {orig:19,pts:1.5,text:"銀行公會針對中小型企業的信用評分，使用財務狀況、經營管理，以及產業特性暨展望三項構面，其評分比重分別為何？",opts:["50%、30%及20%","40%、40%及20%","40%、30%及30%","30%、30%及40%"],ans:1},
+  {orig:20,pts:1.5,text:"針對國外企業的授信，碰到當地政府外匯短缺或政局不穩，而突然宣布全面禁止或限制本息匯出，稱為下列何種風險？",opts:["產業風險","匯兌風險","國家風險","政治風險"],ans:2},
+  {orig:21,pts:1.5,text:"有關國家主權評等之預告機制，下列敘述何者錯誤？",opts:["預告機制包括觀察名單和展望兩種制度","觀察名單反映被觀察國家未來一年，信用等級可能朝向哪種變動","觀察國家為正向者，政府部門發行的債券或主權評等在短期內可能調升","展望機制著眼於政府發行的中長期債務，未來一至二年的信用走向"],ans:1},
+  {orig:22,pts:1.5,text:"有關銀行的業務限制，下列敘述何者錯誤？",opts:["資本不足者，主管機關得限制新增風險性資產","資本顯著不足者，主管機關得限制轉投資","資本不足者，主管機關得禁止與利害關係人授信或其他交易","資本顯著不足者，主管機關得限制存款利率不得超過其他銀行同性質存款"],ans:2},
+  {orig:23,pts:1.5,text:"有關風險之資本計提，下列敘述何者錯誤？",opts:["信用風險加權風險性資產，係衡量交易對手不履約，致銀行產生損失的風險","市場風險應計提之資本，是當市場價格波動，導致銀行資產產生損失之風險，所需計提之資本","風險性資產總額是由信用風險加權風險性資產，加計市場風險及作業風險應計提之資本乘以12.5之合計數計算而得","作業風險應計提之資本，旨在衡量銀行因內部作業、人員及系統之不當或失誤，造成損失之風險，所需計提之資本，但不包含外部事件造成作業損失之風險"],ans:3},
+  {orig:24,pts:1.5,text:"依據銀行資本適足性及資本等級管理辦法，下列何者不得列為普通股權益的第一類資本？",opts:["資本公積","可轉換之次順位債券","累積盈虧","普通股"],ans:1},
+  {orig:25,pts:1.5,text:"銀行因資本適足率而受到之業務規範與限制，下列敘述何者正確？A.投資金融相關事業，其屬同一業別者，以一家為限 B.資本適足等級之銀行可發行現金儲值卡，惟金管會可限制該資本適足等級之銀行，只辦「避險」目的之衍生性業務，不可承作「交易目的」 C.申請轉投資金融相關事業的資本計提，自2020年開始改採國際作法，細分成重大投資、非重大投資及交叉持股三部分 D.銀行的資本等級屬於資本顯著不足，不得使用現金分配盈餘，惟可以現金買回流通在外股份",opts:["僅AC","僅BC","僅AD","僅CD"],ans:0},
+  {orig:26,pts:1.5,text:"就臺灣證券商的資本適足率辦法規定，證券金融公司的資本適足率須至少高於下列何者？",opts:["100%","150%","200%","250%"],ans:1},
+  {orig:27,pts:1.5,text:"下列何種風險較不屬於人身保險業的風險項目？",opts:["資產風險","信用風險","保險風險","利率風險"],ans:1},
+  {orig:28,pts:1.5,text:"實務上，銀行的「債權管理」存在回收風險，該回收風險包括下列何者？A.擔保品風險 B.第三人保證的風險 C.簽訂的法律契約風險",opts:["僅A","僅B","僅C","ABC"],ans:3},
+  {orig:29,pts:1.5,text:"銀行為發揮內部評等法(Internal Rating-Based Approach, IRB)的管理功能，除須建立信用評等機制外，尚需建立之制度，下列敘述何者錯誤？",opts:["風險調整後之資本報酬率(RaROC)","風險資本(Capital at Risk)","法定資本","經濟資本(Economic Capital, EC)"],ans:2},
+  {orig:30,pts:1.5,text:"自2017年12月31日起，借款人以自用住宅做為十足擔保，設定抵押權於債權銀行以取得資金者，有關「風險權數」之敘述，下列何者正確？",opts:["一律僅適用45%風險權數","貸放比率在75%以下之貸款，適用25%的風險權數","貸放比率在75%以下之貸款，適用35%的風險權數","貸放比率在75%以上之貸款，適用55%的風險權數"],ans:2},
+  {orig:31,pts:1.5,text:"有關表內業務的信用風險的敘述，下列何者錯誤？",opts:["備抵呆帳覆蓋率的值越大，銀行信用風險越低","風險權數越高的授信資產，銀行的信用風險越低","借戶的信用等級越差，表示銀行的信用風險越大","借戶提供合格擔保品時，銀行會隨著信用風險降低，而減少風險性資產與自有資本的計提"],ans:1},
+  {orig:32,pts:1.5,text:"有關不良授信資產，下列敘述何者錯誤？",opts:["不良授信資產比率為不良授信資產除以總授信資產淨額之比率","不良授信資產係指第三類可望收回者至第五類收回無望者之授信資產合計","逾期放款比率為逾期放款（依法認列，還包括催收款及呆帳）對放款總額之比率","備抵呆帳覆蓋率為備抵呆帳對逾期放款（依法認列，還包括催收款及呆帳）之比率"],ans:1},
+  {orig:33,pts:1.5,text:"衡量市場風險時，主要部位或個別金融商品的「價格波動」，下列哪項指標是錯誤？",opts:["標準差","變異數","變異係數","信用風險"],ans:3},
+  {orig:34,pts:1.5,text:"原來為10,000元的債券，敏感性係數為5時，殖利率上升1個基本點(Basis Point)，請問此時的債券價格應為多少元？",opts:["9,950元","9,500元","9,995元","500元"],ans:2},
+  {orig:35,pts:1.5,text:"評估債券之「利率敏感性係數」，是以「Present Value of Basis Point；PVBP」指標為代表，請問實務上所稱1 BP為下列何者？",opts:["0.001%","0.01%","0.1%","1%"],ans:1},
+  {orig:36,pts:1.5,text:"銀行「存款準備金」之構成項目中，下列項目何者錯誤？",opts:["儲蓄存款","庫存現金","開立在臺灣銀行的「票據交換清算帳戶」存款","開立在央行或受託管理機構之存款準備金甲戶與乙戶之存款"],ans:0},
+  {orig:37,pts:1.5,text:"銀行出現顯著異常的「負」流動性缺口，意味何種風險可能提高？",opts:["再融資風險","再投資風險","信用風險","作業風險"],ans:0},
+  {orig:38,pts:1.5,text:"有關信評機構之評估過程，針對受評公司之財務分析的評定敘述，下列何者錯誤？",opts:["財務分析即財務風險分析","獲利能力與盈餘保障，反映還款的市場風險","利息保障倍數強調利息費用愈低，越有保障","固定費用的財務保障倍數係衡量公司的成本負擔能力"],ans:1},
+  {orig:39,pts:1.5,text:"依銀行資本適足性及資本等級管理辦法規定，銀行本行及合併之資本適足比率，在第一類資本比率上應符合下列何者？",opts:["不得低於8%","不得低於8.5%","不得低於9.5%","不得低於10.5%"],ans:1},
+  {orig:40,pts:1.5,text:"IFRS 9的損失估計方式，以下列何者為基礎？",opts:["歷史損失經驗模式","有限損失認列模式","預期信用損失模式","實際損失認列模式"],ans:2},
+  {orig:41,pts:2,text:"依據借款客戶還本付息的逾期長短分類，下列敘述何者正確？",opts:["本息賒欠超過1年者，稱為「呆帳」","本息賒欠超過6個月者，稱為「呆帳」","本息賒欠超過3個月者，稱為「逾期放款」","本息賒欠超過6個月者，稱為「逾期放款」"],ans:2},
+  {orig:42,pts:2,text:"有關成本與收入觀念，下列敘述何者錯誤？",opts:["投資中心包括在責任中心體系內","成本中心追求最低成本，利潤中心強調利潤最高","成本中心的主管通常無權決定產品售價","任何成本中心的主管，均應有權決定行銷產品的數量多寡與售價高低"],ans:3},
+  {orig:43,pts:2,text:"有關資金移轉價格，下列敘述何者較不適當？",opts:["全行的會計利潤係指「本期損益」，用來描述銀行在某段經營期間的經營成果","銀行營業單位所稱的營運利潤，包括內部損益與外部損益","銀行的聯行往來政策，應優先追求閒置資金的利潤極大化","存放款顧客的價格簡稱存款利率與放款利率，是藉由內部移轉價格加減利潤目標而訂定"],ans:2},
+  {orig:44,pts:2,text:"營業單位給予客戶的平均放款利率為5%，銀行牌告的存款利率為3%，若存放款資金的移轉價格(FTP)相同，常理上，下列何者為營業單位營運利潤之計算公式？",opts:["放款×(5%-FTP)+存款×(FTP-3%)","放款×(5%-FTP)-存款×(FTP-3%)","放款×(FTP-5%)+存款×(FTP-3%)","放款×(FTP-5%)-存款×(FTP-3%)"],ans:0},
+  {orig:45,pts:2,text:"銀行爰用「信用風險值」當作放款權限的設置準則時，個別客戶的風險無法反映在下列何者？",opts:["市場風險","違約風險","暴露風險","回收風險"],ans:0},
+  {orig:46,pts:2,text:"臺灣實施新的資本適足規範後，對於資本風險的衡量，集中在下列哪四大要項上？A.信用風險 B.市場風險 C.價格風險 D.作業風險 E.流動性風險",opts:["ABCD","ABCE","ABDE","BCDE"],ans:2},
+  {orig:47,pts:2,text:"乙公司2024年度損益表的主要會計科目為：營業收入166,228萬元、營業成本92,304萬元、營業費用13,384萬元、利息費用1,858萬元、處分固定資產損失99萬元、匯兌損失33萬元，請問該公司的財務費用率為多少？",opts:["0.54%","0.84%","1.04%","1.14%"],ans:3},
+  {orig:48,pts:2,text:"大明在全體金融機構的信用貸款餘額85萬元、房屋擔保貸款餘額100萬元，大明平均月收入為5.5萬元，擬向銀行申請一筆新增的信用貸款，依據金管會2005年12月19日發函金融機構有關「債務人於全體金融機構之無擔保債務歸戶之總餘額」規範，銀行可以核給大明的信用貸款額度最高為多少？",opts:["25萬元","36萬元","51萬元","64萬元"],ans:1},
+  {orig:49,pts:2,text:"有關消費金融之業務特點，下列敘述何者錯誤？",opts:["利率訂價相對具僵硬性且偏高","業務成長循環和景氣榮枯存在高度相關性","因規模經濟導致其每筆作業成本是所有放款項目中最低","借款人普遍對利率變化缺乏敏感性"],ans:2},
+  {orig:50,pts:2,text:"有關財富管理業務的特性，下列何項內容不適當？",opts:["評等對象是借款客戶","執行「Know Your Customer; KYC」步驟在於瞭解客戶風險等級","進行「KYP」步驟在於說明金融商品的風險等級","業務適合度係依客戶的KYC與KYP來認定"],ans:0},
+  {orig:51,pts:2,text:"有關評等模型的建置方法，下列敘述何者錯誤？",opts:["財務評等模型強調，只能蒐集到企業的「財務狀況」，其他構面無法納入模型","基本模型的評等強調，資料來源還包括申貸客戶的授信與外匯往來的利潤貢獻、股價等因素","將授審主管主觀判斷因素納入，作加減分調整，成為「授信戶的個別評等」","授信戶的個別評等，實務上又稱「授信特徵評等」"],ans:3},
+  {orig:52,pts:2,text:"有關國家風險的統計，下列敘述何者錯誤？",opts:["除已動用的放款餘額，總暴險額還需加計剩餘可用或未動用部分","信用狀保兌是按承作金額計算暴險值","已提列資產減損之有價證券投資，直接按減損後之資產價值計算","附賣回證券直接以有價證券之市場價值計算"],ans:3},
+  {orig:53,pts:2,text:"有關資本適足率的意義，下列敘述何者正確？A.可衡量銀行營運健全性 B.防止風險性資產造成重大損失 C.可衡量經濟成長幅度 D.提供央行調整貨幣政策參考",opts:["僅AB","僅CD","僅ACD","ABCD"],ans:0},
+  {orig:54,pts:2,text:"證券商的資本適足率，計算的風險範圍包括下列哪些？A.市場風險 B.交易對象風險 C.基礎風險 D.財富管理通路風險",opts:["僅A","僅AB","僅ABC","ABCD"],ans:2},
+  {orig:55,pts:2,text:"有關違約、違約風險及違約事件，下列敘述何者錯誤？",opts:["違約風險係由違約事件的發生機率加以描述","交易對手未遵守契約規定之違約，屬於技術性違約","逾期放款係指屆清償期達六個月以上，仍無法繳交本金或利息者","經濟違約，係指授信客戶的總資產市值低於總負債市值"],ans:2},
+  {orig:56,pts:2,text:"下列金融業務何者較不會衍生信用風險？",opts:["應收帳款承購業務","財富管理業務","自用住宅貸款業務","擔保信用狀業務"],ans:1},
+  {orig:57,pts:2,text:"D銀行承作二筆衍生性金融交易：其一為名目本金新臺幣100億元之五年期利率交換契約，適用計算權數為0.005；其二為名目本金新臺幣10億元之三年期外匯交換契約，適用計算權數為0.05。假設利率交換契約與外匯交換契約之結算價(視為二項交換契約之當期暴險額)分別為1億元與0.5億元，而衍生性金融商品之風險權數為50%，則該二筆交換契約之信用風險性資產為下列何者？",opts:["2.5億元","1.25億元","0.25億元","0.125億元"],ans:1},
+  {orig:58,pts:2,text:"已知債券市值為10,000元，PVBP (Present Value of One Basis Point)為5。利率若上升10基點(basis point)，債券價格將成為下列何者？",opts:["9,995元","9,950元","10,005元","10,050元"],ans:1},
+  {orig:59,pts:2,text:"重新訂價的缺口又稱「資金缺口」，有關資金缺口的敘述，下列何者錯誤？",opts:["是某天期的敏感性資產與敏感性負債相減而得","敏感性資產除以敏感性負債大於0時，稱為「正」資金缺口","利率由高往低下滑時，適合採用「負」資金缺口策略","利率處於最高點或最低點時，適合採用「零」資金缺口策略"],ans:1},
+  {orig:60,pts:2,text:"有關作業風險管理權責，下列敘述何者錯誤？A.為落實法令遵循，銀行會在第一線業務單位設置「法令遵循主管」，負責法遵宣導及法遵自評作業之檢核 B.為發揮制衡功能，總行業務管理單位所擬定相關規章及作業細則，不須會簽法遵及風管部門提供意見 C.第二道防線為有效發揮風險監督功能，亦將參與經營績效之考評 D.第三道防線負責評估前二道防線設計之程序是否有效，並查核各單位是否落實內部控制及風險控管",opts:["ABCD","僅ABC","僅BC","僅B"],ans:2},
+];
+
+// ══════════════════════════════════════════
+// NORMALIZER
+// ══════════════════════════════════════════
+function normalizeQ(q, termNum) {
+  let id, pts, text, opts, ans;
+  if (q.q !== undefined && q.opts !== undefined) {
+    // T12: {id, pts, q, opts, ans}
+    id=q.id; pts=q.pts; text=q.q; opts=q.opts; ans=q.ans;
+  } else if (q.ops !== undefined) {
+    // T15: {o(id), s(pts), t(text), ops(opts), a(ans)} — must be before T14
+    id=q.o; pts=q.s; text=q.t; opts=q.ops; ans=q.a;
+  } else if (q.t !== undefined && q.o !== undefined) {
+    // T14: {id, p(part), t(text), o(opts), a(ans)}
+    id=q.id; pts=q.p===1?1.5:2; text=q.t; opts=q.o; ans=q.a;
+  } else if (q.options !== undefined && q.correct !== undefined) {
+    // T20: {id, part, score(pts), q(text), options, correct(ans)}
+    id=q.id; pts=q.score; text=q.q; opts=q.options; ans=q.correct;
+  } else if (q.options !== undefined) {
+    // T18: {id, pts, part, text, options, answer}
+    id=q.id; pts=q.pts; text=q.text; opts=q.options; ans=q.answer;
+  } else if (q.n !== undefined) {
+    // T13, T19: {n(id), text, opts, ans, pts}  — T19 uses 1-indexed ans, no pts field
+    id=q.n;
+    pts = q.pts !== undefined ? q.pts : (id <= 40 ? 1.5 : 2);
+    text=q.text; opts=q.opts;
+    ans = (termNum===19) ? q.ans-1 : q.ans;
+  } else {
+    // T16, T17, T21: {id/orig, pts, text, opts, ans}
+    // T17 has no pts field → derive from id position
+    id=q.id||q.orig;
+    pts = q.pts !== undefined ? q.pts : (id <= 40 ? 1.5 : 2);
+    text=q.text; opts=q.opts; ans=q.ans;
+  }
+  return {term:termNum, id, pts, text, opts, ans};
+}
+
+const TERM_NAMES = {12:'十二',13:'十三',14:'十四',15:'十五',16:'十六',17:'十七',18:'十八',19:'十九',20:'二十',21:'二十一'};
+
+// Build unified question pools per term
+const TERM_POOLS = {};
+const ALL_TERMS = [12,13,14,15,16,17,18,19,20,21];
+
+(function() {
+  const rawMap = {12:RAW_12,13:RAW_13,14:RAW_14,15:RAW_15,16:RAW_16,17:RAW_17,18:RAW_18,19:RAW_19,20:RAW_20,21:RAW_21};
+  for (const t of ALL_TERMS) {
+    TERM_POOLS[t] = rawMap[t].map(q => normalizeQ(q, t));
+  }
+})();
+
+// ══════════════════════════════════════════
+// LOCAL STORAGE — STARS & WRONG ANSWERS
+// ══════════════════════════════════════════
+// Keys: "star_{term}_{id}" -> true/false
+// Keys: "wrong_{term}_{id}" -> true/false
+
+function qKey(term, id) { return `${term}_${id}`; }
+
+function loadStore(prefix) {
+  try {
+    const raw = localStorage.getItem('rmq_' + prefix);
+    return raw ? JSON.parse(raw) : {};
+  } catch { return {}; }
+}
+function saveStore(prefix, obj) {
+  try { localStorage.setItem('rmq_' + prefix, JSON.stringify(obj)); } catch {}
+}
+
+let STARS = loadStore('stars');   // {term_id: true}
+let WRONGS = loadStore('wrongs'); // {term_id: true}
+
+function isStar(term, id) { return !!STARS[qKey(term, id)]; }
+function isWrong(term, id) { return !!WRONGS[qKey(term, id)]; }
+
+function toggleStar(term, id) {
+  const k = qKey(term, id);
+  if (STARS[k]) delete STARS[k];
+  else STARS[k] = true;
+  saveStore('stars', STARS);
+}
+function markWrong(term, id, wrong) {
+  const k = qKey(term, id);
+  if (wrong) WRONGS[k] = true;
+  else delete WRONGS[k];
+  saveStore('wrongs', WRONGS);
+}
+
+function countStars() { return Object.keys(STARS).length; }
+function countWrongs() { return Object.keys(WRONGS).length; }
+function countTermStars(term) { return Object.keys(STARS).filter(k=>k.startsWith(term+'_')).length; }
+function countTermWrongs(term) { return Object.keys(WRONGS).filter(k=>k.startsWith(term+'_')).length; }
+
+// ══════════════════════════════════════════
+// QUIZ STATE
+// ══════════════════════════════════════════
+let qState = {
+  mode: 'single',    // 'single'|'wrong'|'star'|'all'
+  term: null,        // for single mode
+  questions: [],     // shuffled display questions [{term,id,pts,text,displayOpts,displayAns,origAns,shuffleMap}]
+  current: 0,
+  userAnswers: {},   // {i: displayIdx}
+  title: '',
+};
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i=a.length-1; i>0; i--) {
+    const j = 0|Math.random()*(i+1);
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function prepareQ(q) {
+  const idxs = shuffle([0,1,2,3]);
+  return {
+    ...q,
+    displayOpts: idxs.map(i=>q.opts[i]),
+    displayAns: idxs.indexOf(q.ans),
+    shuffleMap: idxs,
+  };
+}
+
+// ══════════════════════════════════════════
+// HOME
+// ══════════════════════════════════════════
+function showHome() {
+  document.getElementById('home').classList.add('active');
+  document.getElementById('quiz').classList.remove('active');
+  document.getElementById('result').classList.remove('active');
+  updateHomeCounters();
+  renderTermGrid();
+}
+
+function goHome() {
+  if (confirm('確定要返回首頁？目前的作答進度將不會儲存。')) showHome();
+}
+
+function updateHomeCounters() {
+  const ws = countWrongs(), ss = countStars();
+  document.getElementById('wrong-count-label').textContent = ws > 0 ? `目前共 ${ws} 題錯題` : '尚無錯題紀錄';
+  document.getElementById('star-count-label').textContent = ss > 0 ? `目前共 ${ss} 題星號` : '尚無星號紀錄';
+}
+
+function renderTermGrid() {
+  const grid = document.getElementById('term-grid');
+  grid.innerHTML = '';
+  ALL_TERMS.forEach((t, i) => {
+    const stars = countTermStars(t);
+    const wrongs = countTermWrongs(t);
+    const card = document.createElement('div');
+    card.className = 'term-card';
+    card.style.animationDelay = (0.05 + i*0.04) + 's';
+    card.innerHTML = `
+      <div class="term-num">${t}</div>
+      <div class="term-label">第${TERM_NAMES[t]}屆</div>
+      <div class="term-stats">
+        <div>${stars>0?`<span class="has-star">★ ${stars} 星號</span>`:''}</div>
+        <div>${wrongs>0?`<span class="has-wrong">✗ ${wrongs} 錯題</span>`:''}</div>
+      </div>`;
+    card.onclick = () => startTermQuiz(t);
+    grid.appendChild(card);
+  });
+}
+
+// ══════════════════════════════════════════
+// START QUIZ MODES
+// ══════════════════════════════════════════
+function startTermQuiz(term) {
+  const pool = TERM_POOLS[term];
+  qState.mode = 'single';
+  qState.term = term;
+  qState.title = `第${TERM_NAMES[term]}屆`;
+  qState.questions = shuffle(pool).map(prepareQ);
+  qState.current = 0;
+  qState.userAnswers = {};
+  launchQuiz();
+}
+
+function startCrossMode(mode) {
+  let pool = [];
+  if (mode === 'wrong') {
+    for (const t of ALL_TERMS) {
+      pool.push(...TERM_POOLS[t].filter(q => isWrong(q.term, q.id)));
+    }
+    if (!pool.length) { alert('目前沒有錯題紀錄！\n先完成任意屆次的測驗後，答錯的題目會自動記錄。'); return; }
+    qState.title = '跨屆錯題複習';
+  } else if (mode === 'star') {
+    for (const t of ALL_TERMS) {
+      pool.push(...TERM_POOLS[t].filter(q => isStar(q.term, q.id)));
+    }
+    if (!pool.length) { alert('目前沒有星號題！\n在作答時點擊「⭐」即可標記題目。'); return; }
+    qState.title = '跨屆星號複習';
+  } else {
+    // all: random 60 from full pool
+    let allQ = [];
+    for (const t of ALL_TERMS) allQ.push(...TERM_POOLS[t]);
+    pool = shuffle(allQ).slice(0, 60);
+    qState.title = '全屆混合挑戰 (60題)';
+  }
+  qState.mode = mode;
+  qState.term = null;
+  qState.questions = shuffle(pool).map(prepareQ);
+  qState.current = 0;
+  qState.userAnswers = {};
+  launchQuiz();
+}
+
+function launchQuiz() {
+  document.getElementById('home').classList.remove('active');
+  document.getElementById('result').classList.remove('active');
+  document.getElementById('quiz').classList.add('active');
+  buildDots();
+  renderQuestion();
+}
+
+// ══════════════════════════════════════════
+// DOTS
+// ══════════════════════════════════════════
+let dotsExpanded = false;
+function toggleDots() {
+  dotsExpanded = !dotsExpanded;
+  document.getElementById('dot-strip').classList.toggle('expanded', dotsExpanded);
+  document.getElementById('dot-expand-btn').textContent = dotsExpanded ? '收合' : '展開';
+}
+
+function buildDots() {
+  dotsExpanded = false;
+  const strip = document.getElementById('dot-strip');
+  strip.className = 'dot-strip';
+  document.getElementById('dot-expand-btn').textContent = '展開';
+  strip.innerHTML = '';
+  qState.questions.forEach((q, i) => {
+    const d = document.createElement('button');
+    d.className = 'q-dot';
+    d.id = `dot-${i}`;
+    d.textContent = i+1;
+    d.onclick = () => { qState.current = i; renderQuestion(); };
+    strip.appendChild(d);
+  });
+  updateDots();
+}
+
+function updateDots() {
+  qState.questions.forEach((q, i) => {
+    const d = document.getElementById(`dot-${i}`);
+    if (!d) return;
+    let cls = 'q-dot';
+    if (i === qState.current) cls += ' cur';
+    const ua = qState.userAnswers[i];
+    if (ua !== undefined) {
+      cls += (ua === q.displayAns) ? ' ok' : ' ng';
+    }
+    if (isStar(q.term, q.id)) cls += ' starred';
+    d.className = cls;
+  });
+}
+
+// ══════════════════════════════════════════
+// RENDER QUESTION
+// ══════════════════════════════════════════
+const LABELS = ['①','②','③','④'];
+
+function renderQuestion() {
+  const qs = qState.questions;
+  const i = qState.current;
+  const q = qs[i];
+  const ua = qState.userAnswers[i];
+  const isAns = ua !== undefined;
+  const total = qs.length;
+  const pct = ((i+1)/total)*100;
+  const starred = isStar(q.term, q.id);
+
+  // Progress
+  document.getElementById('progress-fill').style.width = pct + '%';
+
+  // Title
+  let modeTag = '';
+  if (qState.mode === 'wrong') modeTag = '<span class="mode-badge wrong">錯題</span>';
+  else if (qState.mode === 'star') modeTag = '<span class="mode-badge star">⭐星號</span>';
+  else if (qState.mode === 'all') modeTag = '<span class="mode-badge single">混合</span>';
+  else modeTag = `<span class="mode-badge single">第${TERM_NAMES[q.term]}屆</span>`;
+  document.getElementById('quiz-title').innerHTML = qState.title + modeTag;
+
+  // Live stat
+  const answered = Object.keys(qState.userAnswers).length;
+  const correct = Object.values(qState.userAnswers).filter((v,idx) => v===qs[idx].displayAns).length;
+  const score = qs.reduce((s,qq,ii) => {
+    const v = qState.userAnswers[ii];
+    return s + (v !== undefined && v === qq.displayAns ? qq.pts : 0);
+  }, 0);
+  document.getElementById('live-stat').innerHTML = `<b>${i+1}</b>/${total}`;
+  document.getElementById('bot-stat').innerHTML =
+    `<span>已答 <b>${answered}</b>/${total}</span>` +
+    `<span class="ok">✓ ${correct}</span>` +
+    `<span class="ng">✗ ${answered-correct}</span>` +
+    `<span class="sc">得分 ${score.toFixed(1)}</span>`;
+
+  // Options
+  const optsHtml = q.displayOpts.map((opt, oi) => {
+    let cls = 'opt-btn';
+    if (isAns) {
+      if (oi === q.displayAns) cls += (ua === q.displayAns) ? ' correct' : ' reveal';
+      else if (oi === ua) cls += ' wrong';
+    }
+    const disabled = isAns ? 'disabled' : '';
+    return `<button class="${cls}" ${disabled} onclick="selectAnswer(${oi})">
+      <span class="opt-label">${LABELS[oi]}</span>
+      <span>${opt}</span>
+    </button>`;
+  }).join('');
+
+  // Feedback
+  let fbHtml = '';
+  if (isAns) {
+    const ok = ua === q.displayAns;
+    fbHtml = ok
+      ? `<div class="feedback fb-ok show">✓ 答對了！得 ${q.pts} 分</div>`
+      : `<div class="feedback fb-ng show">✗ 答錯了。正確答案：${LABELS[q.displayAns]}　${q.displayOpts[q.displayAns]}</div>`;
+  }
+
+  // Part badge
+  const partLabel = (q.pts === 1.5) ? '第一部分 1.5分' : '第二部分 2分';
+  const termInfo = qState.mode !== 'single' ? `第${TERM_NAMES[q.term]}屆 · ` : '';
+
+  document.getElementById('quiz-content').innerHTML = `
+    <div class="q-card anim-in">
+      <div class="q-header">
+        <span class="q-badge num">第 ${i+1} 題</span>
+        <span class="q-badge pts">${termInfo}${partLabel}</span>
+        <span class="q-badge term">原題 #${q.id}</span>
+        <button class="star-btn ${starred?'on':''}" id="star-btn" onclick="toggleStarCurrent()">
+          ${starred?'★ 已標記':'☆ 標記'}
+        </button>
+      </div>
+      <div class="q-text">${q.text}</div>
+      <div class="opts-list">${optsHtml}</div>
+      ${fbHtml}
+    </div>`;
+
+  document.getElementById('btn-prev').disabled = (i === 0);
+  updateDots();
+}
+
+function selectAnswer(displayIdx) {
+  const i = qState.current;
+  const q = qState.questions[i];
+  if (qState.userAnswers[i] !== undefined) return;
+  qState.userAnswers[i] = displayIdx;
+  // Record wrong/correct in persistent store
+  markWrong(q.term, q.id, displayIdx !== q.displayAns);
+  renderQuestion();
+}
+
+function toggleStarCurrent() {
+  const q = qState.questions[qState.current];
+  toggleStar(q.term, q.id);
+  renderQuestion();
+}
+
+function navigate(dir) {
+  const newIdx = qState.current + dir;
+  if (newIdx < 0 || newIdx >= qState.questions.length) return;
+  qState.current = newIdx;
+  renderQuestion();
+}
+
+function jumpUnanswered() {
+  const qs = qState.questions;
+  for (let i = qState.current+1; i < qs.length; i++) {
+    if (qState.userAnswers[i] === undefined) { qState.current = i; renderQuestion(); return; }
+  }
+  for (let i = 0; i < qState.current; i++) {
+    if (qState.userAnswers[i] === undefined) { qState.current = i; renderQuestion(); return; }
+  }
+  alert('所有題目均已作答！');
+}
+
+function jumpStarred() {
+  const qs = qState.questions;
+  for (let i = qState.current+1; i < qs.length; i++) {
+    if (isStar(qs[i].term, qs[i].id)) { qState.current = i; renderQuestion(); return; }
+  }
+  for (let i = 0; i < qState.current; i++) {
+    if (isStar(qs[i].term, qs[i].id)) { qState.current = i; renderQuestion(); return; }
+  }
+  alert('目前沒有星號題！');
+}
+
+// ══════════════════════════════════════════
+// FINISH QUIZ
+// ══════════════════════════════════════════
+function finishQuiz() {
+  if (!confirm('確定要交卷嗎？')) return;
+  showResult();
+}
+
+function showResult() {
+  const qs = qState.questions;
+  let score=0, correct=0, wrong=0, skip=0;
+  qs.forEach((q, i) => {
+    const ua = qState.userAnswers[i];
+    if (ua === undefined) { skip++; return; }
+    if (ua === q.displayAns) { score += q.pts; correct++; }
+    else wrong++;
+  });
+  const total = qs.length;
+  const maxScore = qs.reduce((s,q)=>s+q.pts,0);
+  const pct = (score/maxScore)*100;
+  const passed = pct >= 70;
+
+  // Breakdown by term
+  const termBreak = {};
+  qs.forEach((q, i) => {
+    const t = q.term;
+    if (!termBreak[t]) termBreak[t] = {c:0,w:0,s:0};
+    const ua = qState.userAnswers[i];
+    if (ua === undefined) termBreak[t].s++;
+    else if (ua === q.displayAns) termBreak[t].c++;
+    else termBreak[t].w++;
+  });
+
+  let termBreakHtml = '';
+  if (qState.mode !== 'single') {
+    const rows = Object.entries(termBreak).map(([t,v]) =>
+      `<tr><td>第${TERM_NAMES[Number(t)]}屆</td><td style="color:var(--green)">${v.c}</td><td style="color:var(--red)">${v.w}</td><td style="color:var(--text-dim)">${v.s}</td></tr>`
+    ).join('');
+    termBreakHtml = `<div style="margin-top:20px;text-align:left">
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;letter-spacing:2px">各屆得失</div>
+      <table style="width:100%;border-collapse:collapse;font-size:13px;font-family:'JetBrains Mono',monospace">
+        <thead><tr style="color:var(--text-muted);font-size:11px">
+          <th style="text-align:left;padding:4px 8px">屆次</th><th style="padding:4px 8px">答對</th><th style="padding:4px 8px">答錯</th><th style="padding:4px 8px">未答</th>
+        </tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+  }
+
+  document.getElementById('result-card').innerHTML = `
+    <div class="result-score-ring">
+      <div class="result-score-num">${score.toFixed(1)}</div>
+      <div class="result-score-denom">/ ${maxScore.toFixed(0)} 分</div>
+    </div>
+    <div class="result-grade" style="color:${passed?'var(--green)':'var(--red)'}">
+      ${passed ? '🎉 恭喜通過！' : '繼續加油！'}
+    </div>
+    <div class="result-sub">${passed ? '成績優異，繼續保持！' : '多複習幾次，下次一定能通過！'}</div>
+    <div class="result-stats">
+      <div class="result-stat">
+        <div class="result-stat-val" style="color:var(--green)">${correct}</div>
+        <div class="result-stat-lbl">答對</div>
+      </div>
+      <div class="result-stat">
+        <div class="result-stat-val" style="color:var(--red)">${wrong}</div>
+        <div class="result-stat-lbl">答錯</div>
+      </div>
+      <div class="result-stat">
+        <div class="result-stat-val" style="color:var(--text-muted)">${skip}</div>
+        <div class="result-stat-lbl">未答</div>
+      </div>
+    </div>
+    ${termBreakHtml}
+    <div class="result-btns">
+      <button class="rbtn outline" onclick="retakeWrong()">🔁 重練錯題</button>
+      <button class="rbtn outline" onclick="retakeStar()">⭐ 練星號題</button>
+      <button class="rbtn gold" onclick="showHome()">🏠 回首頁</button>
+    </div>
+    <div style="margin-top:16px">
+      <button class="rbtn outline" onclick="toggleReviewSection()" id="review-toggle-btn">📋 查看解析</button>
+    </div>`;
+
+  // Review section
+  let reviewHtml = '';
+  qs.forEach((q, i) => {
+    const ua = qState.userAnswers[i];
+    const ok = ua !== undefined && ua === q.displayAns;
+    const ng = ua !== undefined && ua !== q.displayAns;
+    const skip = ua === undefined;
+    const termLabel = `第${TERM_NAMES[q.term]}屆 #${q.id}`;
+    reviewHtml += `
+      <div class="review-item ${ok?'ri-ok':ng?'ri-ng':'ri-skip'}">
+        <div class="ri-meta">
+          <span>${i+1}/${qs.length}</span>
+          <span>${termLabel}</span>
+          <span>${q.pts}分</span>
+          ${ok?'<span class="ok">✓ 答對</span>':ng?'<span class="ng">✗ 答錯</span>':'<span class="skip">— 未作答</span>'}
+        </div>
+        <div class="ri-q">${q.text}</div>
+        <div class="ri-ans">
+          正確答案：<span class="ok">${LABELS[q.displayAns]} ${q.displayOpts[q.displayAns]}</span>
+          ${ng?`<br>你的答案：<span class="ng">${LABELS[ua]} ${q.displayOpts[ua]}</span>`:''}
+        </div>
+      </div>`;
+  });
+
+  document.getElementById('review-wrap').innerHTML = `
+    <div id="review-section" style="display:none">
+      <div class="review-header">
+        <span class="review-title">答題解析</span>
+        <button class="rbtn outline" style="padding:6px 14px;font-size:12px" onclick="toggleReviewSection()">收合 ×</button>
+      </div>
+      ${reviewHtml}
+    </div>`;
+
+  document.getElementById('home').classList.remove('active');
+  document.getElementById('quiz').classList.remove('active');
+  document.getElementById('result').classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function toggleReviewSection() {
+  const sec = document.getElementById('review-section');
+  const btn = document.getElementById('review-toggle-btn');
+  if (sec) {
+    const hidden = sec.style.display === 'none';
+    sec.style.display = hidden ? 'block' : 'none';
+    if (btn) btn.textContent = hidden ? '× 收合解析' : '📋 查看解析';
+  }
+}
+
+function retakeWrong() {
+  const pool = [];
+  for (const t of ALL_TERMS) {
+    pool.push(...TERM_POOLS[t].filter(q => isWrong(q.term, q.id)));
+  }
+  if (!pool.length) { alert('目前沒有錯題！'); return; }
+  qState.mode = 'wrong';
+  qState.term = null;
+  qState.title = '跨屆錯題複習';
+  qState.questions = shuffle(pool).map(prepareQ);
+  qState.current = 0;
+  qState.userAnswers = {};
+  launchQuiz();
+}
+
+function retakeStar() {
+  const pool = [];
+  for (const t of ALL_TERMS) {
+    pool.push(...TERM_POOLS[t].filter(q => isStar(q.term, q.id)));
+  }
+  if (!pool.length) { alert('目前沒有星號題！'); return; }
+  qState.mode = 'star';
+  qState.term = null;
+  qState.title = '跨屆星號複習';
+  qState.questions = shuffle(pool).map(prepareQ);
+  qState.current = 0;
+  qState.userAnswers = {};
+  launchQuiz();
+}
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+showHome();
+</script>
+</body>
+</html>
